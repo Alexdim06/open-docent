@@ -1,0 +1,10 @@
+{
+  "name": "open-docent-data",
+  "private": true,
+  "author": "Aleksandar Dimitrov",
+  "type": "module",
+  "scripts": {
+    "data": "node fetch.mjs && node validate.mjs",
+    "validate": "node validate.mjs"
+  }
+}

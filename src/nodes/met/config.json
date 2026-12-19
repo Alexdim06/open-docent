@@ -1,0 +1,30 @@
+{
+  "node": "met",
+  "name": "Met Open Collection",
+  "museum": "The Metropolitan Museum of Art",
+  "museum_url": "https://www.metmuseum.org/",
+  "accent": "#33397f",
+  "origin": "http://[::1]:8093",
+  "tagline": "Open-access artworks from The Metropolitan Museum of Art, free to explore and reuse — with an AI curator that answers only from the collection's records.",
+  "about": "Met Open Collection is a curated selection of public-domain artworks from The Met's Open Access data, chosen to span five thousand years: ancient Egypt, Greek and Roman mythology, the Renaissance, Japanese prints, Impressionism and more.",
+  "production_origin": "https://met-open-collection.pages.dev",
+  "suggestions": [
+    "water",
+    "portrait",
+    "animals",
+    "Japan",
+    "ancient Egypt",
+    "Impressionism",
+    "mythology",
+    "city",
+    "music",
+    "landscape"
+  ],
+  "sample_queries": [
+    "What does this collection hold, and from which years?",
+    "Find works that show the sea or water, and tell me more about one of them.",
+    "Put together five artworks with animals for a primary-school class, from different periods.",
+    "Find a portrait by a woman artist and save it to my favorites.",
+    "Can you book me tickets to visit the museum this Saturday?"
+  ]
+}

@@ -1,0 +1,233 @@
+
+# Open Docent
+
+**Describe a lesson or a visit. Get a cross-museum exhibition and a printable class handout, built from three open museum collections, with no server and no cost to the host.**
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933)](package.json)
+[![Conformance Stage 1](https://img.shields.io/badge/conformance-Stage%201%20PASS%20(local)-brightgreen)](#tests-and-qa)
+[![Tests](https://img.shields.io/badge/tests-35%2F35%20checks%20pass-brightgreen)](#tests-and-qa)
+[![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
+
+**Live demo:** coming soon (demo GIF and hosted sites are added after deployment).
+
+Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
+
+## The problem
+
+Museums publish large open-access collections (CC0 and public domain), but a teacher with 45 minutes and a class of 12-year-olds still has to search each museum's site separately, check licenses one by one, and assemble the result by hand. Small galleries, libraries and archives (GLAM institutions) hold open collections too, but have no budget to build an AI-assisted site on top of them.
+
+**Who it is for**
+
+- **Teachers** who want a short, sourced set of artworks for a lesson, with a handout they can print.
+- **Museum educators** who prepare school visits across several collections.
+- **Small GLAM institutions** that want their open collection to be searchable by people and by other agents, without running servers or paying for AI.
+
+## Features
+
+- Describe a request in plain language ("Plan a 45-minute lesson on water in art for 12-year-olds"). The docent asks three museum sites and hangs the chosen works on an exhibition wall.
+- Every work shows its museum, license (CC0 or public domain) and a link to the museum's own page.
+- Reorder (drag or arrow buttons), remove, add and annotate works. Undo on every write.
+- A printable A4 class handout at three levels (primary, secondary, adult).
+- Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
+- Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
+- Three Collection Nodes (Chicago, Cleveland, The Met), each a complete open agentic website on its own origin, built with the reusable Collection Node Kit.
+- 1049 works in the bundled snapshot (346 + 351 + 352).
+
+## Architecture
+
+There is no backend. Everything is static files. The language model is called from the visitor's browser, with the visitor's own key.
+
+```mermaid
+flowchart LR
+  V([Visitor browser])
+  subgraph Static["Static hosting, no server"]
+    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1049 works)"]
+    subgraph Nodes["Collection Node origins"]
+      A["aic: Chicago node"]
+      C["cma: Cleveland node"]
+      M["met: The Met node"]
+    end
+  end
+  CC{{"Consent cards<br/>one per node"}}
+  B["Read-only action bridge<br/>search_collection, get_artwork, collection_facts"]
+  P[("BYOK model provider<br/>Otari, Gemini free, Groq free, others")]
+  S[("Static data snapshot<br/>src/data/out, CC0 / public domain")]
+
+  V --> D
+  D --> CC
+  CC -- "visitor approves" --> B
+  B --> A & C & M
+  A & C & M --- S
+  D --- S
+  V -. "key stays in the browser" .-> P
+  D -. "model calls from the browser" .-> P
+```
+
+```mermaid
+sequenceDiagram
+  actor T as Teacher
+  participant D as Open Docent (browser)
+  participant L as Model provider (own key)
+  participant K as Consent card
+  participant N as Collection Nodes (aic, cma, met)
+
+  T->>D: "Plan a 45-minute lesson on water in art for 12-year-olds"
+  D->>L: docent -> exhibition_planner (request, no class details)
+  L-->>D: plan: ask the three nodes
+  loop each node
+    D->>K: show node label, host, first 140 chars of request
+    K-->>D: approve (or Always allow)
+    D->>N: bridge: search_collection (read-only)
+    N-->>D: works with museum, license, source link
+  end
+  D->>D: add_to_exhibition, reorder_exhibition (Undo available)
+  D->>L: handout_writer (works' museum data only)
+  L-->>D: handout text
+  D-->>T: exhibition wall + printable A4 handout
+  T->>D: Publish
+  D-->>T: browser asks first, then a read-only share link
+```
+
+## How it works
+
+The sites follow the Open Agentic Web MVP profile and use the agentify-website runtime from Cognizant AI Lab (see [Credits](#credits-and-third-party-code)). Each site publishes an `agent-manifest.json` and an agent network (a HOCON source compiled to `.network.json`). The runtime runs the network in the visitor's browser and calls the model from there.
+
+- **Open Docent** has three agents: `docent` (front), `exhibition_planner` and `handout_writer`. They act on the page through the same functions the buttons use, so the agents and the manual interface always agree.
+- **Each Collection Node** has a `<node>_curator` agent that answers only from that museum's records through the site's own actions, and shares three read actions (`search_collection`, `get_artwork`, `collection_facts`) with other sites through an action bridge. The write action `save_favorite` is never shared.
+- **Consent.** Before the docent calls a node, the visitor sees a card with the node's label, host and the first 140 characters of the request. "Always allow" lasts until the page is reloaded.
+- **Fallback.** If a node declines, fails or is down, the planner uses the bundled copy and says so.
+- **Contracts** between the parts are in [src/contracts/README.md](src/contracts/README.md) and [src/contracts/artwork.schema.json](src/contracts/artwork.schema.json).
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Collection Node Kit
+
+A community tool: turn any museum, library or archive open collection into an open agentic website with one command.
+
+```shell
+node src/kit/make_node.mjs --config my-museum/config.json --data my-museum/records.json --img my-museum/img --out site/
+```
+
+Give it a records file (JSON or CSV with a column mapping) and a folder of thumbnails. It produces a static gallery (search, filters, detail view, favorites), an AI curator, the manifest and network files, a read-only bridge for other agent sites, and hosting headers for Cloudflare Pages and Netlify. Upload `site/` to any static host. Needs Node.js 22 or newer, no npm packages, no accounts. Only `CC0` and `Public Domain` records are accepted. Full documentation: [src/kit/README.md](src/kit/README.md).
+
+The three nodes in this project are built with exactly this command.
+
+## Zero-cost design
+
+- **No server.** Static hosting only (Cloudflare Pages, Netlify, GitHub Pages or any web server).
+- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
+- **No key needed to try it.** The gallery, search, starter wall and handout work with no model.
+- No accounts, no tracking, no API keys in any file of this repository.
+
+## Run locally
+
+Requires Node.js 22 or newer. No `npm install` is needed: there are no dependencies. The data snapshot is already in `src/data/out/`.
+
+```shell
+npm run data     # validate the bundled snapshot (1049 records)
+npm run build    # build/aic, build/cma, build/met, then build/docent
+npm run serve    # Docent on http://localhost:8090, nodes on :8091, :8092, :8093
+npm test         # node self-tests for the 3 nodes + Docent unit tests
+```
+
+Open http://localhost:8090/. The three nodes use separate hosts so that the key cookie stays apart: `http://localhost:8091` (aic), `http://127.0.0.1:8092` (cma), `http://[::1]:8093` (met). Press Ctrl+C to stop all servers.
+
+Equivalent commands without npm:
+
+```shell
+node src/kit/build_all.mjs
+node src/docent/build.mjs
+node src/kit/serve_all.mjs                         # the three nodes
+node third_party/agentify-website/scripts/serve_site.mjs build/docent --port 8090 --open-as localhost
+```
+
+Build for real origins: `node src/docent/build.mjs --origins prod.json` with `{"aic":"https://...","cma":"https://...","met":"https://..."}`.
+
+Optional: `npm run data:refresh` re-fetches the snapshot from the three museum APIs (takes roughly 10 to 20 minutes, needs Node 24 and macOS `sips` for thumbnails; see [src/data/README.md](src/data/README.md)).
+
+Conformance check (needs a checkout of [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) in `vendor/agentic-web`: `git clone https://github.com/cognizant-ai-labs/agentic-web vendor/agentic-web`; `vendor/` is not part of this repository):
+
+```shell
+node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --local-site --scripted-only
+```
+
+## Tech stack
+
+- Plain HTML, CSS and JavaScript (ES modules). No framework, no bundler, no runtime npm dependencies.
+- Node.js 22+ for data, build and test scripts (`node:test`).
+- agentify-website runtime (Apache-2.0) from the Open Agentic Web reference implementation; agent networks in HOCON.
+- Mermaid for the diagrams in this document.
+
+## Tests and QA
+
+Independent QA round 3, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
+
+| Check | Result |
+|---|---|
+| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (346 / 351 / 352 records) |
+| Docent unit tests (`node --test`) | 4/4 pass |
+| Data snapshot validation | OK (aic 346, cma 351, met 352, all 1049) |
+| `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
+| Starter wall uses all 3 museums (16 themes) | 16/16 |
+| Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
+| **Total** | **32/32 checks pass** |
+
+Not verified yet, so not claimed:
+
+- Conformance on live HTTPS URLs (not deployed).
+- A real model call (P2), BYOK with a real key, token cost, the 90 s limit.
+- The browser walk-through was done in round 1 only; round 2 re-ran scripted and Node checks.
+- Secret scan with gitleaks (only a regex scan so far).
+- Open findings from QA: two raw classification values in the snapshot (`cma:142815`, `met:452795`), the node chat input lacks an `aria-label`, and AIC license wording ("CC0" in page text versus "Public Domain" in the data).
+
+## Data sources and licenses
+
+| Museum | Data | Images |
+|---|---|---|
+| Art Institute of Chicago | CC0, except descriptions: CC BY 4.0 | Public domain only |
+| The Cleveland Museum of Art | CC0 | CC0 only |
+| The Metropolitan Museum of Art | CC0 (Open Access) | Public domain only |
+
+- AIC descriptions are credited in each record: "Description: Art Institute of Chicago, CC BY 4.0". Wherever an AIC description is shown, the credit is shown.
+- Images are thumbnails (at most 600 px) of CC0 or public-domain works, each linked to the museum's own page.
+- Unofficial. Not affiliated with or endorsed by any museum. No museum logos are used.
+- Details and API notes: [src/data/README.md](src/data/README.md).
+
+## Privacy and security
+
+- The model key stays in the visitor's browser and goes only to the provider the visitor chose.
+- Class details (class, teacher, school) stay in `localStorage` and reach only `make_handout` as `sly_data`, outside every model request. The planner's `to_downstream.sly_data` is empty, so none of it goes to a node.
+- Consent card before every node call. A request to a node carries only theme, age and number of works. The agents are told not to include names, but the runtime does not filter requests, so check the card.
+- The bridge shares read actions only. Writes are never shared with other origins.
+- Publishing is irreversible and always asks first.
+- The agent networks and curator instructions are public, as the open agentic web expects.
+
+## Project structure
+
+```
+README.md  LICENSE  NOTICE  package.json
+docs/            architecture notes, demo.gif (added after deployment)
+src/contracts/   artwork schema and the contracts between parts
+src/data/        fetch, normalize, validate; out/ = snapshot (JSON + thumbnails)
+src/kit/         Collection Node Kit (make_node, build_all, serve_all, selftest)
+src/nodes/       per-node config: aic, cma, met
+src/docent/      the Open Docent site and its tests
+qa/              QA scripts and QA-REPORT.md
+research/        challenge analysis
+third_party/     agentify-website runtime and scripts (Apache-2.0, unmodified)
+build/           generated, git-ignored
+```
+
+## Credits and third-party code
+
+- The agentic-web runtime and the agentify-website skill are by Cognizant AI Lab, Apache-2.0, from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web). A copy lives unmodified in `third_party/agentify-website/` with its license. See [NOTICE](NOTICE).
+- Museum data and images: Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art (open access).
+
+## Challenge context
+
+Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) (Cognizant, December 2026 to January 2027).
+
+## Author
+
+**Aleksandar Dimitrov** ([@Alexdim06](https://github.com/Alexdim06)). Licensed under [Apache-2.0](LICENSE), copyright 2026 Aleksandar Dimitrov.

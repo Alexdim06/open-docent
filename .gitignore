@@ -1,0 +1,16 @@
+vendor/
+.env
+node_modules/
+qa/conformance-out/
+build/
+.env.*
+!.env.example
+qa/local/
+
+# internal, not published
+STATUS.md
+RULES.md
+PLAN.md
+research/
+qa/
+submission/

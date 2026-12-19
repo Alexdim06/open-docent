@@ -1,0 +1,249 @@
+// Open Docent's rules, with no DOM: search over the bundled records, the exhibition and
+// its undo history, the share link and the handout's prompts. The page (docent.js), the
+// agent actions (site-actions.js) and the Node tests all use this one copy.
+
+export const NODES = {
+  aic: { short: "Chicago", museum: "Art Institute of Chicago", network: "aic_collection" },
+  cma: { short: "Cleveland", museum: "Cleveland Museum of Art", network: "cma_collection" },
+  met: { short: "The Met", museum: "The Metropolitan Museum of Art", network: "met_collection" },
+};
+export const LEVELS = ["primary", "secondary", "adult"];
+export const MAX_WORKS = 16;
+const STOP = new Set("a an and the of in on for to with about art arts artwork artworks works work lesson class visit minute minutes min year years old olds yr kids students pupils plan make show me find some please my our".split(" "));
+
+/** Lowercase words of a text, without stop words. */
+export function words(text) {
+  return String(text || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w));
+}
+
+/** The short form of a record that search results and the wall use. */
+export function summary(r) {
+  return {
+    id: r.id, node: r.node, museum: NODES[r.node]?.museum || r.node, title: r.title, artist: r.artist, date: r.date,
+    classification: r.classification ?? null, medium: r.medium ?? null, culture: r.culture ?? null,
+    image: r.image, license: r.license, source_url: r.source_url,
+  };
+}
+
+/**
+ * Search the records. Title and tag hits weigh most, then artist, then the other fields.
+ *
+ * :return: {total, results} with at most `limit` summaries, best first.
+ */
+export function search(records, { query = "", node, classification, year_from, year_to, limit = 12 } = {}) {
+  const terms = words(query);
+  const cls = classification ? String(classification).toLowerCase() : "";
+  const scored = [];
+  for (const r of records) {
+    if (node && r.node !== node) continue;
+    if (cls && String(r.classification || "").toLowerCase() !== cls) continue;
+    if (Number.isInteger(year_from) && (r.year_end ?? r.year_start ?? -1e9) < year_from) continue;
+    if (Number.isInteger(year_to) && (r.year_start ?? r.year_end ?? 1e9) > year_to) continue;
+    let score = terms.length ? 0 : 1;
+    if (terms.length) {
+      const title = words(r.title), tags = words((r.tags || []).join(" ")), artist = words(r.artist);
+      const rest = words([r.classification, r.medium, r.culture, r.description, r.date].join(" "));
+      for (const t of terms) {
+        const hit = (list) => list.some((w) => w === t || (t.length > 3 && w.startsWith(t)));
+        score += (hit(title) ? 3 : 0) + (hit(tags) ? 3 : 0) + (hit(artist) ? 2 : 0) + (hit(rest) ? 1 : 0);
+      }
+    }
+    if (score > 0) scored.push([score, r]);
+  }
+  scored.sort((a, b) => b[0] - a[0] || a[1].title.localeCompare(b[1].title));
+  const n = Math.max(1, Math.min(12, Number.isInteger(limit) ? limit : 12));
+  return { total: scored.length, results: scored.slice(0, n).map(([, r]) => summary(r)) };
+}
+
+const cut = (t, n) => (t ? (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t)) : undefined);
+
+/** A fresh exhibition. */
+export function emptyExhibition() {
+  return { brief: { title: "", audience: "", duration_min: null, theme: "" }, works: [], handout: null, published: [], version: 0 };
+}
+
+/**
+ * The exhibition with its undo history. Every change returns {ok:true} or
+ * {ok:false, reason} without changing anything.
+ */
+export class Exhibition {
+  constructor(records, state) {
+    this.byId = new Map(records.map((r) => [r.id, r]));
+    this.state = state && Array.isArray(state.works) ? { ...emptyExhibition(), ...state } : emptyExhibition();
+    this.state.works = this.state.works.filter((w) => this.byId.has(w.id));
+    this.history = [];
+  }
+
+  change(label, apply) {
+    const before = JSON.stringify(this.state);
+    const refusal = apply();
+    if (refusal) {
+      this.state = JSON.parse(before);
+      return { ok: false, reason: refusal };
+    }
+    this.history.push({ label, state: before });
+    if (this.history.length > 30) this.history.shift();
+    this.state.version += 1;
+    return { ok: true };
+  }
+
+  undo() {
+    const last = this.history.pop();
+    if (!last) return { ok: false, reason: "Nothing to undo." };
+    const version = this.state.version;
+    this.state = JSON.parse(last.state);
+    this.state.version = version + 1;
+    return { ok: true, undone: last.label };
+  }
+
+  add(id, note) {
+    return this.change("add", () => {
+      if (!this.byId.has(id)) return `No work with id "${id}" in the bundled collection. Use an id from a search result.`;
+      if (this.state.works.some((w) => w.id === id)) return "That work is already on the wall.";
+      if (this.state.works.length >= MAX_WORKS) return `The wall holds at most ${MAX_WORKS} works. Remove one first.`;
+      this.state.works.push({ id, note: String(note || "").slice(0, 400) });
+      this.state.handout = null;
+    });
+  }
+
+  setNote(id, note) {
+    return this.change("note", () => {
+      const w = this.state.works.find((x) => x.id === id);
+      if (!w) return "That work is not on the wall.";
+      w.note = String(note || "").slice(0, 400);
+    });
+  }
+
+  remove(id) {
+    return this.change("remove", () => {
+      const before = this.state.works.length;
+      this.state.works = this.state.works.filter((w) => w.id !== id);
+      if (this.state.works.length === before) return "That work is not on the wall.";
+      this.state.handout = null;
+    });
+  }
+
+  reorder(ids) {
+    return this.change("reorder", () => {
+      const now = this.state.works.map((w) => w.id);
+      if (!Array.isArray(ids) || ids.length !== now.length || new Set(ids).size !== ids.length || ids.some((id) => !now.includes(id))) {
+        return `Give every id on the wall exactly once, in the new order. The wall now has: ${now.join(", ") || "no works"}.`;
+      }
+      const byId = new Map(this.state.works.map((w) => [w.id, w]));
+      this.state.works = ids.map((id) => byId.get(id));
+      this.state.handout = null;
+    });
+  }
+
+  move(id, delta) {
+    const ids = this.state.works.map((w) => w.id);
+    const i = ids.indexOf(id), j = i + delta;
+    if (i < 0 || j < 0 || j >= ids.length) return { ok: false, reason: "It cannot move further." };
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    return this.reorder(ids);
+  }
+
+  setBrief({ title, audience, duration_min, theme }) {
+    return this.change("brief", () => {
+      const d = duration_min === null || duration_min === undefined || duration_min === "" ? null : Number(duration_min);
+      if (d !== null && (!Number.isInteger(d) || d < 5 || d > 480)) return "The duration must be a whole number of minutes from 5 to 480.";
+      this.state.brief = {
+        title: String(title || "").trim().slice(0, 120), audience: String(audience || "").trim().slice(0, 120),
+        duration_min: d, theme: String(theme || "").trim().slice(0, 120),
+      };
+    });
+  }
+
+  setHandout(handout) {
+    return this.change("handout", () => { this.state.handout = handout; });
+  }
+
+  /** The exhibition with every work's museum facts, for the agents and the handout. */
+  /** The agent's read of the wall: compact, with descriptions cut to 160 characters. */
+  view() {
+    const s = this.state;
+    return {
+      brief: s.brief, version: s.version,
+      works: s.works.map((w, i) => {
+        const r = this.byId.get(w.id);
+        return { n: i + 1, id: r.id, title: r.title, artist: r.artist, date: r.date, museum: NODES[r.node]?.short || r.node, medium: r.medium ?? undefined, culture: r.culture ?? undefined, desc: cut(r.description, 160), note: w.note || undefined, url: r.source_url };
+      }),
+      handout: s.handout?.level ?? null,
+      published: s.published.map((p) => p.link),
+    };
+  }
+}
+
+/** The share link's hash: the brief, the ids in order and their notes. */
+export function encodeShare(state) {
+  const data = { v: 1, b: state.brief, w: state.works.map((w) => (w.note ? [w.id, w.note] : [w.id])) };
+  return "#exhibit=" + encodeURIComponent(JSON.stringify(data));
+}
+
+/** Read a share link's hash. Returns {brief, works} or null; unknown ids are dropped. */
+export function decodeShare(hash, byId) {
+  const m = /^#exhibit=(.+)$/.exec(hash || "");
+  if (!m) return null;
+  try {
+    const data = JSON.parse(decodeURIComponent(m[1]));
+    if (data.v !== 1 || !Array.isArray(data.w)) return null;
+    const works = data.w.filter((w) => Array.isArray(w) && byId.has(w[0])).slice(0, MAX_WORKS)
+      .map(([id, note]) => ({ id, note: typeof note === "string" ? note.slice(0, 400) : "" }));
+    const b = data.b && typeof data.b === "object" ? data.b : {};
+    const str = (v) => (typeof v === "string" ? v.slice(0, 120) : "");
+    return { brief: { title: str(b.title), audience: str(b.audience), duration_min: Number.isInteger(b.duration_min) ? b.duration_min : null, theme: str(b.theme) }, works };
+  } catch {
+    return null;
+  }
+}
+
+/** Looking prompts per level. They ask about what students see; they state no facts. */
+const PROMPTS = {
+  primary: [
+    "What is the first thing you notice? Point to it.",
+    "Find three colours. Which one is used the most?",
+    "If you could step inside, what would you hear?",
+    "Make up a title of your own for this work.",
+  ],
+  secondary: [
+    "Describe what you see before you explain it: shapes, colours, light, space.",
+    "The label dates it to {date}. What clues in the work feel old or new to you?",
+    "Why might {artist} have chosen to work in {medium}?",
+    "Compare it with the work before it on the wall. What changes?",
+  ],
+  adult: [
+    "Where does your eye go first, and how does the composition lead it there?",
+    "What does the choice of {medium} let the maker do that another medium would not?",
+    "Read the date ({date}) and the culture ({culture}). What would a first viewer have known that we do not?",
+    "How does this work speak to the theme of the exhibition?",
+  ],
+};
+
+/** Two deterministic prompts for one work, filled only with the record's own fields. */
+export function defaultQuestions(record, level, index = 0) {
+  const fill = (t) => t.replace("{date}", record.date || "its date").replace("{artist}", record.artist && record.artist !== "Unknown" ? record.artist : "the maker")
+    .replace("{medium}", record.medium ? record.medium.toLowerCase() : "this material").replace("{culture}", record.culture || "unknown");
+  const list = PROMPTS[level] || PROMPTS.secondary;
+  return [fill(list[index % list.length]), fill(list[(index + 1) % list.length])];
+}
+
+/** Read audience, duration and theme from a plain request, for the no-key quick plan. */
+export function parseRequest(text) {
+  const t = String(text || "");
+  const minutes = /(\d{1,3})\s*-?\s*(?:minute|min)\b/i.exec(t);
+  // Age words: "12-year-olds", "age 9", "grade 4" (age = grade + 5), "year 5" (UK, age = year + 4).
+  const AGE = [[/(\d{1,2})\s*-?\s*(?:year|yr)s?\s*-?\s*olds?/i, (n) => [n, `${n}-year-olds`]], [/\bage[sd]?\s*(\d{1,2})\b/i, (n) => [n, `${n}-year-olds`]],
+    [/\bgrade\s*(\d{1,2})\b/i, (n) => [n + 5, `grade ${n}`]], [/\byear\s*(\d{1,2})\b/i, (n) => [n + 4, `year ${n}`]]];
+  let ageYears = null, audience = "", rest = t;
+  for (const [re, f] of AGE) {
+    const m = re.exec(rest);
+    if (m) { if (ageYears === null) [ageYears, audience] = f(Number(m[1])); rest = rest.replace(m[0], " "); }
+  }
+  const adult = /\badults?\b/i.test(t);
+  rest = rest.replace(/\b(?:for|with)?\s*adults?\b/gi, " ");
+  const on = /\b(?:on|about|of)\s+(.+?)(?:\s+(?:in art|for|with)\b|[.,]|$)/i.exec(rest);
+  const theme = on ? on[1].trim() : words(rest).slice(0, 3).join(" ");
+  if (!audience && adult) audience = "adults";
+  return { duration_min: minutes ? Number(minutes[1]) : null, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : "secondary" };
+}

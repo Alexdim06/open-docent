@@ -1,0 +1,6 @@
+{
+  "aic": "http://localhost:8091",
+  "cma": "http://127.0.0.1:8092",
+  "met": "http://[::1]:8093",
+  "docent": "http://localhost:8090"
+}

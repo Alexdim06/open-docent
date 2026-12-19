@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{name}} — unofficial open-data gallery of {{museum}} open access artworks</title>
+    <meta name="description" content="{{name}}: search {{record_count}} open-access (CC0 / public domain) artworks from {{museum}}, with an AI curator. Unofficial open-data node, not affiliated with the museum.">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <style>:root { --accent: {{accent}}; }</style>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#collection">Skip to the collection</a>
+    <p class="notice">
+      <strong>Unofficial open-data node</strong> — data and images: {{museum}} Open Access (CC0 / public domain).
+      Not affiliated with or endorsed by the museum.
+      <a href="{{museum_url}}" rel="noopener" target="_blank">Visit {{museum}}<span class="visually-hidden"> (opens in a new tab)</span> ↗</a>
+    </p>
+    <header class="site-header">
+      <a class="wordmark" href="./">{{name}}</a>
+      <nav aria-label="Main">
+        <a href="#collection">Collection</a>
+        <a href="#collection" id="nav-favorites">Favorites <span id="fav-count" class="count">0</span></a>
+        <a href="#assistant">Ask the curator</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Open-access artworks · free to reuse</p>
+        <h1 id="hero-title">{{name}}</h1>
+        <p class="lede">{{tagline}}</p>
+        <form id="search-form" class="search" role="search">
+          <label for="q" class="visually-hidden">Search the collection</label>
+          <input id="q" type="search" name="q" autocomplete="off" placeholder="Search {{record_count}} artworks — try “sea”, “portrait”, “Hokusai”">
+          <button type="submit">Search</button>
+        </form>
+        <div class="suggest" aria-label="Suggested searches">
+          {{suggest_buttons}}
+        </div>
+      </section>
+
+      <section id="collection" class="collection" aria-labelledby="collection-title" tabindex="-1">
+        <h2 id="collection-title" class="visually-hidden">The collection</h2>
+        <div class="toolbar">
+          <div class="filters">
+            <label>Kind of work
+              <select id="classification"><option value="">All kinds</option></select>
+            </label>
+            <label>Period
+              <select id="period"><option value="">All periods</option></select>
+            </label>
+            <button type="button" id="only-favorites" class="toggle" aria-pressed="false"><span aria-hidden="true">♥</span> Favorites only</button>
+            <button type="button" id="clear-filters" class="link-button" hidden>Clear all</button>
+          </div>
+          <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+        </div>
+        <noscript><p class="noscript">This gallery needs JavaScript to search and show the artworks. The data is also published as <a href="js/records.js">js/records.js</a>.</p></noscript>
+        <ul id="grid" class="grid"></ul>
+        <div class="more-wrap"><button type="button" id="more" class="more" hidden>Show more</button></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="assistant-intro">
+          <p class="eyebrow">AI curator · bring your own key</p>
+          <h2 id="assistant-heading">Ask the curator</h2>
+          <p>The curator searches this collection for you, explains works from their records, and can save favorites. It only answers from the collection's open data and always links to the museum's own page.</p>
+          <p class="assistant-note">The gallery above works without any key. The curator runs in your browser with your own AI provider key (Otari, Google AI Studio, Groq, OpenRouter or a local model), set in <strong>AI model settings</strong>. Your messages and the data the curator reads go to the provider you choose; this site never sees your key.</p>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the gallery directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About this site</h2>
+        <div class="about-cols">
+          <div>
+            <p>{{about}}</p>
+            <p>All {{record_count}} records and images come from the {{museum}} Open Access program and are released as open access (CC0 or public domain, as marked on each artwork). Every artwork links to its page on the museum's own website, which is the authoritative source. This is an independent, unofficial project: it does not speak for the museum.</p>
+          </div>
+          <div>
+            <h3>An open agentic website</h3>
+            <p>Other AI agents and agent websites can use this collection too. The site publishes its agent network <code>{{network}}</code> in <a href="agent-manifest.json">agent-manifest.json</a> and shares three read-only actions — <code>search_collection</code>, <code>get_artwork</code> and <code>collection_facts</code> — with any site. Favorites stay in your browser.</p>
+            <p>Built with the <strong>Collection Node Kit</strong>: one command turns any museum, library or archive open collection into a site like this one, on any static host, with no AI costs for the institution.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>{{name}} · Unofficial open-data node · Data and images: <a href="{{museum_url}}" rel="noopener" target="_blank">{{museum}}</a> Open Access (CC0 / public domain) · Snapshot {{snapshot_date}}</p>
+    </footer>
+
+    <dialog id="detail" class="detail" aria-labelledby="detail-title">
+      <div class="detail-media">
+        <img id="detail-img" alt="">
+      </div>
+      <div class="detail-body">
+        <div class="detail-nav">
+          <button type="button" id="detail-prev" aria-label="Previous artwork">←</button>
+          <button type="button" id="detail-next" aria-label="Next artwork">→</button>
+          <button type="button" id="detail-close" aria-label="Close">✕</button>
+        </div>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p class="detail-artist" id="detail-artist"></p>
+        <p class="detail-date" id="detail-date"></p>
+        <p id="detail-desc" class="detail-desc"></p>
+        <dl id="detail-facts" class="facts"></dl>
+        <ul id="detail-tags" class="tags" aria-label="Subjects"></ul>
+        <div class="detail-actions">
+          <button type="button" id="detail-fav" class="primary" aria-pressed="false"><span aria-hidden="true">♥</span> Save to favorites</button>
+          <a id="detail-source" class="button" href="#" rel="noopener" target="_blank">View on the museum's website ↗</a>
+          <a id="detail-full" class="link" href="#" rel="noopener" target="_blank" hidden>Full-size image ↗</a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

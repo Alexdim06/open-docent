@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Docent · plan a lesson from three open museum collections</title>
+  <meta name="description" content="Describe a lesson or museum visit. Open Docent builds a cross-museum virtual exhibition and a printable class handout from open-access (CC0) collections.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/docent.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./">Open <em>Docent</em></a>
+    <nav aria-label="Sections">
+      <a href="#assistant">Docent</a>
+      <a href="#wall">Wall</a>
+      <a href="#finder">Find works</a>
+      <a href="#handout">Handout</a>
+      <a href="#about">About the data</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="plan" aria-labelledby="hero-title">
+      <p class="eyebrow">One lesson · three open collections · one wall</p>
+      <h1 id="hero-title">What are you teaching?</h1>
+      <p class="lede">Describe your class and theme. The docent asks three open museum collections, hangs a virtual exhibition and writes a handout you can print.</p>
+      <form id="plan-form" class="plan-form">
+        <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
+        <textarea id="plan-input" rows="2" maxlength="400" placeholder="Plan a 45-minute lesson on water in art for 12-year-olds"></textarea>
+        <button type="submit" class="primary">Plan it</button>
+      </form>
+      <ul class="chips" aria-label="Examples">
+        <li><button type="button" data-prompt="Plan a 45-minute lesson on water in art for 12-year-olds">Water in art · age 12</button></li>
+        <li><button type="button" data-prompt="Plan a 30-minute lesson on animals in art for 8-year-olds">Animals · age 8</button></li>
+        <li><button type="button" data-prompt="Plan a 60-minute visit about portraits for adults">Portraits · adults</button></li>
+        <li><button type="button" data-prompt="Plan a 40-minute lesson on music in art for 15-year-olds">Music · age 15</button></li>
+      </ul>
+      <p id="plan-note" class="plan-note" role="status"></p>
+      <p class="sources">
+        <span class="badge badge-aic">Chicago</span>
+        <span class="badge badge-cma">Cleveland</span>
+        <span class="badge badge-met">The Met</span>
+        <span>Unofficial nodes built on each museum's open-access data. Every work is CC0 or public domain, with its source.</span>
+      </p>
+    </section>
+
+    <div class="workspace">
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the docent</h2>
+        <p>It plans the route, asks each museum node after you approve it, and writes the handout from the museums' own data.</p>
+        <p class="assistant-note">Your messages and this page's exhibition go to the AI provider you choose in ⚙ AI model settings. Your class details never do. Publishing asks you first.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still build the exhibition by hand.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="wall" class="wall panel" aria-labelledby="wall-heading">
+        <div class="wall-head">
+          <h2 id="wall-heading">The wall</h2>
+          <p id="wall-count" class="muted" aria-live="polite">Empty wall</p>
+        </div>
+        <form id="brief-form" class="brief">
+          <label class="brief-title">Title<input id="brief-title" name="title" maxlength="120" placeholder="Water in art"></label>
+          <label>Audience<input id="brief-audience" name="audience" maxlength="120" placeholder="12-year-olds"></label>
+          <label>Minutes<input id="brief-duration_min" name="duration_min" type="number" min="5" max="480" inputmode="numeric" placeholder="45"></label>
+          <label>Theme<input id="brief-theme" name="theme" maxlength="120" placeholder="water"></label>
+          <p id="brief-error" class="error" role="alert"></p>
+        </form>
+        <div class="toolbar">
+          <button type="button" id="undo" class="ghost" disabled>Undo</button>
+          <a class="button ghost" href="#handout">Handout</a>
+          <button type="button" id="publish" class="primary">Publish link…</button>
+        </div>
+        <div id="wall-empty" class="empty">
+          <p><strong>Nothing hangs here yet.</strong> Ask the docent, pick an example above, or add works from <a href="#finder">Find works</a>. Drag cards or use the arrows to change the route.</p>
+        </div>
+        <ol id="wall-grid" class="wall-grid" aria-label="Works on the wall, in route order"></ol>
+        <div id="published" class="published" hidden></div>
+      </section>
+    </div>
+
+    <section id="finder" class="panel finder" aria-labelledby="finder-heading">
+      <h2 id="finder-heading">Find works yourself</h2>
+      <p class="muted">Works without an AI key: search the bundled copy of all three nodes.</p>
+      <form id="finder-form" class="finder-form" role="search">
+        <label class="grow">Search<input name="q" type="search" placeholder="water, horse, Japan, portrait…"></label>
+        <label>Museum<select name="node"><option value="">All three</option><option value="aic">Chicago</option><option value="cma">Cleveland</option><option value="met">The Met</option></select></label>
+        <label>Type<select id="finder-classification" name="classification"><option value="">Any</option></select></label>
+        <button type="submit">Search</button>
+      </form>
+      <p id="finder-status" class="muted" role="status"></p>
+      <ul id="finder-results" class="results"></ul>
+    </section>
+
+    <section id="handout" class="panel handout" aria-labelledby="handout-heading">
+      <h2 id="handout-heading">Class handout</h2>
+      <div class="handout-controls">
+        <form id="handout-form" class="inline-form">
+          <label>Level<select id="handout-level" name="level"><option value="primary">Primary (to 11)</option><option value="secondary" selected>Secondary (12–18)</option><option value="adult">Adult</option></select></label>
+          <button type="submit">Make handout</button>
+          <button type="button" id="print" class="primary" disabled>Print or save as PDF</button>
+          <p id="handout-error" class="error" role="alert"></p>
+        </form>
+        <form id="class-form" class="class-form">
+          <fieldset>
+            <legend>Your class (private: stays in this browser, printed on the sheet, never sent to the AI or the museums)</legend>
+            <label>Class<input name="class_label" maxlength="80" autocomplete="off" placeholder="7B"></label>
+            <label>Teacher<input name="teacher_name" maxlength="80" autocomplete="off" placeholder="Ms Ivanova"></label>
+            <label>School<input name="school_name" maxlength="80" autocomplete="off" placeholder="Riverside School"></label>
+          </fieldset>
+        </form>
+      </div>
+      <p id="handout-empty" class="empty">Make a handout from the works on the wall, or ask the docent to write one.</p>
+      <article id="handout-sheet" class="sheet" hidden aria-label="Printable handout"></article>
+    </section>
+
+    <section id="about" class="panel about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About the data</h2>
+      <p>Open Docent reads three <strong>unofficial</strong> Collection Nodes. Each one is a separate agent website holding a snapshot of a museum's open-access data: the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art. Only CC0 or public-domain objects are included. The nodes are not run, reviewed or endorsed by the museums; every work links to its page on the museum's own website, which is the authority.</p>
+      <p>Without a key, everything here works from a bundled copy of the same data. With your own key (Otari, OpenRouter, Gemini, Groq or a local Ollama), the docent runs in your browser and asks each node only after you approve the card that names it.</p>
+    </section>
+  </main>
+
+  <section id="shared" class="shared" hidden aria-live="polite"></section>
+
+  <footer class="site-foot">
+    <p>Open Docent · an open agentic website for the Open Agentic Web Challenge. Data: museum open-access programmes (CC0 / public domain), via unofficial nodes. Runtime: nsdeploy (Apache-2.0).</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="publish-dialog" class="assistant-review" aria-labelledby="publish-dialog-title">
+    <form method="dialog">
+      <h2 id="publish-dialog-title" tabindex="-1" autofocus>Publish this exhibition?</h2>
+      <p>This creates a permanent public link to this version of the wall. Anyone with the link can open it, and it cannot be unpublished.</p>
+      <p id="publish-summary"></p>
+      <button value="confirm">Publish the link</button>
+      <button value="cancel" class="assistant-decline">Keep editing</button>
+    </form>
+  </dialog>
+</body>
+</html>

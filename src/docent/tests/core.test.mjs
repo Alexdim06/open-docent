@@ -1,0 +1,49 @@
+// node --test "src/docent/tests/*.test.mjs"
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { Exhibition, search, encodeShare, decodeShare, parseRequest, defaultQuestions } from "../js/core.js";
+
+const records = JSON.parse(readFileSync(new URL("../sample/sample.json", import.meta.url)));
+const [a, b, c] = records;
+
+test("search finds by title words and filters by museum", () => {
+  const r = search(records, { query: "water", limit: 3 });
+  assert.ok(r.total >= 1 && r.results.length <= 3);
+  assert.ok(r.results.every((x) => /water/i.test(x.title + records.find((y) => y.id === x.id).tags)));
+  assert.ok(search(records, { node: "cma" }).results.every((x) => x.node === "cma"));
+});
+
+test("exhibition refuses bad input without changing, and undo works", () => {
+  const ex = new Exhibition(records);
+  assert.equal(ex.add("cma:nope").ok, false);
+  assert.ok(ex.add(a.id, "first").ok && ex.add(b.id).ok && ex.add(c.id).ok);
+  assert.equal(ex.add(a.id).ok, false);
+  assert.equal(ex.reorder([a.id, b.id]).ok, false);
+  assert.ok(ex.reorder([c.id, a.id, b.id]).ok);
+  assert.deepEqual(ex.state.works.map((w) => w.id), [c.id, a.id, b.id]);
+  assert.ok(ex.undo().ok);
+  assert.deepEqual(ex.state.works.map((w) => w.id), [a.id, b.id, c.id]);
+  assert.equal(ex.setBrief({ title: "T", duration_min: 2 }).ok, false);
+});
+
+test("share link round-trips and drops unknown ids", () => {
+  const ex = new Exhibition(records);
+  ex.setBrief({ title: "Water", audience: "12-year-olds", duration_min: 45, theme: "water" });
+  ex.add(a.id, "look at the light");
+  ex.add(b.id);
+  const hash = encodeShare(ex.state);
+  const back = decodeShare(hash, ex.byId);
+  assert.equal(back.brief.title, "Water");
+  assert.deepEqual(back.works, [{ id: a.id, note: "look at the light" }, { id: b.id, note: "" }]);
+  assert.equal(decodeShare("#exhibit=%7Bbad", ex.byId), null);
+  const forged = decodeShare("#exhibit=" + encodeURIComponent(JSON.stringify({ v: 1, b: {}, w: [["x:1"], [a.id]] })), ex.byId);
+  assert.deepEqual(forged.works.map((w) => w.id), [a.id]);
+});
+
+test("request parsing and prompts", () => {
+  assert.deepEqual(parseRequest("Plan a 45-minute lesson on water in art for 12-year-olds"),
+    { duration_min: 45, audience: "12-year-olds", theme: "water", level: "secondary" });
+  assert.equal(parseRequest("animals for 8-year-olds").level, "primary");
+  assert.equal(defaultQuestions(a, "primary").length, 2);
+});

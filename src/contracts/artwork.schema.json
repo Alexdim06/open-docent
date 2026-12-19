@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "open-docent/artwork.schema.json",
+  "title": "Artwork record shared by every Collection Node and Open Docent",
+  "type": "object",
+  "required": [
+    "id",
+    "node",
+    "title",
+    "artist",
+    "date",
+    "image",
+    "license",
+    "source_url"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "<node>:<museum object id>, e.g. aic:27992"
+    },
+    "node": {
+      "enum": [
+        "aic",
+        "cma",
+        "met"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string",
+      "description": "Display name, 'Unknown' if none"
+    },
+    "date": {
+      "type": "string",
+      "description": "Display date as the museum gives it",
+      "minLength": 1
+    },
+    "year_start": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "year_end": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "culture": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "medium": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "classification": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Normalized: painting, print, drawing, sculpture, ceramic, photograph, textile, metalwork, glass, furniture, manuscript, other"
+    },
+    "dimensions": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plain text, max 600 chars, from the museum's open data only"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "lowercase subject/style terms"
+    },
+    "image": {
+      "type": "string",
+      "description": "Site-relative thumbnail path, e.g. img/aic-27992.jpg (max 600px long edge)"
+    },
+    "image_full": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Museum's public full-size image URL (opened only on click)"
+    },
+    "license": {
+      "enum": [
+        "CC0",
+        "Public Domain"
+      ]
+    },
+    "credit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": "string",
+      "description": "The object's page on the museum's own website"
+    },
+    "classification_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The museum's original classification term"
+    }
+  }
+}

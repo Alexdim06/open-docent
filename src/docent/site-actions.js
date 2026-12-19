@@ -1,0 +1,92 @@
+// Registers Open Docent's operations with the agent runtime (agent-manifest.json
+// "actions.module"). Each action wraps an App.page method the page's own buttons use.
+import { App } from "./js/docent.js";
+
+const page = App.page;
+const ID = { type: "string", maxLength: 40, description: "Work id, e.g. cma:136510." };
+const obj = (properties, required = []) => ({ type: "object", additionalProperties: false, properties, required });
+
+const ACTIONS = [
+  {
+    name: "search_all_local",
+    description: "Search the bundled copy of all three nodes' data (offline). Use when a partner did not answer. Returns {total, results: id, title, artist, date, node, kind}, max 6.",
+    effect: "read",
+    inputSchema: obj({
+      query: { type: "string", maxLength: 120, description: "Plain words." },
+      node: { type: "string", enum: ["aic", "cma", "met"] },
+      classification: { type: "string", maxLength: 40, description: "painting, print..." },
+      year_from: { type: "integer" },
+      year_to: { type: "integer" },
+      limit: { type: "integer", minimum: 1, maximum: 6 },
+    }),
+    execute: (a) => page.searchLocal(a),
+  },
+  {
+    name: "get_exhibition",
+    description: "Read the wall now: brief, works in order (museum data, note, url), version, links. Call before changing or describing it; the visitor can edit too.",
+    effect: "read",
+    inputSchema: obj({}),
+    execute: () => page.getExhibition(),
+  },
+  {
+    name: "set_exhibition_brief",
+    description: "Set title, audience, duration and theme, when the visitor describes their lesson or visit. Undoable.",
+    effect: "write",
+    inputSchema: obj({
+      title: { type: "string", maxLength: 120 },
+      audience: { type: "string", maxLength: 120 },
+      duration_min: { type: "integer", minimum: 5, maximum: 480 },
+      theme: { type: "string", maxLength: 120 },
+    }, ["title", "audience", "duration_min", "theme"]),
+    execute: (a) => page.setExhibitionBrief(a),
+  },
+  {
+    name: "add_to_exhibition",
+    description: "Add one work to the end of the wall, when the visitor asks for an exhibition or work. Optional note from its museum data. Only bundled ids work. Undoable.",
+    effect: "write",
+    inputSchema: obj({ id: ID, note: { type: "string", maxLength: 400 } }, ["id"]),
+    execute: (a) => page.addToExhibition(a),
+  },
+  {
+    name: "remove_from_exhibition",
+    description: "Take one work off the wall, only when asked. Undoable.",
+    effect: "write",
+    inputSchema: obj({ id: ID }, ["id"]),
+    execute: (a) => page.removeFromExhibition(a),
+  },
+  {
+    name: "reorder_exhibition",
+    description: "New order: every id on the wall exactly once (read get_exhibition first). Undoable.",
+    effect: "write",
+    inputSchema: obj({ ids: { type: "array", items: ID, minItems: 1, maxItems: 16 } }, ["ids"]),
+    execute: (a) => page.reorderExhibition(a),
+  },
+  {
+    name: "make_handout",
+    description: "Render the printable handout, only when asked. intro: 2-4 sentences from get_exhibition facts only. works: up to 3 looking questions per id; never state facts the data lacks. The page adds the class's private details.",
+    effect: "write",
+    // The visitor's class details reach the page here, outside every model request.
+    slyData: { reads: ["class_label", "teacher_name", "school_name"] },
+    inputSchema: obj({
+      level: { type: "string", enum: ["primary", "secondary", "adult"] },
+      intro: { type: "string", maxLength: 900 },
+      works: { type: "array", maxItems: 16, items: obj({ id: ID, questions: { type: "array", maxItems: 3, items: { type: "string", maxLength: 220 } } }, ["id", "questions"]) },
+    }, ["level"]),
+    execute: (a, ctx) => {
+      const s = ctx?.slyData || {};
+      const priv = Object.keys(s).length ? { class_label: s.class_label || "", teacher_name: s.teacher_name || "", school_name: s.school_name || "" } : undefined;
+      return page.makeHandout(a, priv);
+    },
+  },
+  {
+    name: "publish_exhibition",
+    description: "Freeze the wall into a permanent public share link, only when asked. Cannot be unpublished; the browser asks the visitor. Needs a title and one work. Returns the link.",
+    effect: "irreversible",
+    inputSchema: obj({}),
+    execute: () => page.publishExhibition(),
+  },
+];
+
+export function registerActions(actions) {
+  for (const a of ACTIONS) actions.register(a);
+}

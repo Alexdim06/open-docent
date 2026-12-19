@@ -1,0 +1,20 @@
+Open Docent
+Copyright 2026 Aleksandar Dimitrov
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+
+1. agentify-website skill and runtime (third_party/agentify-website/, also copied
+   unchanged into every build as runtime/)
+   Source: https://github.com/cognizant-ai-labs/agentic-web (skills/agentify-website)
+   Copyright Cognizant AI Lab. Apache License 2.0, license text kept in
+   third_party/agentify-website/LICENSE. Do not edit; see UPSTREAM.txt.
+
+2. Museum data and images (snapshot in src/data/out/)
+   Art Institute of Chicago, The Cleveland Museum of Art and The Metropolitan
+   Museum of Art, open access (CC0 / public domain).
+   Exception: Art Institute of Chicago descriptions are licensed CC BY 4.0
+   (credit "Description: Art Institute of Chicago, CC BY 4.0" is kept in each record).
+
+Open Docent and the Collection Nodes are unofficial projects. They are not
+affiliated with or endorsed by the museums or by Cognizant. No museum logos are used.
