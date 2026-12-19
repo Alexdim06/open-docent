@@ -69,11 +69,15 @@ test("plan_exhibition fills the wall from all museums in one step, or exactly th
   const r = planExhibition(ex, records, { theme: "art", audience: "12-year-olds", duration_min: 42 });
   assert.ok(r.ok && r.wall.length >= 3 && r.wall.length + r.more.length <= 12);
   assert.ok(new Set(r.wall.map((w) => w.museum)).size >= 2);
-  assert.deepEqual(Object.keys(r.wall[0]).sort(), ["artist", "date", "id", "museum", "title"]);
+  assert.deepEqual(Object.keys(r.wall[0]).sort(), ["artist", "date", "id", "license", "museum", "title"]);
   assert.equal(ex.state.brief.audience, "12-year-olds");
   const ids = r.wall.map((w) => w.id).reverse();
   const p = planExhibition(ex, records, { theme: "art", picks: ids.map((id) => ({ id, note: "n" })) });
   assert.deepEqual(p.wall.map((w) => w.id), ids);
   assert.ok(ex.undo().ok);
   assert.deepEqual(ex.state.works.map((w) => w.id), ids.slice().reverse());
+  // picks from a node carry museum + license; a mismatch is refused, a match is kept on the wall
+  const n = records[0], ok = planExhibition(ex, records, { theme: "art", picks: [{ id: n.id, museum: n.node === "met" ? "The Met" : n.node === "cma" ? "Cleveland" : "Chicago", license: n.license }] });
+  assert.ok(ok.ok && ok.wall[0].license === n.license);
+  assert.equal(planExhibition(ex, records, { theme: "art", picks: [{ id: n.id, license: "CC-BY-NC" }] }).ok, false);
 });

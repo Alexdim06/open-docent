@@ -23,14 +23,14 @@ const ACTIONS = [
   },
   {
     name: "plan_exhibition",
-    description: "Search all three museums' bundled data and fill the wall in one step (turns between museums); replaces the wall and sets the brief. Without picks it chooses by itself. With picks [{id, note}] the wall is exactly those, in that order. Returns wall and more (id, title, artist, date, museum). Undoable.",
+    description: "Fill the wall and set the brief; replaces the wall. With picks [{id, note, museum, license}] taken from the museum nodes' replies the wall is exactly those, in that order. Without picks (fallback when nodes did not answer) it searches the bundled copy of all three collections. Returns wall and more (id, title, artist, date, museum, license). Undoable.",
     effect: "write",
     inputSchema: obj({
       theme: { type: "string", maxLength: 120 },
       audience: { type: "string", maxLength: 120 },
       duration_min: { type: "integer", minimum: 5, maximum: 480 },
       title: { type: "string", maxLength: 120 },
-      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 } }, ["id"]) },
+      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 }, museum: { type: "string", maxLength: 60 }, license: { type: "string", maxLength: 20 } }, ["id"]) },
     }, ["theme"]),
     execute: (a) => page.planExhibition(a),
   },

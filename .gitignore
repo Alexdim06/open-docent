@@ -12,5 +12,7 @@ STATUS.md
 RULES.md
 PLAN.md
 research/
-qa/
+qa/*
+!qa/QA-REPORT*.md
+!qa/starter_wall_mix.mjs
 submission/

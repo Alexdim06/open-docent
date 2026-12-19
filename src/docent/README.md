@@ -53,7 +53,7 @@ files.
 | Agent | Tools |
 |---|---|
 | `docent` (front) | `get_exhibition`, `set_exhibition_brief`, `publish_exhibition`, `exhibition_planner`, `handout_writer` |
-| `exhibition_planner` | `plan_exhibition` (searches all 3 museums' bundled data and fills or sets the wall in one call), the 3 node networks (optional, after the visitor agrees) |
+| `exhibition_planner` | the 3 node networks (called together in one turn, one consent card each, up to 4 results each), then `plan_exhibition` with picks built from their replies (id, note, museum, license); without picks it searches the bundled data |
 | `handout_writer` | `get_exhibition`, `make_handout` (writes only from the works' museum data) |
 
 Actions (`site-actions.js`, all wrapping `App.page` in `js/docent.js`, the same methods the
@@ -65,7 +65,7 @@ buttons use):
 | `plan_exhibition`, `set_exhibition_brief`, `add_to_exhibition`, `remove_from_exhibition`, `reorder_exhibition`, `make_handout` | write (Undo on the wall) |
 | `publish_exhibition` | irreversible. The browser asks first, with the title, the number of works and the link. The link carries the brief and the ids in its hash. Opening it shows a read-only exhibition. |
 
-Fallback: when a node declines, fails or is down, the planner still has `plan_exhibition`, which uses the bundled copy.
+Default flow: 3 node calls in one turn, then `plan_exhibition` (about 5 to 6 model calls). Fallback: when a node declines, fails or is down, the planner uses fewer picks or calls `plan_exhibition` without picks, which uses the bundled copy. Picks are checked against the open record: its id must exist and museum and license must match.
 
 ## Linked sites and privacy
 

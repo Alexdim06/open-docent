@@ -189,7 +189,10 @@ export function planExhibition(ex, records, { theme, audience, duration_min, tit
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
     const bad = picks.find((p) => !ex.byId.has(p?.id));
-    if (bad) return { ok: false, reason: `No work with id "${bad?.id}". Use ids from plan_exhibition results.` };
+    if (bad) return { ok: false, reason: `No work with id "${bad?.id}". Use ids from the museum nodes' replies or plan_exhibition results.` };
+    // A node's id is accepted only if the work's license (and museum, when given) agree with the open record.
+    const off = picks.find((p) => { const r = ex.byId.get(p.id); return (p.license && p.license !== r.license) || (p.museum && !NODES[r.node].museum.toLowerCase().includes(String(p.museum).toLowerCase().replace(/^the /, "")) && NODES[r.node].short.toLowerCase() !== String(p.museum).toLowerCase()); });
+    if (off) return { ok: false, reason: `"${off.id}": museum or license does not match the open record. Copy them from the node's reply.` };
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
     chosen = picks.map((p) => ({ id: p.id, note: String(p.note || "").slice(0, 400) }));
   } else {
@@ -209,7 +212,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, tit
     ex.state.handout = null;
   });
   if (!r.ok) return r;
-  const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node });
+  const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node, license: rec.license });
   const on = new Set(chosen.map((w) => w.id));
   const more = [];
   const rest = search(records, { query: theme, limit: 12 }).results;
