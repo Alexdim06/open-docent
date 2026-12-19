@@ -175,6 +175,48 @@ export class Exhibition {
   }
 }
 
+/**
+ * One deterministic planning step for the agent: search all three museums, fill the wall
+ * (turns between museums, or exactly `picks` = [{id, note}] in the model's order) and return a
+ * compact view: the wall plus a few more candidates, 12 works at most.
+ */
+export function planExhibition(ex, records, { theme, audience, duration_min, title, picks } = {}) {
+  theme = String(theme || "").trim();
+  if (!theme) return { ok: false, reason: "Give a theme." };
+  const per = Object.keys(NODES).map((n) => search(records, { query: theme, node: n, limit: 8 }).results);
+  const dur = duration_min ? Number(duration_min) : null;
+  let chosen;
+  if (picks) {
+    if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
+    const bad = picks.find((p) => !ex.byId.has(p?.id));
+    if (bad) return { ok: false, reason: `No work with id "${bad?.id}". Use ids from plan_exhibition results.` };
+    if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
+    chosen = picks.map((p) => ({ id: p.id, note: String(p.note || "").slice(0, 400) }));
+  } else {
+    const want = Math.max(3, Math.min(8, Math.round((dur || 42) / 7)));
+    chosen = [];
+    for (let i = 0; chosen.length < want && per.some((q) => q.length); i++) {
+      const next = per[i % per.length].shift();
+      if (next) chosen.push({ id: next.id, note: "" });
+    }
+    if (!chosen.length) return { ok: false, reason: `Nothing in the bundled collection matches "${theme}". Try other words.` };
+  }
+  const r = ex.change("plan", () => {
+    if (dur !== null && (!Number.isInteger(dur) || dur < 5 || dur > 480)) return "The duration must be a whole number of minutes from 5 to 480.";
+    const t = String(title || "").trim() || theme.charAt(0).toUpperCase() + theme.slice(1);
+    ex.state.brief = { title: t.slice(0, 120), audience: String(audience || "").trim().slice(0, 120), duration_min: dur, theme: theme.slice(0, 120) };
+    ex.state.works = chosen;
+    ex.state.handout = null;
+  });
+  if (!r.ok) return r;
+  const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node });
+  const on = new Set(chosen.map((w) => w.id));
+  const more = [];
+  const rest = search(records, { query: theme, limit: 12 }).results;
+  for (const x of rest) if (!on.has(x.id) && on.size + more.length < 12 && more.length < 12 - chosen.length) more.push(row(x));
+  return { ok: true, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
+}
+
 /** The share link's hash: the brief, the ids in order and their notes. */
 export function encodeShare(state) {
   const data = { v: 1, b: state.brief, w: state.works.map((w) => (w.note ? [w.id, w.note] : [w.id])) };

@@ -78,12 +78,9 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "search_all_local",
+      "plan_exhibition",
       "get_exhibition",
       "set_exhibition_brief",
-      "add_to_exhibition",
-      "remove_from_exhibition",
-      "reorder_exhibition",
       "make_handout",
       "publish_exhibition"
     ]

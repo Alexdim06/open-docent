@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition } from "./core.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -58,6 +58,11 @@ class DocentPage {
   removeFromExhibition({ id }) { return this.commit(this.ex.remove(id)); }
   reorderExhibition({ ids }) { return this.commit(this.ex.reorder(ids)); }
   setExhibitionBrief(brief) { return this.commit(this.ex.setBrief(brief)); }
+  planExhibition(args) {
+    const r = planExhibition(this.ex, this.records, args);
+    if (r.ok) this.finder.query = args.theme;
+    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more } : r;
+  }
   undo() { return this.commit(this.ex.undo()); }
 
   /**

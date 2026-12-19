@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Exhibition, search, encodeShare, decodeShare, parseRequest, defaultQuestions } from "../js/core.js";
+import { Exhibition, search, encodeShare, decodeShare, parseRequest, defaultQuestions, planExhibition } from "../js/core.js";
 
 const records = JSON.parse(readFileSync(new URL("../sample/sample.json", import.meta.url)));
 const [a, b, c] = records;
@@ -59,4 +59,21 @@ test("provider failure falls back to local search with a short note", async () =
   async function* other() { throw new Error("boom"); }
   await assert.rejects(async () => { for await (const _ of withLocalFallback(other(), () => ran++)); }, { message: "boom" });
   assert.equal(ran, 1);
+});
+
+test("plan_exhibition fills the wall from all museums in one step, or exactly the picks", () => {
+  const ex = new Exhibition(records);
+  const bad = planExhibition(ex, records, { theme: "water", picks: [{ id: "cma:nope" }] });
+  assert.equal(bad.ok, false);
+  assert.equal(ex.state.works.length, 0);
+  const r = planExhibition(ex, records, { theme: "art", audience: "12-year-olds", duration_min: 42 });
+  assert.ok(r.ok && r.wall.length >= 3 && r.wall.length + r.more.length <= 12);
+  assert.ok(new Set(r.wall.map((w) => w.museum)).size >= 2);
+  assert.deepEqual(Object.keys(r.wall[0]).sort(), ["artist", "date", "id", "museum", "title"]);
+  assert.equal(ex.state.brief.audience, "12-year-olds");
+  const ids = r.wall.map((w) => w.id).reverse();
+  const p = planExhibition(ex, records, { theme: "art", picks: ids.map((id) => ({ id, note: "n" })) });
+  assert.deepEqual(p.wall.map((w) => w.id), ids);
+  assert.ok(ex.undo().ok);
+  assert.deepEqual(ex.state.works.map((w) => w.id), ids.slice().reverse());
 });

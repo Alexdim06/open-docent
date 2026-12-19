@@ -22,6 +22,19 @@ const ACTIONS = [
     execute: (a) => page.searchLocal(a),
   },
   {
+    name: "plan_exhibition",
+    description: "Search all three museums' bundled data and fill the wall in one step (turns between museums); replaces the wall and sets the brief. Without picks it chooses by itself. With picks [{id, note}] the wall is exactly those, in that order. Returns wall and more (id, title, artist, date, museum). Undoable.",
+    effect: "write",
+    inputSchema: obj({
+      theme: { type: "string", maxLength: 120 },
+      audience: { type: "string", maxLength: 120 },
+      duration_min: { type: "integer", minimum: 5, maximum: 480 },
+      title: { type: "string", maxLength: 120 },
+      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 } }, ["id"]) },
+    }, ["theme"]),
+    execute: (a) => page.planExhibition(a),
+  },
+  {
     name: "get_exhibition",
     description: "Read the wall now: brief, works in order (museum data, note, url), version, links. Call before changing or describing it; the visitor can edit too.",
     effect: "read",

@@ -6,7 +6,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933)](package.json)
 [![Conformance Stage 1](https://img.shields.io/badge/conformance-Stage%201%20PASS%20(local)-brightgreen)](#tests-and-qa)
-[![Tests](https://img.shields.io/badge/tests-35%2F35%20checks%20pass-brightgreen)](#tests-and-qa)
+[![Tests](https://img.shields.io/badge/tests-34%2F34%20checks%20pass-brightgreen)](#tests-and-qa)
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
 
 **Live demo:** coming soon (hosted sites are added after deployment).
@@ -174,12 +174,12 @@ Independent QA round 4, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.
 | Check | Result |
 |---|---|
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 5/5 pass |
+| Docent unit tests (`node --test`) | 6/6 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
-| **Total** | **33/33 checks pass** |
+| **Total** | **34/34 checks pass** |
 
 Not verified yet, so not claimed:
 

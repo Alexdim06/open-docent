@@ -53,7 +53,7 @@ files.
 | Agent | Tools |
 |---|---|
 | `docent` (front) | `get_exhibition`, `set_exhibition_brief`, `publish_exhibition`, `exhibition_planner`, `handout_writer` |
-| `exhibition_planner` | `search_all_local`, `get_exhibition`, `add/remove/reorder_exhibition`, the 3 node networks |
+| `exhibition_planner` | `plan_exhibition` (searches all 3 museums' bundled data and fills or sets the wall in one call), the 3 node networks (optional, after the visitor agrees) |
 | `handout_writer` | `get_exhibition`, `make_handout` (writes only from the works' museum data) |
 
 Actions (`site-actions.js`, all wrapping `App.page` in `js/docent.js`, the same methods the
@@ -61,12 +61,11 @@ buttons use):
 
 | Action | Effect |
 |---|---|
-| `search_all_local`, `get_exhibition` | read |
-| `set_exhibition_brief`, `add_to_exhibition`, `remove_from_exhibition`, `reorder_exhibition`, `make_handout` | write (Undo on the wall) |
+| `get_exhibition` | read |
+| `plan_exhibition`, `set_exhibition_brief`, `add_to_exhibition`, `remove_from_exhibition`, `reorder_exhibition`, `make_handout` | write (Undo on the wall) |
 | `publish_exhibition` | irreversible. The browser asks first, with the title, the number of works and the link. The link carries the brief and the ids in its hash. Opening it shows a read-only exhibition. |
 
-Fallback: when a node declines, fails or is down, the planner uses `search_all_local` and
-says so.
+Fallback: when a node declines, fails or is down, the planner still has `plan_exhibition`, which uses the bundled copy.
 
 ## Linked sites and privacy
 
