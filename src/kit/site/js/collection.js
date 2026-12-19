@@ -158,7 +158,7 @@ export function collectionFacts() {
     museum: NODE.museum,
     museum_url: NODE.museum_url,
     official: false,
-    note: `Unofficial open-data node. Data and images: ${NODE.museum} Open Access (CC0). This site is not the museum and cannot answer about visits, tickets, opening hours or exhibitions.`,
+    note: `Unofficial open-data node. Data and images: ${NODE.museum} Open Access (CC0 / public domain). This site is not the museum and cannot answer about visits, tickets, opening hours or exhibitions.`,
     record_count: RECORDS.length,
     classifications: classificationCounts(),
     year_range: years.length ? [Math.min(...years), Math.max(...years)] : null,

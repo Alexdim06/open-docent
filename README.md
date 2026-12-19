@@ -179,7 +179,7 @@ Independent QA round 6, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.
 | `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
-| **Total** | **34/34 checks pass** |
+| **Total** | **34/34 checks pass** (3 + 6 + 1 + 4 + 16 + 4) |
 
 Not verified yet, so not claimed:
 
@@ -187,15 +187,15 @@ Not verified yet, so not claimed:
 - A real model call (P2), BYOK with a real key, token cost, the 90 s limit.
 - The browser walk-through was done in round 1 only; round 2 re-ran scripted and Node checks.
 - Secret scan with gitleaks (only a regex scan so far).
-- Open findings from QA: two raw classification values in the snapshot (`cma:142815`, `met:452795`), the node chat input lacks an `aria-label`, and AIC license wording ("CC0" in page text versus "Public Domain" in the data).
+- Open findings from QA: two raw classification values in the snapshot (`cma:142815`, `met:452795`), the node chat input lacks an `aria-label`, and AIC license wording (page text now says "CC0 / public domain"; the data says "Public Domain").
 
 ## Data sources and licenses
 
 | Museum | Data | Images |
 |---|---|---|
-| Art Institute of Chicago | CC0, except descriptions: CC BY 4.0 | Public domain only |
+| Art Institute of Chicago | Open access (CC0 / public domain), except descriptions: CC BY 4.0 | Public domain only |
 | The Cleveland Museum of Art | CC0 | CC0 only |
-| The Metropolitan Museum of Art | CC0 (Open Access) | Public domain only |
+| The Metropolitan Museum of Art | Open access (CC0 / public domain) | Public domain only |
 
 - AIC descriptions are credited in each record: "Description: Art Institute of Chicago, CC BY 4.0". Wherever an AIC description is shown, the credit is shown.
 - Images are thumbnails (at most 600 px) of CC0 or public-domain works, each linked to the museum's own page.
