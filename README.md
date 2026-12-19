@@ -32,7 +32,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
 - Three Collection Nodes (Chicago, Cleveland, The Met), each a complete open agentic website on its own origin, built with the reusable Collection Node Kit.
-- 1049 works in the bundled snapshot (346 + 351 + 352).
+- 959 works in the bundled snapshot (328 + 333 + 298).
 
 ## Architecture
 
@@ -42,7 +42,7 @@ There is no backend. Everything is static files. The language model is called fr
 flowchart LR
   V([Visitor browser])
   subgraph Static["Static hosting, no server"]
-    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1049 works)"]
+    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (959 works)"]
     subgraph Nodes["Collection Node origins"]
       A["aic: Chicago node"]
       C["cma: Cleveland node"]
@@ -125,7 +125,7 @@ The three nodes in this project are built with exactly this command.
 Requires Node.js 22 or newer. No `npm install` is needed: there are no dependencies. The data snapshot is already in `src/data/out/`.
 
 ```shell
-npm run data     # validate the bundled snapshot (1049 records)
+npm run data     # validate the bundled snapshot (959 records)
 npm run build    # build/aic, build/cma, build/met, then build/docent
 npm run serve    # Docent on http://localhost:8090, nodes on :8091, :8092, :8093
 npm test         # node self-tests for the 3 nodes + Docent unit tests
@@ -161,17 +161,17 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA round 3, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
+Independent QA round 4, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
 
 | Check | Result |
 |---|---|
-| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (346 / 351 / 352 records) |
-| Docent unit tests (`node --test`) | 4/4 pass |
-| Data snapshot validation | OK (aic 346, cma 351, met 352, all 1049) |
+| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (328 / 333 / 298 records) |
+| Docent unit tests (`node --test`) | 5/5 pass |
+| Data snapshot validation | OK (aic 328, cma 333, met 298, all 959) |
 | `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
-| **Total** | **32/32 checks pass** |
+| **Total** | **33/33 checks pass** |
 
 Not verified yet, so not claimed:
 
