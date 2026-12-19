@@ -622,30 +622,6 @@
   "classification_raw": "metalwork"
  },
  {
-  "id": "cma:147072",
-  "node": "cma",
-  "title": "Water Container (Mizusashi) with Riverscape",
-  "artist": "Unknown",
-  "date": "late 1500s–early 1600s",
-  "year_start": 1525,
-  "year_end": 1625,
-  "culture": "Japan, Momoyama period (1573-1615) to Edo period (1615-1858)",
-  "medium": "Stoneware with underglaze iron oxide slip decoration (Mino ware, Shino type)",
-  "classification": "ceramic",
-  "dimensions": "Diameter: 19.6 cm (7 11/16 in.); Lid: 2.9 x 14.7 cm (1 1/8 x 5 13/16 in.); Container: 18.4 cm (7 1/4 in.)",
-  "description": "Mizusashi are jars used to hold water for the preparation of tea at tea gatherings. This one was produced in the Mino area of present-day Gifu prefecture in central Japan, and is considered one of the finest of its type in existence, based on the complex aesthetic sensibilities developed around the tea ceremony in Japan. It is called a “picture Shino” ( e-shino ) mizusashi, as it has an abstracted design said to resemble an ink painting of reeds along a river bank and small boats in a river on one side, and a geometric pattern on the other. With its irregular shape and thick, luminous glaze,…",
-  "tags": [
-   "water",
-   "japanese art"
-  ],
-  "image": "img/cma-147072.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1972.9.a/1972.9.a_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1972.9.a",
-  "classification_raw": "ceramic"
- },
- {
   "id": "cma:447727",
   "node": "cma",
   "title": "Water Container with Peonies",
@@ -769,30 +745,6 @@
   "classification_raw": "miscellaneous"
  },
  {
-  "id": "cma:156309",
-  "node": "cma",
-  "title": "Water Ewer for Rituals (Kundika)",
-  "artist": "Unknown",
-  "date": "1100s",
-  "year_start": 1100,
-  "year_end": 1199,
-  "culture": "Korea, Goryeo dynasty (918–1392)",
-  "medium": "bronze",
-  "classification": "metalwork",
-  "dimensions": "Outer diameter: 13.7 cm (5 3/8 in.); Overall: 33 cm (13 in.)",
-  "description": "Known as kundika in Sanskrit, this distinctively shaped vessel served to purify a sacred space and to invoke a deity. In Korean Buddhist art, it appears primarily as an attribute of the Bodhisattva Avalokitesvara (Gwaneum in Korean). By the 12th century, however, it came to serve as aristocrats’ fancy water container for everyday use.",
-  "tags": [
-   "water",
-   "korean art"
-  ],
-  "image": "img/cma-156309.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1992.141/1992.141_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Seventy-fifth anniversary gift of Robert Moore",
-  "source_url": "https://clevelandart.org/art/1992.141",
-  "classification_raw": "metalwork"
- },
- {
   "id": "cma:152021",
   "node": "cma",
   "title": "Water and Moon (Potala) Guanyin",
@@ -816,30 +768,6 @@
   "credit": "The Cleveland Museum of Art, The Severance and Greta Millikin Purchase Fund",
   "source_url": "https://clevelandart.org/art/1984.7",
   "classification_raw": "sculpture"
- },
- {
-  "id": "cma:519447",
-  "node": "cma",
-  "title": "Water Container with Peonies",
-  "artist": "Seifū Yohei III",
-  "date": "1900–1914",
-  "year_start": 1900,
-  "year_end": 1914,
-  "culture": "Japan, Meiji period (1868–1912)",
-  "medium": "Porcelain with molded and carved design, green glaze",
-  "classification": "ceramic",
-  "dimensions": "height: 16.2 cm (6 3/8 in.); Diameter: 16 cm (6 5/16 in.); Diameter of foot: 8 cm (3 1/8 in.)",
-  "description": "This ceramic is an especially accomplished example of Yohei III’s combination of an all-over translucent colored glaze with molded and carved designs. It features the peony as its primary motif. The water container, or mizusashi , has a green glaze, and its design takes into consideration the rounded shape and the seated position of the host and guests. It begins low on the body with a flower just beginning to open and continues with another flower a bit higher up, with its petals fully extended and beginning to open outward. It finishes with a flower in full bloom, petals and leaves…",
-  "tags": [
-   "water",
-   "japanese art"
-  ],
-  "image": "img/cma-519447.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2022.197.a/2022.197.a_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of James and Christine Heusinger",
-  "source_url": "https://clevelandart.org/art/2022.197.a",
-  "classification_raw": "ceramic"
  },
  {
   "id": "cma:543693",
@@ -1690,31 +1618,6 @@
   "classification_raw": "metalwork"
  },
  {
-  "id": "cma:125175",
-  "node": "cma",
-  "title": "Animal-Headed Figure Pendant",
-  "artist": "Unknown",
-  "date": "1–800 CE",
-  "year_start": 1,
-  "year_end": 800,
-  "culture": "Colombia, Quimbaya or Yotoco style",
-  "medium": "cast gold",
-  "classification": "metalwork",
-  "dimensions": "Overall: 5.5 x 3.9 x 1.9 cm (2 3/16 x 1 9/16 x 3/4 in.)",
-  "description": "The same creature, with a human body but the head of an animal, appears in both pendants. It holds batons to its mouth, and whiskers or ears flare from the sides of the head. The headdress domes are mystifying; they have been described as mushrooms or gourds, among other things.",
-  "tags": [
-   "animals",
-   "art of the americas",
-   "aa - intermediate region"
-  ],
-  "image": "img/cma-125175.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1947.15/1947.15_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, In memory of Mr. and Mrs. Henry Humphreys, gift of their daughter Helen",
-  "source_url": "https://clevelandart.org/art/1947.15",
-  "classification_raw": "metalwork"
- },
- {
   "id": "cma:123038",
   "node": "cma",
   "title": "Curly-Tailed Animal Pendant",
@@ -1737,56 +1640,6 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1943.288",
-  "classification_raw": "metalwork"
- },
- {
-  "id": "cma:125947",
-  "node": "cma",
-  "title": "Animal-Headed Figure Pendant",
-  "artist": "Unknown",
-  "date": "c. 1000–1550",
-  "year_start": 1000,
-  "year_end": 1550,
-  "culture": "Costa Rica, Diquís region, 11th-16th century",
-  "medium": "cast gold",
-  "classification": "metalwork",
-  "dimensions": "Overall: 8.7 x 9 x 3.1 cm (3 7/16 x 3 9/16 x 1 1/4 in.)",
-  "description": "Among the pendants shown here are a crustacean (1943.290), an animal-headed figure (1948.18), and two pendants featuring birds (1951.442 and 1946.223). The latter were dubbed aguilas (eagles) by Christopher Columbus, who saw natives wearing them as necklace ornaments. Modern researchers are not as sure of the species shown, but some believe that they are birds of prey because talons and beaks are prominent and often clutch something, in one example here a small, disembodied head that holds a clapper. In both examples, two tufts in the form of crocodiles in profile flank the birds’ heads.",
-  "tags": [
-   "animals",
-   "art of the americas",
-   "aa - intermediate region"
-  ],
-  "image": "img/cma-125947.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1948.18/1948.18_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, James Albert Ford Memorial Fund",
-  "source_url": "https://clevelandart.org/art/1948.18",
-  "classification_raw": "metalwork"
- },
- {
-  "id": "cma:160142",
-  "node": "cma",
-  "title": "Animal-Headed Figure Pendant",
-  "artist": "Unknown",
-  "date": "c. 1000–1550",
-  "year_start": 1000,
-  "year_end": 1550,
-  "culture": "Panama, Veraguas or Parita style, c. 1000-1550",
-  "medium": "cast gold",
-  "classification": "metalwork",
-  "dimensions": "Overall: 10.5 x 9.8 x 2 cm (4 1/8 x 3 7/8 x 13/16 in.)",
-  "description": "The culture area that extends from southern Central America to northern South America is generally referred to as the Intermediate Region because of its location between the two high culture zones of Mesoamerica and the central Andes. Research to date indicates that the pre-Columbian peoples of the Intermediate Region were organized into small, competitive chiefdoms, rather than large-scale states or empires. Despite political competition and warfare, trade in prestige goods such as jade and gold was common. Gold, obtained through panning and mining, was worked by hammering and lost-wax…",
-  "tags": [
-   "animals",
-   "art of the americas",
-   "aa - intermediate region"
-  ],
-  "image": "img/cma-160142.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1998.1/1998.1_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1998.1",
   "classification_raw": "metalwork"
  },
  {
@@ -1888,31 +1741,6 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1983.2",
   "classification_raw": "jade"
- },
- {
-  "id": "cma:125910",
-  "node": "cma",
-  "title": "Curly-Tailed Animal Pendant",
-  "artist": "Unknown",
-  "date": "100–800 CE",
-  "year_start": 100,
-  "year_end": 800,
-  "culture": "Panama, Initial style",
-  "medium": "agate",
-  "classification": "sculpture",
-  "dimensions": "Overall: 5.2 x 3.1 cm (2 1/16 x 1 1/4 in.)",
-  "description": "A favored Initial-style subject is a charming animal whose curly tail-its most impressive feature-may derive from a monkey's. Its other traits vary considerably, causing it to be identified as everything from a dog to a duck. Initial-style gold ornaments represent Panama's oldest metalwork. Since metal technologies appeared suddenly and fully developed in Panama, it is likely that they were introduced from the outside, probably from Colombia to the south.",
-  "tags": [
-   "animals",
-   "art of the americas",
-   "aa - intermediate region"
-  ],
-  "image": "img/cma-125910.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1948.15/1948.15_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, In memory of Mr. and Mrs. Henry Humphreys, gift of their daughter Helen",
-  "source_url": "https://clevelandart.org/art/1948.15",
-  "classification_raw": "sculpture"
  },
  {
   "id": "cma:160041",
@@ -2310,31 +2138,6 @@
   "credit": "The Cleveland Museum of Art, Gift of Mrs. A. Dean Perry",
   "source_url": "https://clevelandart.org/art/1962.279.222.b",
   "classification_raw": "painting"
- },
- {
-  "id": "cma:679114",
-  "node": "cma",
-  "title": "Print of Xu Gate and the City Moat",
-  "artist": "Unknown",
-  "date": "1736–95",
-  "year_start": 1736,
-  "year_end": 1795,
-  "culture": "Southeast China, Suzhou, Qing dynasty (1644–1911), Qianlong reign (1736–95)",
-  "medium": "Multicolor woodblock print; ink and color on paper, printed in black, later hand colored, possibly in Europe",
-  "classification": "print",
-  "dimensions": "Diameter: 24.3 cm (9 9/16 in.); Sheet: 27.4 x 30.2 cm (10 13/16 x 11 7/8 in.)",
-  "description": "Designed with an innovative perspective, as if the viewer is looking at the scenes through a camera lens, this round print shows the scenery and arch of Xu Gate, part of the city wall, in the west of Suzhou. The location was traditionally frequented at the lantern festival during New Year celebrations in early spring. The print thus combined multiple selling points: it could be sold to locals as New Year prints, as souvenirs to tourists, and as curious images of China to agents from overseas.",
-  "tags": [
-   "city",
-   "chinese art",
-   "china - qing dynasty"
-  ],
-  "image": "img/cma-679114.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2025.86/2025.86_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/2025.86",
-  "classification_raw": "print"
  },
  {
   "id": "cma:163456",
@@ -3166,31 +2969,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:95901",
-  "node": "cma",
-  "title": "Battle Axe",
-  "artist": "Unknown",
-  "date": "1400s",
-  "year_start": 1400,
-  "year_end": 1499,
-  "culture": "Scandinavia (?), 15th century",
-  "medium": "Steel and wood",
-  "classification": "metalwork",
-  "dimensions": "Overall: 93.3 cm (36 3/4 in.); Blade: 18.7 cm (7 3/8 in.)",
-  "description": null,
-  "tags": [
-   "war",
-   "medieval art",
-   "med - arms & armor"
-  ],
-  "image": "img/cma-95901.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1916.1601/1916.1601_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. John L. Severance",
-  "source_url": "https://clevelandart.org/art/1916.1601",
-  "classification_raw": "arms and armor"
- },
- {
   "id": "cma:170805",
   "node": "cma",
   "title": "Battle of Ravana and Jatayu, from Chapters 50 and 51 of the Aranya Kanda (Book of the Forest) of Valmiki's Ramayana (Rama’s Journey); folio from the \"Burnt\" Ramayana",
@@ -3214,31 +2992,6 @@
   "credit": "The Cleveland Museum of Art, Gift in honor of Madeline Neves Clapp; Gift of Mrs. Henry White Cannon by exchange; Bequest of Louise T. Cooper; Leonard C. Hanna Jr. Fund; From the Catherine and Ralph Benkaim Collection",
   "source_url": "https://clevelandart.org/art/2013.306",
   "classification_raw": "painting"
- },
- {
-  "id": "cma:154211",
-  "node": "cma",
-  "title": "Battle Axe",
-  "artist": "Unknown",
-  "date": "c. 1500 BCE",
-  "year_start": -1505,
-  "year_end": -1495,
-  "culture": "Hungary, Bronze Age",
-  "medium": "bronze, solid-cast",
-  "classification": "metalwork",
-  "dimensions": "Overall: 24.2 x 6.1 cm (9 1/2 x 2 3/8 in.)",
-  "description": null,
-  "tags": [
-   "war",
-   "greek and roman art",
-   "gr - european bronze age"
-  ],
-  "image": "img/cma-154211.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1988.3/1988.3_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/1988.3",
-  "classification_raw": "metalwork"
  },
  {
   "id": "cma:111500",
@@ -6592,56 +6345,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:136312",
-  "node": "cma",
-  "title": "Arrival of the \"Southern Barbarians\"",
-  "artist": "Unknown",
-  "date": "c. 1600",
-  "year_start": 1595,
-  "year_end": 1605,
-  "culture": "Japan, Momoyama period (1573–1615)",
-  "medium": "One of a pair of six-panel folding screens; ink, color, and gold on paper",
-  "classification": "painting",
-  "dimensions": "Image: 146.7 x 337.2 cm (57 3/4 x 132 3/4 in.)",
-  "description": "This screen and its corresponding screen show Portuguese merchants arriving in Japan, having crossed the oceans in their large ship with a multinational crew. The Portuguese were known in Japan as the “Southern Barbarians” because they arrived from the south and their customs and manners were unfamiliar to the Japanese, who had not encountered anyone from Europe until their first appearance in 1543. In 1639, the Portuguese were forced out of Japan, mainly owing to internal difficulties caused by their Catholic missionaries, but they were a major conduit for both objects and ideas from Europe…",
-  "tags": [
-   "japan",
-   "japanese art",
-   "asian - folding screen"
-  ],
-  "image": "img/cma-136312.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1960.193.1/1960.193.1_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1960.193.1",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:136313",
-  "node": "cma",
-  "title": "Arrival of the \"Southern Barbarians\"",
-  "artist": "Unknown",
-  "date": "c. 1600",
-  "year_start": 1595,
-  "year_end": 1605,
-  "culture": "Japan, Momoyama period (1573–1615)",
-  "medium": "One of a pair of six-panel folding screens; ink, color, and gold on paper",
-  "classification": "painting",
-  "dimensions": "Image: 146.7 x 337.2 cm (57 3/4 x 132 3/4 in.)",
-  "description": "This screen and its corresponding screen show Portuguese merchants arriving in Japan, having crossed the oceans in their large ship with a multinational crew. The Portuguese were known in Japan as the “Southern Barbarians” because they arrived from the south and their customs and manners were unfamiliar to the Japanese, who had not encountered anyone from Europe until their first appearance in 1543. In 1639, the Portuguese were forced out of Japan, mainly owing to internal difficulties caused by their Catholic missionaries, but they were a major conduit for both objects and ideas from Europe…",
-  "tags": [
-   "japan",
-   "japanese art",
-   "asian - folding screen"
-  ],
-  "image": "img/cma-136313.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1960.193.2/1960.193.2_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1960.193.2",
-  "classification_raw": "painting"
- },
- {
   "id": "cma:144301",
   "node": "cma",
   "title": "Repository for the Great Perfection of Wisdom Sutra and Eleven Volumes of the Great Perfection of Wisdom Sutra",
@@ -6735,30 +6438,6 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1950.86.b",
-  "classification_raw": "sculpture"
- },
- {
-  "id": "cma:439542",
-  "node": "cma",
-  "title": "Buddha of the Future (Miroku Bosatsu)",
-  "artist": "Unknown",
-  "date": "late 600s",
-  "year_start": 675,
-  "year_end": 699,
-  "culture": "Japan, Asuka period (538–710)",
-  "medium": "cast bronze, incised, with traces of gilding",
-  "classification": "sculpture",
-  "dimensions": "Figure: 39.4 cm (15 1/2 in.)",
-  "description": "Buddhism was introduced to Japan in the sixth century. For early Japanese devotees, Buddhism offered the promise of salvation through faith in the Buddha of the Future, who would appear at the end of the world. The concept of eternal salvation held particular resonance with the Japanese aristocracy, who became the staunchest supporters of this new faith. Small sculptures like this one, with its gentle grace and powerful presence, were popular devotional objects.",
-  "tags": [
-   "japan",
-   "japanese art"
-  ],
-  "image": "img/cma-439542.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1950.86.a/1950.86.a_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1950.86.a",
   "classification_raw": "sculpture"
  },
  {
@@ -6981,31 +6660,6 @@
   "classification_raw": "bound volume"
  },
  {
-  "id": "cma:135594",
-  "node": "cma",
-  "title": "Dragon and Tiger",
-  "artist": "Sesson Shūkei",
-  "date": "c. 1546–56",
-  "year_start": 1546,
-  "year_end": 1556,
-  "culture": "Japan, Muromachi period (1392–1573) to Momoyama period (1573–1615)",
-  "medium": "One of a pair of six-panel folding screens; ink on paper",
-  "classification": "painting",
-  "dimensions": "Painting: 157.3 x 339 cm (61 15/16 x 133 7/16 in.); Framed: 172.3 x 354 cm (67 13/16 x 139 3/8 in.)",
-  "description": "In Chinese cosmology, the tiger's roar is said to produce wind. In Chinese paintings, the tiger is often shown with a dragon, who creates rain clouds. Together, they represent the balancing forces of the universe. Chinese presentations of the theme, often in hanging scroll format, provided the basic composition for the pair of screens to which this one belongs.",
-  "tags": [
-   "japan",
-   "japanese art",
-   "asian - folding screen"
-  ],
-  "image": "img/cma-135594.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1959.136.2/1959.136.2_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/1959.136.2",
-  "classification_raw": "painting"
- },
- {
   "id": "cma:126730",
   "node": "cma",
   "title": "Gigaku Mask of Young Persian Boy (Taikōji)",
@@ -7028,31 +6682,6 @@
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1949.158",
   "classification_raw": "sculpture"
- },
- {
-  "id": "cma:148854",
-  "node": "cma",
-  "title": "Landscape of the Four Seasons",
-  "artist": "Yi Sumun",
-  "date": "late 1400s",
-  "year_start": 1450,
-  "year_end": 1499,
-  "culture": "Korea, Joseon dynasty (1392–1910)",
-  "medium": "One of a pair of six-panel screens; ink and slight color on paper",
-  "classification": "painting",
-  "dimensions": "Overall: 108 x 361.3 cm (42 1/2 x 142 1/4 in.); Painting only: 92.7 x 348.7 cm (36 1/2 x 137 5/16 in.)",
-  "description": "Yi Sumun is believed to have been a Korean painter who migrated to Japan in 1424 at the age of 20. This pair of screens is the artist’s most important composition in this format. Viewed from right to left, the screens show the passage of the four seasons, a popular theme in medieval Japanese ink painting.",
-  "tags": [
-   "japan",
-   "korean art",
-   "asian - folding screen"
-  ],
-  "image": "img/cma-148854.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1976.92.1/1976.92.1_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1976.92.1",
-  "classification_raw": "painting"
  },
  {
   "id": "cma:151971",
@@ -7204,31 +6833,6 @@
   "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
   "source_url": "https://clevelandart.org/art/1962.151",
   "classification_raw": "painting"
- },
- {
-  "id": "cma:148798",
-  "node": "cma",
-  "title": "Nome Gods Bearing Offerings",
-  "artist": "Unknown",
-  "date": "c. 1391–1353 BCE",
-  "year_start": -1391,
-  "year_end": -1353,
-  "culture": "Egypt, New Kingdom (1540–1069 BCE), Dynasty 18, reign of Amenhotep III (1390–1352 BCE)",
-  "medium": "painted limestone",
-  "classification": "sculpture",
-  "dimensions": "Overall: 66 x 133 cm (26 x 52 3/8 in.)",
-  "description": "These blocks from a temple wall have preserved their original painted decoration to a remarkable degree. The four portly figures in the lower register bear emblems on their heads identifying them as nomes, or provinces, of ancient Egypt. Carrying trays heaped with offerings and leading sacrificial animals, they personify the bounty of the land. First (on the right) is the Oryx Nome, followed by the Dog Nome, the Falcon Nome, and the Double Scepter Nome. The face of each nome figure is a miniature portrait of Amenhotep III, and each recites a speech in the king's name. The first figure says,…",
-  "tags": [
-   "ancient egypt",
-   "egyptian and ancient near eastern art",
-   "egypt - new kingdom"
-  ],
-  "image": "img/cma-148798.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1976.51/1976.51_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1976.51",
-  "classification_raw": "sculpture"
  },
  {
   "id": "cma:131670",
@@ -8004,31 +7608,6 @@
   "classification_raw": "ceramic"
  },
  {
-  "id": "cma:123273",
-  "node": "cma",
-  "title": "Pharmacy Bottle",
-  "artist": "Unknown",
-  "date": "c. 1500–1510",
-  "year_start": 1500,
-  "year_end": 1510,
-  "culture": "Italy, Papal States, Faenza",
-  "medium": "tin-glazed earthenware (maiolica)",
-  "classification": "ceramic",
-  "dimensions": "Overall: 38.8 cm (15 1/4 in.)",
-  "description": "Pharmacy bottles that lined the shelves of Renaissance pharmacies often held medicinal herbs, spices, and ointments. The inscription on this bottle reads SCABIOS, or “scabious water,” which may refer to a teasel root compound that was used to clean and decontaminate velvet.",
-  "tags": [
-   "renaissance",
-   "decorative art and design",
-   "decorative arts"
-  ],
-  "image": "img/cma-123273.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1943.52.1/1943.52.1_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/1943.52.1",
-  "classification_raw": "ceramic"
- },
- {
   "id": "cma:124131",
   "node": "cma",
   "title": "Saltcellar",
@@ -8076,31 +7655,6 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1943.54",
-  "classification_raw": "ceramic"
- },
- {
-  "id": "cma:124132",
-  "node": "cma",
-  "title": "Saltcellar",
-  "artist": "the Patanazzi Family",
-  "date": "c. 1570–90",
-  "year_start": 1570,
-  "year_end": 1590,
-  "culture": "Italy, Urbino, 16th century",
-  "medium": "tin-glazed earthenware (maiolica)",
-  "classification": "ceramic",
-  "dimensions": "Overall: 20.3 x 21 x 12.8 cm (8 x 8 1/4 x 5 1/16 in.)",
-  "description": "During the Italian Renaissance of the 1400s and 1500s, nobles and merchants eager to express their wealth and sophistication ordered ceramics for dining, display, and storage. Known as maiolica, because it resembled the brightly colored ceramics from the Mediterranean island of Majorca, these ceramic vessels were covered with a tin glaze that provided an opaque white surface on which colorful decoration could be painted.",
-  "tags": [
-   "renaissance",
-   "decorative art and design",
-   "decorative arts"
-  ],
-  "image": "img/cma-124132.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1945.126.2/1945.126.2_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. Philip R. Mather",
-  "source_url": "https://clevelandart.org/art/1945.126.2",
   "classification_raw": "ceramic"
  },
  {

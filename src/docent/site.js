@@ -2,6 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/docent.js";
+import { withLocalFallback } from "./js/core.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -46,6 +47,9 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      const streamTurn = booted.engine.streamTurn.bind(booted.engine);
+      booted.engine.streamTurn = (text, opts) =>
+        withLocalFallback(streamTurn(text, opts), () => App.page.quickPlan(text));
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

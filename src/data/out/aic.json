@@ -742,68 +742,6 @@
   "classification_raw": "vessel"
  },
  {
-  "id": "aic:253",
-  "node": "aic",
-  "title": "Hydria (Water Jar)",
-  "artist": "Ancient Greek",
-  "date": "about 300 BCE",
-  "year_start": -300,
-  "year_end": -300,
-  "culture": "Nola",
-  "medium": "terracotta, black-glaze",
-  "classification": "ceramic",
-  "dimensions": "27.9 × 17.7 × 14.6 cm (11 × 7 × 5 3/4 in.)",
-  "description": null,
-  "tags": [
-   "water",
-   "waves",
-   "abstract",
-   "greek",
-   "apulian",
-   "ancient"
-  ],
-  "image": "img/aic-253.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/9af8c354-e223-256b-6aa9-71738010d4d5/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Museum Purchase Fund. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/253",
-  "classification_raw": "vessel"
- },
- {
-  "id": "aic:97933",
-  "node": "aic",
-  "title": "Water Lily Pond",
-  "artist": "Claude Monet",
-  "date": "1917–19",
-  "year_start": 1917,
-  "year_end": 1919,
-  "culture": "France",
-  "medium": "Oil on canvas",
-  "classification": "painting",
-  "dimensions": "130.2 × 201.9 cm (51 1/2 × 79 1/2 in.); Framed: 147.4 × 218.5 × 9.9 cm (58 × 86 × 3 7/8 in.)",
-  "description": "During World War I, after several years of inactivity because of bad health and grief over the death of his second wife, Claude Monet embarked on a period of intense work. Building a large studio and improving his garden, he began a group of monumental paintings of water lilies that he would later offer to the French state. Alongside this project, he painted a suite of 19 smaller canvases, including the present one. There is evidence—including a few photographs of the artist working in his garden—that Monet conceived these paintings outdoors and then reworked them in his studio. By this last…",
-  "tags": [
-   "impressionism",
-   "water",
-   "landscapes",
-   "pond",
-   "water lilies",
-   "nymphaea",
-   "flowers",
-   "reflections",
-   "green (color)",
-   "foliage",
-   "garden",
-   "20th century"
-  ],
-  "image": "img/aic-97933.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/7a23ad22-2044-6d7d-6315-9b101dadc559/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mrs. Harvey Kaplan. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/97933",
-  "classification_raw": "painting"
- },
- {
   "id": "aic:38666",
   "node": "aic",
   "title": "The Water Fan",
@@ -1241,31 +1179,6 @@
   "credit": "Art Institute of Chicago, Purchased with funds provided by Mrs. Herbert A. Vance; Americana, Lacy Armour, and Roger McCormick endowment funds; through prior gifts of Dr. and Mrs. R. Gordon Brown, Emily Crane Chadbourne; through prior acquisition of the George F. Harding Collection; through prior gifts of Brooks McCormick and James S. Pennington. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/152747",
   "classification_raw": "painting"
- },
- {
-  "id": "aic:89503",
-  "node": "aic",
-  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjurokkei)\"",
-  "artist": "Katsushika Hokusai",
-  "date": "1830/33",
-  "year_start": 1825,
-  "year_end": 1838,
-  "culture": "Japan",
-  "medium": "Color woodblock print; oban",
-  "classification": "print",
-  "dimensions": "25.4 × 37.6 cm (10 × 14 3/4 in.)",
-  "description": "Katsushika Hokusai’s much celebrated series, Thirty-Six Views of Mount Fuji (Fugaku sanjûrokkei), was begun in 1830, when the artist was 70 years old. This tour-de-force series established the popularity of landscape prints, which continues to this day. Perhaps most striking about the series is Hokusai’s copious use of the newly affordable Berlin blue pigment, featured in many of the compositions in the color for the sky and water. Mount Fuji is the protagonist in each scene, viewed from afar or up close, during various weather conditions and seasons, and from all directions. The most famous…",
-  "tags": [
-   "water",
-   "waves",
-   "japanese (culture or style)"
-  ],
-  "image": "img/aic-89503.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/2fa24f36-cc26-41b6-4b49-12bba2a6c1c8/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Clarence Buckingham Collection. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/89503",
-  "classification_raw": "print"
  },
  {
   "id": "aic:11",
@@ -2065,33 +1978,6 @@
   "classification_raw": "vessel"
  },
  {
-  "id": "aic:1890",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "16th century",
-  "year_start": 1501,
-  "year_end": 1600,
-  "culture": "Italy",
-  "medium": "Silk, plain weave with plain interlacings of secondary binding warps and supplementary patterning wefts",
-  "classification": "textile",
-  "dimensions": "30.7 × 49.8 cm (12 1/8 × 19 5/8 in.); Weft repeat: H.: 25.5 cm (10 in.)",
-  "description": null,
-  "tags": [
-   "animals",
-   "crowns",
-   "birds",
-   "flowers",
-   "foliage"
-  ],
-  "image": "img/aic-1890.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/1857e961-28af-8e65-f840-fe8189f45f96/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/1890",
-  "classification_raw": "textile"
- },
- {
   "id": "aic:189715",
   "node": "aic",
   "title": "King Vulture",
@@ -2193,32 +2079,6 @@
   "credit": "Art Institute of Chicago, Wilson L. Mead Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/111377",
   "classification_raw": "painting"
- },
- {
-  "id": "aic:1908",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "1575/1600",
-  "year_start": 1575,
-  "year_end": 1600,
-  "culture": "Italy",
-  "medium": "Silk, plain weave with plain interlacings of secondary binding warps and supplementary patterning wefts",
-  "classification": "textile",
-  "dimensions": "55.5 × 37.4 cm (21 7/8 × 14 3/4 in.); Repeat: 34.5 × 17.5 cm (13 5/8 × 6 7/8 in.)",
-  "description": null,
-  "tags": [
-   "animals",
-   "flowers",
-   "birds",
-   "fountains"
-  ],
-  "image": "img/aic-1908.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/b7d5c25c-b6bb-b9f1-539c-54cffaba61af/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/1908",
-  "classification_raw": "textile"
  },
  {
   "id": "aic:8983",
@@ -4625,34 +4485,6 @@
   "credit": "Art Institute of Chicago, Lacy Armour Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/160236",
   "classification_raw": "sculpture"
- },
- {
-  "id": "aic:164",
-  "node": "aic",
-  "title": "Column-Krater (Mixing Bowl)",
-  "artist": "Ancient Greek",
-  "date": "about 460 BCE",
-  "year_start": -460,
-  "year_end": -460,
-  "culture": "Athens",
-  "medium": "terracotta, red-figure",
-  "classification": "ceramic",
-  "dimensions": "46.5 × 45.6 × 38 cm (18 1/4 × 18 × 15 in.)",
-  "description": "The Greeks diluted their wine by blending it with water. The master of ceremonies at the symposium, or drinking party for men, determined the ratio of wine to water, both of which were poured into a large mixing bowl, like this one. This particular shape is called a column krater after its columnar handles. It is decorated with a mythological scene. Salmoneus, king of Elis, pretended to be Zeus by imitating the sound of thunder and the appearance of lightning. Angered at his impudence, here Zeus strikes Salmoneus dead with a real lightning bolt.",
-  "tags": [
-   "mythology",
-   "mythological figures",
-   "drinking",
-   "zeus",
-   "attic",
-   "red-figure"
-  ],
-  "image": "img/aic-164.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/f7c96efa-2b60-565e-3b03-a3acf7f79ea9/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Philip D. Armour and Charles L. Hutchinson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/164",
-  "classification_raw": "vessel"
  },
  {
   "id": "aic:59798",
@@ -7717,32 +7549,6 @@
   "classification_raw": "sculpture"
  },
  {
-  "id": "aic:795",
-  "node": "aic",
-  "title": "Kesa",
-  "artist": "Japan",
-  "date": "Edo period (1615–1868), 18th century",
-  "year_start": 1701,
-  "year_end": 1800,
-  "culture": "Japan",
-  "medium": "plain compound twill, double weave; silk and gilt-paper",
-  "classification": "other",
-  "dimensions": "214.7 × 109.3 cm (84 1/2 × 43 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "fish",
-   "animals",
-   "edo (japanese period)"
-  ],
-  "image": "img/aic-795.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/2fa88251-065a-8c94-d918-63bfd5c866c0/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of The Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/795",
-  "classification_raw": "religious/ritual object"
- },
- {
   "id": "aic:149104",
   "node": "aic",
   "title": "A Perspective View: The Two Deva Kings Gate of Kinryuzan Temple (Ukie: Kinryuzan niomon no zu)",
@@ -7797,32 +7603,6 @@
   "classification_raw": "costume and accessories"
  },
  {
-  "id": "aic:22588",
-  "node": "aic",
-  "title": "Atsuita karaori (Noh Costume)",
-  "artist": "Japan",
-  "date": "Edo period (1615–1868), 1775/1800",
-  "year_start": 1775,
-  "year_end": 1800,
-  "culture": "Japan",
-  "medium": "Silk, twill weave; gold-leaf-over-lacquered-paper strips; lined with silk, plain weave",
-  "classification": "textile",
-  "dimensions": "168.2 × 146.3 cm (66 1/4 × 57 5/8 in.)\nShoulder to hem length: 56.3 cm (22 1/4 in.)\nSleeve length: 103.2 cm (40 5/8 in.)\nWidth at hem: 75.7 cm (29 3/4 in.)\nWidth of sleeve panel: 38.3 cm (15 1/8 in.)\nWidth of center front panel hem overlap: 21.7 cm (8 1/2 in.)\nWidth of collar band: 10.5 cm (4 1/8 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "edo (japanese period)",
-   "asian",
-   "japanism"
-  ],
-  "image": "img/aic-22588.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/045fade3-273e-d456-c295-25ebd262e732/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Natalie Gookin in memory of Frederick W. Gookin. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/22588",
-  "classification_raw": "textile"
- },
- {
   "id": "aic:111380",
   "node": "aic",
   "title": "Seated Bodhisattva",
@@ -7873,30 +7653,6 @@
   "credit": "Art Institute of Chicago, Kate S. Buckingham Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/7500",
   "classification_raw": "sculpture"
- },
- {
-  "id": "aic:794",
-  "node": "aic",
-  "title": "Kesa",
-  "artist": "Japan",
-  "date": "late Edo period (1789–1868), late 18th/early 19th century",
-  "year_start": 1775,
-  "year_end": 1825,
-  "culture": "Japan",
-  "medium": "silk and gilt-paper; compound satin weave",
-  "classification": "other",
-  "dimensions": "202.1 × 109.3 cm (79 1/2 × 43 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "edo (japanese period)"
-  ],
-  "image": "img/aic-794.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/17eb38cf-28b1-0674-9184-ca4d286f54fc/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/794",
-  "classification_raw": "religious/ritual object"
  },
  {
   "id": "aic:18410",
@@ -8007,30 +7763,6 @@
   "classification_raw": "textile"
  },
  {
-  "id": "aic:792",
-  "node": "aic",
-  "title": "Kesa",
-  "artist": "Japan",
-  "date": "late Edo period (1615–1868), late 18th century",
-  "year_start": 1775,
-  "year_end": 1800,
-  "culture": "Japan",
-  "medium": "plain compound twill weave, silk and gilt-paper",
-  "classification": "other",
-  "dimensions": "121.9 × 221 cm (48 × 87 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "edo (japanese period)"
-  ],
-  "image": "img/aic-792.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/05a01e54-0fd7-0faa-94ef-6cfe02080900/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/792",
-  "classification_raw": "religious/ritual object"
- },
- {
   "id": "aic:88789",
   "node": "aic",
   "title": "Nuihaku (Noh Costume)",
@@ -8056,30 +7788,6 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Purchased with funds provided by Mrs. Charles H. Worcester. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/88789",
-  "classification_raw": "textile"
- },
- {
-  "id": "aic:11209",
-  "node": "aic",
-  "title": "Kesa",
-  "artist": "Japan",
-  "date": "Edo period (1615–1868), late 18th/early 19th century",
-  "year_start": 1775,
-  "year_end": 1833,
-  "culture": "Japan",
-  "medium": null,
-  "classification": "textile",
-  "dimensions": "212.1 × 119.4 cm (83 1/2 × 47 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "edo (japanese period)"
-  ],
-  "image": "img/aic-11209.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/d3d0599f-ac17-02a2-df0d-78c5cf30116f/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/11209",
   "classification_raw": "textile"
  },
  {
@@ -8826,29 +8534,6 @@
   "classification_raw": "textile"
  },
  {
-  "id": "aic:14690",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "Late 14th/15th century",
-  "year_start": 1325,
-  "year_end": 1375,
-  "culture": "Lucca",
-  "medium": "Silk and gilt-animal-substrate-wrapped linen, warp-float faced 3:1 twill weave with supplementary patterning wefts bound by secondary binding warps in (weft-float faced 1:3) twill interlacings (on reverse face secondary binding warps and supplementary wefts form detached interlacing)",
-  "classification": "textile",
-  "dimensions": "35 × 44.1 cm (13 3/4 × 17 3/8 in.); Weft repeat: H.: 13.4 cm (5 1/4 in.)",
-  "description": null,
-  "tags": [
-   "renaissance"
-  ],
-  "image": "img/aic-14690.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/b4ccdf0f-8b1b-2969-e447-5402cbe56985/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Purchased with funds provided by Mr. and Mrs. John V. Farwell, III. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/14690",
-  "classification_raw": "textile"
- },
- {
   "id": "aic:1895",
   "node": "aic",
   "title": "Panel",
@@ -8869,29 +8554,6 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/1895",
-  "classification_raw": "textile"
- },
- {
-  "id": "aic:14693",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "1401-1425",
-  "year_start": 1401,
-  "year_end": 1425,
-  "culture": "Italy",
-  "medium": "Silk and gilt-animal-substrate-wrapped linen, warp-float faced 2:1 'S' twill weave with weft-float faced 1:3 'S' twill interlacings of secondary binding warps and supplementary patterning wefts",
-  "classification": "textile",
-  "dimensions": "50.7 × 43.9 cm (20 × 17 1/4 in.); Repeat: 45.8 × 22.2 cm (18 × 8 3/4 in.)",
-  "description": null,
-  "tags": [
-   "renaissance"
-  ],
-  "image": "img/aic-14693.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/155c11f8-0e76-501f-12eb-bd1f6d06aaa2/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. John V. Farwell, III. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/14693",
   "classification_raw": "textile"
  },
  {
@@ -8916,30 +8578,6 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. William J. Robertson. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/156525",
-  "classification_raw": "textile"
- },
- {
-  "id": "aic:103440",
-  "node": "aic",
-  "title": "\"Renaissance\" Fringe",
-  "artist": "Italy",
-  "date": "16th century",
-  "year_start": 1501,
-  "year_end": 1600,
-  "culture": "Italy",
-  "medium": "Silk and gold gilt strip wound around a silk fiber core, plain weave with supplementary patterning weft extended loop fringe",
-  "classification": "textile",
-  "dimensions": "15.2 × 15 cm (6 × 3 in.)",
-  "description": null,
-  "tags": [
-   "renaissance",
-   "european"
-  ],
-  "image": "img/aic-103440.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/c4983161-b315-cbb8-e28e-218f5ffbdc33/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. William J. Robertson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/103440",
   "classification_raw": "textile"
  },
  {
@@ -8974,77 +8612,6 @@
   "credit": "Art Institute of Chicago, Bequest of Arthur Rubloff. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/74048",
   "classification_raw": "sculpture"
- },
- {
-  "id": "aic:156524",
-  "node": "aic",
-  "title": "\"Renaissance\" Fringe",
-  "artist": "Italy",
-  "date": "16th century",
-  "year_start": 1501,
-  "year_end": 1600,
-  "culture": "Italy",
-  "medium": "Silk and gold gilt strip wound around silk fiber core, warp-faced plain weave with extended ground wefts loop fringe",
-  "classification": "textile",
-  "dimensions": "16.5 × 2.2 cm (6 1/2 × 7/8 in.)",
-  "description": null,
-  "tags": [
-   "renaissance",
-   "european"
-  ],
-  "image": "img/aic-156524.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/2dcb6db4-b401-7410-c866-02e89aae11ae/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. William J. Robertson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/156524",
-  "classification_raw": "textile"
- },
- {
-  "id": "aic:156526",
-  "node": "aic",
-  "title": "\"Renaissance\" Fringe",
-  "artist": "Italy",
-  "date": "16th century",
-  "year_start": 1501,
-  "year_end": 1600,
-  "culture": "Italy",
-  "medium": "Silk and gold gilt strip wound around silk fiber core, plain weave with supplementary patterning weft loop fringe and extended ground weft cut fringe",
-  "classification": "textile",
-  "dimensions": "63 × 2.2 cm (24 3/4 × 7/8 in.)",
-  "description": null,
-  "tags": [
-   "renaissance",
-   "european"
-  ],
-  "image": "img/aic-156526.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/35a9db76-b943-6caa-78cc-ae77e367983a/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. William J. Robertson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/156526",
-  "classification_raw": "textile"
- },
- {
-  "id": "aic:14684",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "14th century",
-  "year_start": 1325,
-  "year_end": 1375,
-  "culture": "Lucca",
-  "medium": "Silk, gilt-animal-substrate-wrapped linen, warp-float faced 2:1 twill weave with supplementary patterning wefts bound by secondary binding warps in weft-float faced 1:3 twill interlacings; left selvage present",
-  "classification": "textile",
-  "dimensions": "30.8 × 26.1 cm (12 1/8 × 10 1/4 in.)",
-  "description": null,
-  "tags": [
-   "renaissance"
-  ],
-  "image": "img/aic-14684.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/abe1d99e-c57d-ef66-f915-a50279e8cd70/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Purchased with funds provided by Mr. and Mrs. John V. Farwell, III. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/14684",
-  "classification_raw": "textile"
  },
  {
   "id": "aic:110760",
@@ -9141,32 +8708,6 @@
   "credit": "Art Institute of Chicago, Robert A. Waller Memorial Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/80084",
   "classification_raw": "painting"
- },
- {
-  "id": "aic:1948",
-  "node": "aic",
-  "title": "Fragment",
-  "artist": "Italy",
-  "date": "1425-1475",
-  "year_start": 1425,
-  "year_end": 1475,
-  "culture": "Italy",
-  "medium": "Silk and gilt-animal-substrate-wrapped linen, twill weave with twill interlacings of secondary binding warps and supplementary patterning wefts",
-  "classification": "textile",
-  "dimensions": "32 × 36.2 cm (12 5/8 × 14 1/4 in.); Repeat: 21.2 × 17.7 cm (8 3/8 × 7 in.)",
-  "description": null,
-  "tags": [
-   "renaissance",
-   "cherubs",
-   "flowers",
-   "suns"
-  ],
-  "image": "img/aic-1948.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/37224ded-0d57-5071-17b9-27b986567255/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/1948",
-  "classification_raw": "textile"
  },
  {
   "id": "aic:50993",

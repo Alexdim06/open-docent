@@ -1,153 +1,64 @@
 {
- "generated": "2026-12-18T21:05:26.211Z",
- "total": 1049,
- "image_bytes": 46604093,
+ "generated": "2026-12-19T15:36:45.783Z",
+ "total": 959,
+ "image_bytes": 42865181,
  "per_node": {
-  "aic": 346,
-  "cma": 351,
-  "met": 352
+  "aic": 328,
+  "cma": 333,
+  "met": 298
  },
  "per_classification": {
-  "painting": 301,
-  "metalwork": 24,
-  "glass": 10,
-  "vessel": 23,
-  "sculpture": 78,
-  "print": 191,
-  "religious/ritual object": 7,
-  "decorative arts": 2,
-  "drawing and watercolor": 20,
+  "painting": 306,
+  "metalwork": 50,
+  "glass": 15,
+  "ceramic": 91,
+  "sculpture": 93,
+  "print": 186,
+  "other": 26,
+  "drawing": 104,
   "photograph": 43,
-  "ceramic": 59,
-  "textile": 34,
-  "architectural drawing": 6,
-  "coin": 3,
-  "coverings and hangings": 1,
-  "architectural fragment": 2,
-  "furniture": 1,
-  "funerary object": 5,
-  "book": 1,
-  "costume and accessories": 3,
-  "furniture and woodwork": 1,
-  "drawing": 72,
-  "lamp": 1,
-  "miscellaneous": 1,
-  "portrait miniature": 8,
-  "jade": 3,
-  "velvet": 1,
-  "jewelry": 3,
-  "bound volume": 3,
-  "arms and armor": 3,
-  "lace": 1,
-  "manuscript": 2,
-  "silver": 1,
-  "lacquer": 2,
-  "portfolio": 1,
-  "tools and equipment": 1,
-  "amulet": 2,
-  "funerary equipment": 2,
-  "chordophone-lute-plucked-fretted": 2,
-  "vigil light": 4,
-  "hanging light": 6,
-  "side-light": 1,
-  "woodwork": 1,
-  "glass-stained": 2,
-  "metalwork-silver": 4,
-  "metalwork-gilt bronze": 3,
-  "water cooler": 2,
-  "water carafe": 1,
-  "water pitcher": 3,
-  "water goblet": 1,
-  "pitcher": 3,
-  "unknown": 2,
-  "textiles-velvet": 1,
-  "glass-painted": 2,
-  "watercolor, miniature": 1,
-  "painting, miniature": 2,
-  "manuscripts and illuminations": 1,
-  "firearms-guns-wheellock": 1,
-  "ceramics-sculpture": 1,
-  "sculpture-plaster": 1,
-  "metal-ornament": 3,
-  "figurine, animal": 6,
-  "animal amulet": 1,
-  "animal figure": 1,
-  "figurine, animal head": 1,
-  "pilgrim vase": 1,
-  "sugar bowl": 1,
-  "watercolor": 5,
-  "plate": 1,
-  "woodwork-furniture": 1,
-  "flask": 1,
-  "ceramics-porcelain": 1,
-  "codex": 1,
-  "ax, long": 1,
-  "plaquette": 2,
-  "costume": 1,
-  "sculpture-miniature": 2,
-  "music stand": 1,
-  "idiophone": 14,
-  "music rack": 1,
-  "metalwork-gold and platinum": 3,
-  "ceramics-porcelain-export": 2,
-  "terracotta": 1,
-  "photographic equipment": 1,
-  "chordophone-lute-bowed-unfretted": 1,
-  "sculpture-bronze": 7,
-  "aerophone-reed vibrated-double reed": 1,
-  "ceramics-container": 2,
-  "chordophone-zither-plucked-long zither": 1,
-  "album": 2,
-  "illustrated books": 1,
-  "inrō": 1,
-  "ceramics-pottery": 1,
-  "medals and plaquettes": 3,
-  "statuette, standing goddess,  upper egypt": 1,
-  "statuette, standing goddess, lower egypt": 1,
-  "amulet, crown, upper egypt": 1,
-  "amulet, crown of lower egypt": 1,
-  "enamel": 1,
-  "gold and silver": 1,
-  "sealing": 3
+  "textile": 31,
+  "furniture": 6,
+  "manuscript": 8
  },
  "per_theme": {
   "light": {
    "aic": 22,
    "cma": 22,
-   "met": 22
+   "met": 12
   },
   "water": {
-   "aic": 48,
-   "cma": 22,
-   "met": 22
+   "aic": 45,
+   "cma": 19,
+   "met": 17
   },
   "portrait": {
    "aic": 24,
    "cma": 22,
-   "met": 22
+   "met": 21
   },
   "animals": {
-   "aic": 39,
-   "cma": 22,
-   "met": 26
+   "aic": 36,
+   "cma": 18,
+   "met": 16
   },
   "city": {
    "aic": 24,
-   "cma": 22,
-   "met": 22
+   "cma": 21,
+   "met": 20
   },
   "war": {
    "aic": 22,
-   "cma": 23,
-   "met": 22
+   "cma": 21,
+   "met": 17
   },
   "music": {
    "aic": 22,
    "cma": 22,
-   "met": 23
+   "met": 10
   },
   "mythology": {
-   "aic": 32,
+   "aic": 31,
    "cma": 22,
    "met": 22
   },
@@ -159,12 +70,12 @@
   "landscape": {
    "aic": 29,
    "cma": 22,
-   "met": 22
+   "met": 20
   },
   "the sea": {
    "aic": 22,
    "cma": 23,
-   "met": 22
+   "met": 20
   },
   "women artists": {
    "aic": 31,
@@ -172,22 +83,22 @@
    "met": 22
   },
   "japan": {
-   "aic": 22,
-   "cma": 24,
-   "met": 22
+   "aic": 17,
+   "cma": 19,
+   "met": 21
   },
   "ancient egypt": {
    "aic": 21,
-   "cma": 24,
-   "met": 22
+   "cma": 23,
+   "met": 20
   },
   "renaissance": {
-   "aic": 25,
-   "cma": 26,
-   "met": 22
+   "aic": 18,
+   "cma": 24,
+   "met": 21
   },
   "impressionism": {
-   "aic": 57,
+   "aic": 56,
    "cma": 26,
    "met": 22
   }

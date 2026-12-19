@@ -247,3 +247,24 @@ export function parseRequest(text) {
   if (!audience && adult) audience = "adults";
   return { duration_min: minutes ? Number(minutes[1]) : null, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : "secondary" };
 }
+
+// ---- AI provider fallback ---------------------------------------------------------
+export const AI_DOWN_NOTE = "AI unavailable, showing local results";
+
+/** True for a provider that cannot be reached: network error, HTTP 4xx/5xx or 429. */
+export function isProviderFailure(e) {
+  if (e?.code === "LLM_NETWORK_ERROR" || e?.name === "ProviderError") return true;
+  return /failed to fetch|fetch failed|networkerror|load failed|couldn.t connect|rate limit|too many requests|\b[45]\d\d\b/i.test(String(e?.message || e));
+}
+
+/** Wrap a turn stream: on a provider failure run `fallback` (local search) and end with the short note. */
+export function withLocalFallback(stream, fallback) {
+  async function* run() {
+    try { yield* stream; } catch (e) {
+      if (!isProviderFailure(e)) throw e;
+      fallback();
+      throw new Error(AI_DOWN_NOTE);
+    }
+  }
+  return Object.assign(run(), { steer: (t) => stream.steer?.(t) });
+}

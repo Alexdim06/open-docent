@@ -13,7 +13,7 @@
 Runtime: copy of `vendor/agentic-web/skills/agentify-website/runtime/` (Apache-2.0, keep LICENSE.txt). Never edit `vendor/`.
 
 ## Records
-Every record matches `artwork.schema.json`. Only CC0 / public-domain objects. 250–400 records per node, varied periods and media, chosen so the themes below have hits in every node: light, water, portrait, animals, city, war, music, mythology, everyday life, nature/landscape, the sea, women artists, Japan, ancient Egypt, Renaissance, Impressionism.
+Every record matches `artwork.schema.json`. Only open access (CC0 / public domain) objects. 250–400 records per node, varied periods and media, chosen so the themes below have hits in every node: light, water, portrait, animals, city, war, music, mythology, everyday life, nature/landscape, the sea, women artists, Japan, ancient Egypt, Renaissance, Impressionism.
 
 ## Collection Node: agent actions (site actions, also shared to peers through the bridge)
 | Action | Effect | Args | Returns |

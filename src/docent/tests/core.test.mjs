@@ -47,3 +47,16 @@ test("request parsing and prompts", () => {
   assert.equal(parseRequest("animals for 8-year-olds").level, "primary");
   assert.equal(defaultQuestions(a, "primary").length, 2);
 });
+
+test("provider failure falls back to local search with a short note", async () => {
+  const { isProviderFailure, withLocalFallback, AI_DOWN_NOTE } = await import("../js/core.js");
+  for (const m of ["Failed to fetch", "HTTP 429 Too Many Requests", "503 Service Unavailable", "401 unauthorized"]) assert.ok(isProviderFailure(new Error(m)), m);
+  assert.equal(isProviderFailure(new Error("bad tool call")), false);
+  let ran = 0;
+  async function* bad() { yield { type: "x" }; throw new Error("429 rate limit"); }
+  await assert.rejects(async () => { for await (const _ of withLocalFallback(bad(), () => ran++)); }, { message: AI_DOWN_NOTE });
+  assert.equal(ran, 1);
+  async function* other() { throw new Error("boom"); }
+  await assert.rejects(async () => { for await (const _ of withLocalFallback(other(), () => ran++)); }, { message: "boom" });
+  assert.equal(ran, 1);
+});

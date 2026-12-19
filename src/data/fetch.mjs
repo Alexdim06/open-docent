@@ -191,6 +191,12 @@ async function pool(items, n, fn) {
   return res;
 }
 
+// Keep the first record of each title+artist within one museum.
+export function dedupe(records) {
+  const seen = new Set();
+  return records.filter((r) => { const k = `${r.title}|${r.artist}`.trim().toLowerCase(); return !seen.has(k) && seen.add(k); });
+}
+
 async function fetchNode(node) {
   const ad = adapters[node];
   const byId = new Map(); // id -> {record, imgUrl}
@@ -216,7 +222,7 @@ async function fetchNode(node) {
   let cands = [...byId.values()];
   console.log(`${node}: downloading ${cands.length} images`);
   const ok = await pool(cands, 4, (m) => thumb(m.imgUrl, join(OUT, m.record.image), node === 'aic' ? AIC_H : {}));
-  let records = cands.filter((_, i) => ok[i]).map((m) => ({ ...m.record, classification_raw: m.record.classification, classification: normClass(m.record.classification) })).slice(0, MAX);
+  let records = dedupe(cands.filter((_, i) => ok[i]).map((m) => ({ ...m.record, classification_raw: m.record.classification, classification: normClass(m.record.classification) }))).slice(0, MAX);
   // Drop images no longer referenced by this node (re-runs).
   const keep = new Set(records.map((r) => r.image.slice(4)));
   for (const f of await readdir(IMG)) if (f.startsWith(`${node}-`) && !keep.has(f)) await unlink(join(IMG, f));
