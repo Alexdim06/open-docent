@@ -251,7 +251,7 @@ class DocentPage {
         <h3>Credits and licences</h3>
         <ol>${s.works.map((w) => {
           const r = this.record(w.id);
-          return `<li>${esc(r.title)}, ${esc(r.artist)}. ${esc(NODES[r.node].museum)}${r.credit ? `, ${esc(r.credit)}` : ""}. ${esc(r.license)}. <a href="${esc(safeUrl(r.source_url))}">${esc(r.source_url)}</a></li>`;
+          return `<li>${esc(r.title)}, ${esc(r.artist)}. ${esc(r.credit && r.credit.toLowerCase().includes(NODES[r.node].museum.replace(/^the /i, "").toLowerCase()) ? r.credit : [NODES[r.node].museum, r.credit].filter(Boolean).join(", "))}. ${esc(r.license)}. <a href="${esc(safeUrl(r.source_url))}">${esc(r.source_url)}</a></li>`;
         }).join("")}</ol>
         <p>Images and data come from each museum's open-access programme (CC0 / public domain), served by unofficial Open Docent Collection Nodes. No museum made or endorses this handout. Questions are prompts for looking, not facts about the works.</p>
       </footer>`;

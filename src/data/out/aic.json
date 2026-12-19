@@ -742,6 +742,68 @@
   "classification_raw": "vessel"
  },
  {
+  "id": "aic:253",
+  "node": "aic",
+  "title": "Hydria (Water Jar)",
+  "artist": "Ancient Greek",
+  "date": "about 300 BCE",
+  "year_start": -300,
+  "year_end": -300,
+  "culture": "Nola",
+  "medium": "terracotta, black-glaze",
+  "classification": "ceramic",
+  "dimensions": "27.9 × 17.7 × 14.6 cm (11 × 7 × 5 3/4 in.)",
+  "description": null,
+  "tags": [
+   "water",
+   "waves",
+   "abstract",
+   "greek",
+   "apulian",
+   "ancient"
+  ],
+  "image": "img/aic-253.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/9af8c354-e223-256b-6aa9-71738010d4d5/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Museum Purchase Fund. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/253",
+  "classification_raw": "vessel"
+ },
+ {
+  "id": "aic:97933",
+  "node": "aic",
+  "title": "Water Lily Pond",
+  "artist": "Claude Monet",
+  "date": "1917–19",
+  "year_start": 1917,
+  "year_end": 1919,
+  "culture": "France",
+  "medium": "Oil on canvas",
+  "classification": "painting",
+  "dimensions": "130.2 × 201.9 cm (51 1/2 × 79 1/2 in.); Framed: 147.4 × 218.5 × 9.9 cm (58 × 86 × 3 7/8 in.)",
+  "description": "During World War I, after several years of inactivity because of bad health and grief over the death of his second wife, Claude Monet embarked on a period of intense work. Building a large studio and improving his garden, he began a group of monumental paintings of water lilies that he would later offer to the French state. Alongside this project, he painted a suite of 19 smaller canvases, including the present one. There is evidence—including a few photographs of the artist working in his garden—that Monet conceived these paintings outdoors and then reworked them in his studio. By this last…",
+  "tags": [
+   "impressionism",
+   "water",
+   "landscapes",
+   "pond",
+   "water lilies",
+   "nymphaea",
+   "flowers",
+   "reflections",
+   "green (color)",
+   "foliage",
+   "garden",
+   "20th century"
+  ],
+  "image": "img/aic-97933.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/7a23ad22-2044-6d7d-6315-9b101dadc559/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Mrs. Harvey Kaplan. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/97933",
+  "classification_raw": "painting"
+ },
+ {
   "id": "aic:38666",
   "node": "aic",
   "title": "The Water Fan",
@@ -1007,7 +1069,7 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Ethel T. Scarborough Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/126858",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "aic:105316",
@@ -1205,40 +1267,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "aic:862",
-  "node": "aic",
-  "title": "Portrait of an Artist",
-  "artist": "Follower of Frans Hals",
-  "date": "1644",
-  "year_start": 1644,
-  "year_end": 1644,
-  "culture": "Holland",
-  "medium": "Oil on canvas",
-  "classification": "painting",
-  "dimensions": "82.6 × 64.8 cm (32 1/2 × 25 1/2 in.); Framed: 109 × 91.5 × 3.5 cm (42 7/8 × 36 × 1 3/8 in.)",
-  "description": null,
-  "tags": [
-   "portrait",
-   "portraits: male subject",
-   "artist",
-   "black (color)",
-   "hat",
-   "man",
-   "portraits",
-   "white (color)",
-   "century of progress",
-   "world's fairs",
-   "chicago world's fairs",
-   "17th century"
-  ],
-  "image": "img/aic-862.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/c95d58bf-fe9e-e5bb-2c71-ab8bad984759/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Charles L. Hutchinson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/862",
-  "classification_raw": "painting"
- },
- {
   "id": "aic:80607",
   "node": "aic",
   "title": "Self-Portrait",
@@ -1273,6 +1301,40 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Joseph Winterbotham Collection. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/80607",
+  "classification_raw": "painting"
+ },
+ {
+  "id": "aic:862",
+  "node": "aic",
+  "title": "Portrait of an Artist",
+  "artist": "Follower of Frans Hals",
+  "date": "1644",
+  "year_start": 1644,
+  "year_end": 1644,
+  "culture": "Holland",
+  "medium": "Oil on canvas",
+  "classification": "painting",
+  "dimensions": "82.6 × 64.8 cm (32 1/2 × 25 1/2 in.); Framed: 109 × 91.5 × 3.5 cm (42 7/8 × 36 × 1 3/8 in.)",
+  "description": null,
+  "tags": [
+   "portrait",
+   "portraits: male subject",
+   "artist",
+   "black (color)",
+   "hat",
+   "man",
+   "portraits",
+   "white (color)",
+   "century of progress",
+   "world's fairs",
+   "chicago world's fairs",
+   "17th century"
+  ],
+  "image": "img/aic-862.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/c95d58bf-fe9e-e5bb-2c71-ab8bad984759/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Charles L. Hutchinson. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/862",
   "classification_raw": "painting"
  },
  {
@@ -1978,6 +2040,56 @@
   "classification_raw": "vessel"
  },
  {
+  "id": "aic:1890",
+  "node": "aic",
+  "title": "Fragment",
+  "artist": "Italy",
+  "date": "16th century",
+  "year_start": 1501,
+  "year_end": 1600,
+  "culture": "Italy",
+  "medium": "Silk, plain weave with plain interlacings of secondary binding warps and supplementary patterning wefts",
+  "classification": "textile",
+  "dimensions": "30.7 × 49.8 cm (12 1/8 × 19 5/8 in.); Weft repeat: H.: 25.5 cm (10 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "crowns",
+   "birds",
+   "flowers",
+   "foliage"
+  ],
+  "image": "img/aic-1890.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/1857e961-28af-8e65-f840-fe8189f45f96/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/1890",
+  "classification_raw": "textile"
+ },
+ {
+  "id": "aic:3665",
+  "node": "aic",
+  "title": "Maoris and Animals",
+  "artist": "Paul Gauguin",
+  "date": "1896/97",
+  "year_start": 1896,
+  "year_end": 1897,
+  "culture": "France",
+  "medium": "Wood-block print in yellow ocher ink with gray-blue watercolor and touches of red watercolor on cream wove notebook paper ruled in blue",
+  "classification": "print",
+  "dimensions": "Image: 9.1 × 10.6 cm (3 5/8 × 4 3/16 in.); Sheet: 10.6 × 13.3 cm (4 3/16 × 5 1/4 in.)",
+  "description": null,
+  "tags": [
+   "animals"
+  ],
+  "image": "img/aic-3665.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/ceeae8f1-dc3c-d5a8-8728-9b2478286b2d/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of the Print and Drawing Club. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/3665",
+  "classification_raw": "print"
+ },
+ {
   "id": "aic:189715",
   "node": "aic",
   "title": "King Vulture",
@@ -2004,7 +2116,7 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Harry and Maribel G. Blum and Kate S. Buckingham endowment funds; purchased with funds provided by the Antiquarian Society; Applied Arts of Europe Sales Proceeds, Charles H. and Mary F.S. Worcester and Major Acquisitions Centennial funds; Robert Allerton Trust; Mary and Leigh Block Endowment Fund; Ada Turnbull Hertle Fund; purchased with funds provided by Harry A. Root; Wirt D. Walker Endowment Fund; Gladys N. Anderson Fund; Pauline Seipp Armstrong, Edward E. Ayer in memory of Charles L. Hutchinson, and Kay and Frederick Krehbiel endowment funds; purchased with funds provided by Doris and Stanford Marks; Helen A. Regenstein Endowment Fund; Samuel A. Marx Fund; Laura T. Magnuson, Marian and Samuel Klasstorner, and Maurice D. Galleher endowment funds; Robert Allerton Purchase Fund; Bessie Bennett and Applied Arts of Europe General endowment funds; Edward Johnson and Elizabeth R. Vaughan funds; Annette M. Chapin and Wentworth Greene Field Memorial endowment funds; Campaign for Chicago's Masterpiece Director's Fund; purchased with funds provided by Maureen and Edward Byron Smith Jr.; Samuel P. Avery Endowment Fund; Hugh Leander Adams and Mary Trumbull Adams Fund; purchased with funds provided by G-Bar Charitable Foundation; Betty Bell Spooner Fund; purchased with funds provided by Elizabeth Souder Louis; Irving and Jane Seaman, Charles U. Harris, and S. DeWitt Clough endowment funds; purchased with funds provided by the Woman's Board of the Alliance Française of Chicago; Grant J. Pick Purchase Fund; purchased with funds provided by Ghenete Zelleke. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/189715",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "aic:97907",
@@ -2033,29 +2145,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "aic:3665",
-  "node": "aic",
-  "title": "Maoris and Animals",
-  "artist": "Paul Gauguin",
-  "date": "1896/97",
-  "year_start": 1896,
-  "year_end": 1897,
-  "culture": "France",
-  "medium": "Wood-block print in yellow ocher ink with gray-blue watercolor and touches of red watercolor on cream wove notebook paper ruled in blue",
-  "classification": "print",
-  "dimensions": "Image: 9.1 × 10.6 cm (3 5/8 × 4 3/16 in.); Sheet: 10.6 × 13.3 cm (4 3/16 × 5 1/4 in.)",
-  "description": null,
-  "tags": [
-   "animals"
-  ],
-  "image": "img/aic-3665.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/ceeae8f1-dc3c-d5a8-8728-9b2478286b2d/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of the Print and Drawing Club. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/3665",
-  "classification_raw": "print"
- },
- {
   "id": "aic:111377",
   "node": "aic",
   "title": "For Sunday's Dinner",
@@ -2079,6 +2168,32 @@
   "credit": "Art Institute of Chicago, Wilson L. Mead Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/111377",
   "classification_raw": "painting"
+ },
+ {
+  "id": "aic:1908",
+  "node": "aic",
+  "title": "Fragment",
+  "artist": "Italy",
+  "date": "1575/1600",
+  "year_start": 1575,
+  "year_end": 1600,
+  "culture": "Italy",
+  "medium": "Silk, plain weave with plain interlacings of secondary binding warps and supplementary patterning wefts",
+  "classification": "textile",
+  "dimensions": "55.5 × 37.4 cm (21 7/8 × 14 3/4 in.); Repeat: 34.5 × 17.5 cm (13 5/8 × 6 7/8 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "flowers",
+   "birds",
+   "fountains"
+  ],
+  "image": "img/aic-1908.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/b7d5c25c-b6bb-b9f1-539c-54cffaba61af/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/1908",
+  "classification_raw": "textile"
  },
  {
   "id": "aic:8983",
@@ -2300,29 +2415,6 @@
   "classification_raw": "vessel"
  },
  {
-  "id": "aic:120081",
-  "node": "aic",
-  "title": "Landscape with Dog",
-  "artist": "Thomas Doughty",
-  "date": "1832",
-  "year_start": 1832,
-  "year_end": 1832,
-  "culture": "United States",
-  "medium": "Oil on composition board",
-  "classification": "painting",
-  "dimensions": "24.8 × 29.2 cm (9 3/4 × 11 1/2 in.)",
-  "description": null,
-  "tags": [
-   "animals"
-  ],
-  "image": "img/aic-120081.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/08b38ff2-2659-2c0b-dba8-221e173f4fc3/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Through prior acquisition of the Charles H. and Mary F. S. Worcester Collection. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/120081",
-  "classification_raw": "painting"
- },
- {
   "id": "aic:195560",
   "node": "aic",
   "title": "Animal Locomotion, Plate 758",
@@ -2345,6 +2437,29 @@
   "credit": "Art Institute of Chicago, Kenneth and Christine Tanaka Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/195560",
   "classification_raw": "photograph"
+ },
+ {
+  "id": "aic:120081",
+  "node": "aic",
+  "title": "Landscape with Dog",
+  "artist": "Thomas Doughty",
+  "date": "1832",
+  "year_start": 1832,
+  "year_end": 1832,
+  "culture": "United States",
+  "medium": "Oil on composition board",
+  "classification": "painting",
+  "dimensions": "24.8 × 29.2 cm (9 3/4 × 11 1/2 in.)",
+  "description": null,
+  "tags": [
+   "animals"
+  ],
+  "image": "img/aic-120081.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/08b38ff2-2659-2c0b-dba8-221e173f4fc3/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Through prior acquisition of the Charles H. and Mary F. S. Worcester Collection. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/120081",
+  "classification_raw": "painting"
  },
  {
   "id": "aic:22525",
@@ -2782,38 +2897,6 @@
   "classification_raw": "drawing and watercolor"
  },
  {
-  "id": "aic:104094",
-  "node": "aic",
-  "title": "General Andrew Jackson",
-  "artist": "William Rush",
-  "date": "1819",
-  "year_start": 1819,
-  "year_end": 1819,
-  "culture": "Philadelphia",
-  "medium": "Terracotta",
-  "classification": "sculpture",
-  "dimensions": "50.5 × 47.9 × 22.2 cm (19 7/8 × 18 7/8 × 8 3/4 in.)",
-  "description": "Andrew Jackson was described by a contemporary as having “an erect military bearing, and a head set with considerable fierté [pride] upon his shoulders. . . . His eye is of a dangerous fixedness; . . . [and] the instant his lips close, a visor of steel would scarcely look more impenetrable.” William Rush rendered a remarkably similar depiction of the general. Demonstrating a blend of naturalism, subtlety, and strength, Rush avoided grandiosity in this terra-cotta portrait bust of the fifty-two-year-old military hero, who, ten years later, would begin to serve the first of two consecutive…",
-  "tags": [
-   "city",
-   "men",
-   "uniforms",
-   "generals",
-   "military",
-   "busts",
-   "people",
-   "portraits",
-   "19th century",
-   "essentials"
-  ],
-  "image": "img/aic-104094.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/6088ab1b-930d-a3fa-6cba-bcff70e7bb37/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Purchased with funds provided by Jamee J. and Marshall Field, the Brooks and Hope B. McCormick Foundation, and the Bessie Bennett, W. G. Field, Ada Turnbull Hertle, Laura T. Magnuson, and Major Acquisitions funds. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/104094",
-  "classification_raw": "sculpture"
- },
- {
   "id": "aic:196347",
   "node": "aic",
   "title": "Plan of Chicago, Chicago, Illinois, Diagram Showing City Growth",
@@ -2846,6 +2929,38 @@
   "credit": "Art Institute of Chicago, On permanent loan to The Art Institute of Chicago from the City of Chicago. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/196347",
   "classification_raw": "architectural drawing"
+ },
+ {
+  "id": "aic:104094",
+  "node": "aic",
+  "title": "General Andrew Jackson",
+  "artist": "William Rush",
+  "date": "1819",
+  "year_start": 1819,
+  "year_end": 1819,
+  "culture": "Philadelphia",
+  "medium": "Terracotta",
+  "classification": "sculpture",
+  "dimensions": "50.5 × 47.9 × 22.2 cm (19 7/8 × 18 7/8 × 8 3/4 in.)",
+  "description": "Andrew Jackson was described by a contemporary as having “an erect military bearing, and a head set with considerable fierté [pride] upon his shoulders. . . . His eye is of a dangerous fixedness; . . . [and] the instant his lips close, a visor of steel would scarcely look more impenetrable.” William Rush rendered a remarkably similar depiction of the general. Demonstrating a blend of naturalism, subtlety, and strength, Rush avoided grandiosity in this terra-cotta portrait bust of the fifty-two-year-old military hero, who, ten years later, would begin to serve the first of two consecutive…",
+  "tags": [
+   "city",
+   "men",
+   "uniforms",
+   "generals",
+   "military",
+   "busts",
+   "people",
+   "portraits",
+   "19th century",
+   "essentials"
+  ],
+  "image": "img/aic-104094.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/6088ab1b-930d-a3fa-6cba-bcff70e7bb37/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Purchased with funds provided by Jamee J. and Marshall Field, the Brooks and Hope B. McCormick Foundation, and the Bessie Bennett, W. G. Field, Ada Turnbull Hertle, Laura T. Magnuson, and Major Acquisitions funds. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/104094",
+  "classification_raw": "sculpture"
  },
  {
   "id": "aic:59006",
@@ -2982,30 +3097,76 @@
   "classification_raw": "painting"
  },
  {
-  "id": "aic:5775",
+  "id": "aic:72684",
   "node": "aic",
-  "title": "Tetradrachm (Coin) Portraying Emperor Otho",
-  "artist": "Ancient Roman",
-  "date": "69, issued by the city of Antioch",
-  "year_start": 69,
-  "year_end": 69,
-  "culture": "Antioch",
-  "medium": "Silver",
-  "classification": "metalwork",
-  "dimensions": "Diam.: 2.8 cm (1 1/8 in.)",
-  "description": "The front (obverse) of this coin portrays the head of Emperor Otho, laureate and facing to the right. On the back (reverse), an eagle, wings spread and wreath in beak, stands left on a laurel branch with a palm branch to the left. Portraits of important people appear on local currency all around the world. The same was true in ancient Rome, which began producing its first coinage in the late 4th century BC. Early coins depicted the heads of gods and goddesses on the front side, often in profile, while the back depicted animals, natural resources, symbols, and references to historical events.…",
+  "title": "Lenox Building, Chicago, Illinois, Perspective",
+  "artist": "Carter, Drake and Wight",
+  "date": "1872",
+  "year_start": 1872,
+  "year_end": 1872,
+  "culture": "Washington Street, 59 West",
+  "medium": "Ink and wash on paper",
+  "classification": "drawing",
+  "dimensions": "51.2 × 25 cm (20 3/16 × 9 7/8 in.)",
+  "description": null,
   "tags": [
    "city",
-   "animals",
-   "hellenistic",
-   "ancient"
+   "chicago",
+   "architecture",
+   "perspective",
+   "illinois",
+   "city scenes",
+   "urban planning",
+   "buildings",
+   "architectural drawing",
+   "drawing",
+   "windows",
+   "writing",
+   "19th century"
   ],
-  "image": "img/aic-5775.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/8e2b2587-7290-b8e8-1f1a-877f9b9f6ad7/full/843,/0/default.jpg",
+  "image": "img/aic-72684.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/48cf94e4-aa51-1927-076b-c5b2c3c2aead/full/843,/0/default.jpg",
   "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/5775",
-  "classification_raw": "coin"
+  "credit": "Art Institute of Chicago, Gift of Peter Bonnett Wight. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/72684",
+  "classification_raw": "architectural drawing"
+ },
+ {
+  "id": "aic:20542",
+  "node": "aic",
+  "title": "View on the Seine, Paris",
+  "artist": "Stanislas Lépine",
+  "date": "c. 1872",
+  "year_start": 1867,
+  "year_end": 1877,
+  "culture": "France",
+  "medium": "Oil on canvas",
+  "classification": "painting",
+  "dimensions": "38.8 × 55.5 cm (15 1/4 × 21 13/16 in.); Framed: 44.5 × 61 × 5.4 cm (17 1/2 × 24 × 2 1/8 in.)",
+  "description": null,
+  "tags": [
+   "city",
+   "the seine",
+   "cities",
+   "buildings",
+   "building",
+   "figure",
+   "men",
+   "people",
+   "flags",
+   "church",
+   "bridge",
+   "boats",
+   "boatman",
+   "france",
+   "water"
+  ],
+  "image": "img/aic-20542.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/3b901b0a-b8a8-7299-1851-c25116dfa116/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. Chauncey B. Borland. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/20542",
+  "classification_raw": "painting"
  },
  {
   "id": "aic:145681",
@@ -3043,41 +3204,6 @@
   "credit": "Art Institute of Chicago, Major Acquisitions Centennial Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/145681",
   "classification_raw": "photograph"
- },
- {
-  "id": "aic:72684",
-  "node": "aic",
-  "title": "Lenox Building, Chicago, Illinois, Perspective",
-  "artist": "Carter, Drake and Wight",
-  "date": "1872",
-  "year_start": 1872,
-  "year_end": 1872,
-  "culture": "Washington Street, 59 West",
-  "medium": "Ink and wash on paper",
-  "classification": "drawing",
-  "dimensions": "51.2 × 25 cm (20 3/16 × 9 7/8 in.)",
-  "description": null,
-  "tags": [
-   "city",
-   "chicago",
-   "architecture",
-   "perspective",
-   "illinois",
-   "city scenes",
-   "urban planning",
-   "buildings",
-   "architectural drawing",
-   "drawing",
-   "windows",
-   "writing",
-   "19th century"
-  ],
-  "image": "img/aic-72684.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/48cf94e4-aa51-1927-076b-c5b2c3c2aead/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Peter Bonnett Wight. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/72684",
-  "classification_raw": "architectural drawing"
  },
  {
   "id": "aic:20684",
@@ -3237,7 +3363,7 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Mary Waller Langhorne Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/25853",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "aic:147056",
@@ -3755,28 +3881,41 @@
   "classification_raw": "drawing and watercolor"
  },
  {
-  "id": "aic:13671",
+  "id": "aic:110663",
   "node": "aic",
-  "title": "A Battle in Mid-Stream",
-  "artist": "Torii Kiyonobu I",
-  "date": "c. 1705-10",
-  "year_start": 1700,
-  "year_end": 1715,
-  "culture": "Japan",
-  "medium": "Hand-colored woodblock print; ōban, tan-e",
-  "classification": "print",
-  "dimensions": "54.1 × 28.5 cm (21 1/4 × 11 1/4 in.); Mat: 95.3 × 45.8 cm (37 1/2 × 18 in.)",
-  "description": null,
+  "title": "The Combat of the Giaour and Hassan",
+  "artist": "Eugène Delacroix",
+  "date": "1826",
+  "year_start": 1826,
+  "year_end": 1826,
+  "culture": "France",
+  "medium": "Oil on canvas",
+  "classification": "painting",
+  "dimensions": "59.6 × 73.4 cm (23 1/2 × 28 7/8 in.); Framed: 87.4 × 101.3 cm (34 3/8 × 39 7/8 in.)",
+  "description": "For this frenetic scene, Eugène Delacroix took inspiration from “The Giaour,” a poem in a popular series of romantic tales by the celebrated English poet Lord Byron. Giaour is a derogatory Turkish word for a Christian or non-Muslim applied here to the warrior at left clad in swirling white drapery. Amid a violent struggle, the Giaour is avenging the death of his lover at the hands of his opponent. Delacroix mirrored the two central figures and their horses as the Giaour is about to strike the fatal blow against the faceless Turk Hassan. The artist’s mastery of color is exemplified by his use…",
   "tags": [
    "war",
-   "japanese (culture or style)"
+   "violence",
+   "animals",
+   "france",
+   "french",
+   "clouds",
+   "landscape",
+   "mountains",
+   "poetry",
+   "century of progress",
+   "world's fairs",
+   "chicago world's fairs",
+   "weapons",
+   "armor",
+   "knives"
   ],
-  "image": "img/aic-13671.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/a286515c-837c-7ac9-6b9f-e8177fa581c6/full/843,/0/default.jpg",
+  "image": "img/aic-110663.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/ae0793ac-8ace-6c4a-84d4-a33162ae6832/full/843,/0/default.jpg",
   "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Clarence Buckingham Collection. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/13671",
-  "classification_raw": "print"
+  "credit": "Art Institute of Chicago, Gift of Bertha Palmer Thorne, Rose Movius Palmer, Mr. and Mrs. Arthur M. Wood, and Mr. and Mrs. Gordon Palmer. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/110663",
+  "classification_raw": "painting"
  },
  {
   "id": "aic:246",
@@ -3924,6 +4063,32 @@
   "classification_raw": "painting"
  },
  {
+  "id": "aic:49225",
+  "node": "aic",
+  "title": "Psyche's Entrance into Cupid's Palace [right fragment] from the Story of Psyche",
+  "artist": "François Boucher",
+  "date": "1756/63",
+  "year_start": 1756,
+  "year_end": 1763,
+  "culture": "Beauvais",
+  "medium": "Wool and silk; tapestry weave",
+  "classification": "textile",
+  "dimensions": "170.2 × 357 cm (67 × 140 3/4 in.)",
+  "description": "A delicate lilting sensibility suffuses this tapestry inspired by ancient Roman mythology. Beautiful young attendants of the gods and goddesses, known as nymphs, play music to celebrate the arrival of Princess Psyche at Cupid's palace. Cupid, the god of love, hid Psyche from the envious gaze of his mother, Venus, the goddess of beauty and fruitfulness. The graceful forms of the nymphs' bodies complement the soaring architecture of the palace interior. The flower garland wrapped around the column, as well as the lush folding of the figures' garment and the rug, further enhance the sensorially…",
+  "tags": [
+   "music",
+   "mythology",
+   "musical instruments",
+   "rococo"
+  ],
+  "image": "img/aic-49225.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/820dd6a7-172e-ea8f-a7b0-9804a45467d5/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Mrs. Chauncey McCormick and Mrs. Richard Ely Danielson. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/49225",
+  "classification_raw": "textile"
+ },
+ {
   "id": "aic:16398",
   "node": "aic",
   "title": "The Music Lesson",
@@ -3955,32 +4120,6 @@
   "credit": "Art Institute of Chicago, Mr. and Mrs. Martin A. Ryerson Collection. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/16398",
   "classification_raw": "painting"
- },
- {
-  "id": "aic:49225",
-  "node": "aic",
-  "title": "Psyche's Entrance into Cupid's Palace [right fragment] from the Story of Psyche",
-  "artist": "François Boucher",
-  "date": "1756/63",
-  "year_start": 1756,
-  "year_end": 1763,
-  "culture": "Beauvais",
-  "medium": "Wool and silk; tapestry weave",
-  "classification": "textile",
-  "dimensions": "170.2 × 357 cm (67 × 140 3/4 in.)",
-  "description": "A delicate lilting sensibility suffuses this tapestry inspired by ancient Roman mythology. Beautiful young attendants of the gods and goddesses, known as nymphs, play music to celebrate the arrival of Princess Psyche at Cupid's palace. Cupid, the god of love, hid Psyche from the envious gaze of his mother, Venus, the goddess of beauty and fruitfulness. The graceful forms of the nymphs' bodies complement the soaring architecture of the palace interior. The flower garland wrapped around the column, as well as the lush folding of the figures' garment and the rug, further enhance the sensorially…",
-  "tags": [
-   "music",
-   "mythology",
-   "musical instruments",
-   "rococo"
-  ],
-  "image": "img/aic-49225.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/820dd6a7-172e-ea8f-a7b0-9804a45467d5/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mrs. Chauncey McCormick and Mrs. Richard Ely Danielson. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/49225",
-  "classification_raw": "textile"
  },
  {
   "id": "aic:204686",
@@ -4370,7 +4509,7 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Gift of Nathan Cummings. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/2833",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "aic:103943",
@@ -4485,6 +4624,34 @@
   "credit": "Art Institute of Chicago, Lacy Armour Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/160236",
   "classification_raw": "sculpture"
+ },
+ {
+  "id": "aic:164",
+  "node": "aic",
+  "title": "Column-Krater (Mixing Bowl)",
+  "artist": "Ancient Greek",
+  "date": "about 460 BCE",
+  "year_start": -460,
+  "year_end": -460,
+  "culture": "Athens",
+  "medium": "terracotta, red-figure",
+  "classification": "ceramic",
+  "dimensions": "46.5 × 45.6 × 38 cm (18 1/4 × 18 × 15 in.)",
+  "description": "The Greeks diluted their wine by blending it with water. The master of ceremonies at the symposium, or drinking party for men, determined the ratio of wine to water, both of which were poured into a large mixing bowl, like this one. This particular shape is called a column krater after its columnar handles. It is decorated with a mythological scene. Salmoneus, king of Elis, pretended to be Zeus by imitating the sound of thunder and the appearance of lightning. Angered at his impudence, here Zeus strikes Salmoneus dead with a real lightning bolt.",
+  "tags": [
+   "mythology",
+   "mythological figures",
+   "drinking",
+   "zeus",
+   "attic",
+   "red-figure"
+  ],
+  "image": "img/aic-164.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/f7c96efa-2b60-565e-3b03-a3acf7f79ea9/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Philip D. Armour and Charles L. Hutchinson. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/164",
+  "classification_raw": "vessel"
  },
  {
   "id": "aic:59798",
@@ -6107,6 +6274,30 @@
   "classification_raw": "photograph"
  },
  {
+  "id": "aic:2171",
+  "node": "aic",
+  "title": "Salisbury Cathedral from the Meadows: the Rainbow",
+  "artist": "David Lucas",
+  "date": "1834",
+  "year_start": 1834,
+  "year_end": 1834,
+  "culture": "England",
+  "medium": "Mezzotint with etching, in black, on cream wove paper",
+  "classification": "print",
+  "dimensions": "Image: 55.2 × 68.9 cm (21 3/4 × 27 3/16 in.); Sheet: 61.6 × 71.2 cm (24 5/16 × 28 1/16 in.)",
+  "description": "The landscape painter John Constable owned an edition of J. M. W. Turner’s Liber Studiorum , which he famously referred to as the “liber stupidorum,” a critical remark directed at the ambitious size of the undertaking (of which only 71 of the planned 100 plates were finally printed), rather than its artistry. Constable nonetheless employed David Lucas’s considerable printmaking talents to immortalize 22 of his own paintings in mezzotint for a similarly scaled portfolio, English Landscape Scenery . They also collaborated on this larger plate, revising it until Constable’s death, as the artist…",
+  "tags": [
+   "landscape",
+   "landscapes"
+  ],
+  "image": "img/aic-2171.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/54c8b002-99a8-a416-f4e7-a0126e1e5c98/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, John H. Wrenn Fund. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/2171",
+  "classification_raw": "print"
+ },
+ {
   "id": "aic:43145",
   "node": "aic",
   "title": "View of Delphi with a Procession",
@@ -6142,30 +6333,6 @@
   "credit": "Art Institute of Chicago, Robert A. Waller Memorial Fund. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/43145",
   "classification_raw": "painting"
- },
- {
-  "id": "aic:2171",
-  "node": "aic",
-  "title": "Salisbury Cathedral from the Meadows: the Rainbow",
-  "artist": "David Lucas",
-  "date": "1834",
-  "year_start": 1834,
-  "year_end": 1834,
-  "culture": "England",
-  "medium": "Mezzotint with etching, in black, on cream wove paper",
-  "classification": "print",
-  "dimensions": "Image: 55.2 × 68.9 cm (21 3/4 × 27 3/16 in.); Sheet: 61.6 × 71.2 cm (24 5/16 × 28 1/16 in.)",
-  "description": "The landscape painter John Constable owned an edition of J. M. W. Turner’s Liber Studiorum , which he famously referred to as the “liber stupidorum,” a critical remark directed at the ambitious size of the undertaking (of which only 71 of the planned 100 plates were finally printed), rather than its artistry. Constable nonetheless employed David Lucas’s considerable printmaking talents to immortalize 22 of his own paintings in mezzotint for a similarly scaled portfolio, English Landscape Scenery . They also collaborated on this larger plate, revising it until Constable’s death, as the artist…",
-  "tags": [
-   "landscape",
-   "landscapes"
-  ],
-  "image": "img/aic-2171.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/54c8b002-99a8-a416-f4e7-a0126e1e5c98/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, John H. Wrenn Fund. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/2171",
-  "classification_raw": "print"
  },
  {
   "id": "aic:18307",
@@ -7521,6 +7688,32 @@
   "classification_raw": "religious/ritual object"
  },
  {
+  "id": "aic:795",
+  "node": "aic",
+  "title": "Kesa",
+  "artist": "Japan",
+  "date": "Edo period (1615–1868), 18th century",
+  "year_start": 1701,
+  "year_end": 1800,
+  "culture": "Japan",
+  "medium": "plain compound twill, double weave; silk and gilt-paper",
+  "classification": "other",
+  "dimensions": "214.7 × 109.3 cm (84 1/2 × 43 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "fish",
+   "animals",
+   "edo (japanese period)"
+  ],
+  "image": "img/aic-795.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/2fa88251-065a-8c94-d918-63bfd5c866c0/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of The Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/795",
+  "classification_raw": "religious/ritual object"
+ },
+ {
   "id": "aic:159534",
   "node": "aic",
   "title": "Shinto Deity in the Guise of the Monk Hyeja",
@@ -7603,6 +7796,32 @@
   "classification_raw": "costume and accessories"
  },
  {
+  "id": "aic:22588",
+  "node": "aic",
+  "title": "Atsuita karaori (Noh Costume)",
+  "artist": "Japan",
+  "date": "Edo period (1615–1868), 1775/1800",
+  "year_start": 1775,
+  "year_end": 1800,
+  "culture": "Japan",
+  "medium": "Silk, twill weave; gold-leaf-over-lacquered-paper strips; lined with silk, plain weave",
+  "classification": "textile",
+  "dimensions": "168.2 × 146.3 cm (66 1/4 × 57 5/8 in.)\nShoulder to hem length: 56.3 cm (22 1/4 in.)\nSleeve length: 103.2 cm (40 5/8 in.)\nWidth at hem: 75.7 cm (29 3/4 in.)\nWidth of sleeve panel: 38.3 cm (15 1/8 in.)\nWidth of center front panel hem overlap: 21.7 cm (8 1/2 in.)\nWidth of collar band: 10.5 cm (4 1/8 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "edo (japanese period)",
+   "asian",
+   "japanism"
+  ],
+  "image": "img/aic-22588.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/045fade3-273e-d456-c295-25ebd262e732/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Natalie Gookin in memory of Frederick W. Gookin. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/22588",
+  "classification_raw": "textile"
+ },
+ {
   "id": "aic:111380",
   "node": "aic",
   "title": "Seated Bodhisattva",
@@ -7653,6 +7872,30 @@
   "credit": "Art Institute of Chicago, Kate S. Buckingham Endowment. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/7500",
   "classification_raw": "sculpture"
+ },
+ {
+  "id": "aic:794",
+  "node": "aic",
+  "title": "Kesa",
+  "artist": "Japan",
+  "date": "late Edo period (1789–1868), late 18th/early 19th century",
+  "year_start": 1775,
+  "year_end": 1825,
+  "culture": "Japan",
+  "medium": "silk and gilt-paper; compound satin weave",
+  "classification": "other",
+  "dimensions": "202.1 × 109.3 cm (79 1/2 × 43 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "edo (japanese period)"
+  ],
+  "image": "img/aic-794.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/17eb38cf-28b1-0674-9184-ca4d286f54fc/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/794",
+  "classification_raw": "religious/ritual object"
  },
  {
   "id": "aic:18410",
@@ -7733,6 +7976,30 @@
   "classification_raw": "sculpture"
  },
  {
+  "id": "aic:792",
+  "node": "aic",
+  "title": "Kesa",
+  "artist": "Japan",
+  "date": "late Edo period (1615–1868), late 18th century",
+  "year_start": 1775,
+  "year_end": 1800,
+  "culture": "Japan",
+  "medium": "plain compound twill weave, silk and gilt-paper",
+  "classification": "other",
+  "dimensions": "121.9 × 221 cm (48 × 87 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "edo (japanese period)"
+  ],
+  "image": "img/aic-792.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/05a01e54-0fd7-0faa-94ef-6cfe02080900/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/792",
+  "classification_raw": "religious/ritual object"
+ },
+ {
   "id": "aic:153709",
   "node": "aic",
   "title": "Summer Kimono (Hitoe)",
@@ -7763,6 +8030,30 @@
   "classification_raw": "textile"
  },
  {
+  "id": "aic:11209",
+  "node": "aic",
+  "title": "Kesa",
+  "artist": "Japan",
+  "date": "Edo period (1615–1868), late 18th/early 19th century",
+  "year_start": 1775,
+  "year_end": 1833,
+  "culture": "Japan",
+  "medium": null,
+  "classification": "textile",
+  "dimensions": "212.1 × 119.4 cm (83 1/2 × 47 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "edo (japanese period)"
+  ],
+  "image": "img/aic-11209.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/d3d0599f-ac17-02a2-df0d-78c5cf30116f/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/11209",
+  "classification_raw": "textile"
+ },
+ {
   "id": "aic:88789",
   "node": "aic",
   "title": "Nuihaku (Noh Costume)",
@@ -7789,6 +8080,30 @@
   "credit": "Art Institute of Chicago, Purchased with funds provided by Mrs. Charles H. Worcester. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/88789",
   "classification_raw": "textile"
+ },
+ {
+  "id": "aic:79177",
+  "node": "aic",
+  "title": "A Monarch of Japan",
+  "artist": "Helen Hyde",
+  "date": "1901",
+  "year_start": 1901,
+  "year_end": 1901,
+  "culture": "United States",
+  "medium": "Color woodcut on ivory Japanese paper",
+  "classification": "print",
+  "dimensions": "Image: 43.8 × 13.7 cm (17 1/4 × 5 7/16 in.); Sheet: 52 × 20.5 cm (20 1/2 × 8 1/8 in.)",
+  "description": null,
+  "tags": [
+   "japan",
+   "women artists"
+  ],
+  "image": "img/aic-79177.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/6da26da9-7f74-ccd7-0a5d-244043e548da/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Mrs. Edwin F. Gillette and Mrs. Hallie Hyde Irwin. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/79177",
+  "classification_raw": "print"
  },
  {
   "id": "aic:159536",
@@ -7850,30 +8165,6 @@
   "classification_raw": "metalwork"
  },
  {
-  "id": "aic:79177",
-  "node": "aic",
-  "title": "A Monarch of Japan",
-  "artist": "Helen Hyde",
-  "date": "1901",
-  "year_start": 1901,
-  "year_end": 1901,
-  "culture": "United States",
-  "medium": "Color woodcut on ivory Japanese paper",
-  "classification": "print",
-  "dimensions": "Image: 43.8 × 13.7 cm (17 1/4 × 5 7/16 in.); Sheet: 52 × 20.5 cm (20 1/2 × 8 1/8 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "women artists"
-  ],
-  "image": "img/aic-79177.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/6da26da9-7f74-ccd7-0a5d-244043e548da/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Mrs. Edwin F. Gillette and Mrs. Hallie Hyde Irwin. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/79177",
-  "classification_raw": "print"
- },
- {
   "id": "aic:157663",
   "node": "aic",
   "title": "Fukusa (Gift Cover)",
@@ -7900,34 +8191,6 @@
   "credit": "Art Institute of Chicago, Gift of Mary V. and Ralph E. Hays. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/157663",
   "classification_raw": "textile"
- },
- {
-  "id": "aic:154252",
-  "node": "aic",
-  "title": "Ryogoku Bridge, from the series Dutch-style Pictures: Eight Views of Edo (Oranda gakyo Edo hakkei)",
-  "artist": "Katsushika Hokusai",
-  "date": "1804/16",
-  "year_start": 1800,
-  "year_end": 1820,
-  "culture": "Japan",
-  "medium": "Color woodblock prints; horizontal koban",
-  "classification": "print",
-  "dimensions": "8.3 × 11.2 cm (3 1/4 × 4 3/8 in.)",
-  "description": null,
-  "tags": [
-   "japan",
-   "japanese (culture or style)",
-   "edo (japanese period)",
-   "japanism",
-   "east asian",
-   "asian"
-  ],
-  "image": "img/aic-154252.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/cc6f0728-9110-47a9-0c84-e9ce9fa526f4/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Frederick W. and Nathalie C. Gookin Endowment. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/154252",
-  "classification_raw": "print"
  },
  {
   "id": "aic:89",
@@ -8186,37 +8449,6 @@
   "classification_raw": "funerary object"
  },
  {
-  "id": "aic:105691",
-  "node": "aic",
-  "title": "Egypt",
-  "artist": "R. M. Junghaendel",
-  "date": "c. 1893",
-  "year_start": 1888,
-  "year_end": 1898,
-  "culture": "Germany",
-  "medium": "Book containing photogravures (25)",
-  "classification": "photograph",
-  "dimensions": "54.3 × 44.5 cm (21 7/16 × 17 9/16 in.)",
-  "description": null,
-  "tags": [
-   "ancient egypt",
-   "egypt",
-   "tombs",
-   "temple",
-   "sphinxes",
-   "pyramids",
-   "mosque",
-   "cairo",
-   "19th century"
-  ],
-  "image": "img/aic-105691.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/33f9b78e-2c97-cddc-745a-ba3e4ed6273c/full/843,/0/default.jpg",
-  "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Purchased with funds provided by Mr. and Mrs. George Ranney. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/105691",
-  "classification_raw": "photograph"
- },
- {
   "id": "aic:99602",
   "node": "aic",
   "title": "Fragment of a Hanging",
@@ -8254,29 +8486,34 @@
   "classification_raw": "textile"
  },
  {
-  "id": "aic:144320",
+  "id": "aic:105691",
   "node": "aic",
-  "title": "Ibsamboul, Colosse Médial (Enfoui) du Spéos de Phrè Nubie, Palestine et Syrie, plate 106 from the album \"Egypte, Nubie, Palestine et Syrie\" (1852)",
-  "artist": "Maxime Du Camp",
-  "date": "1849/51, printed 1852",
-  "year_start": 1849,
-  "year_end": 1851,
-  "culture": "France",
-  "medium": "Salted paper print",
+  "title": "Egypt",
+  "artist": "R. M. Junghaendel",
+  "date": "c. 1893",
+  "year_start": 1888,
+  "year_end": 1898,
+  "culture": "Germany",
+  "medium": "Book containing photogravures (25)",
   "classification": "photograph",
-  "dimensions": "Image/paper: 20.2 × 16.2 cm (8 × 6 7/16 in.); Album page: 43.1 × 30 cm (17 × 11 13/16 in.)",
+  "dimensions": "54.3 × 44.5 cm (21 7/16 × 17 9/16 in.)",
   "description": null,
   "tags": [
    "ancient egypt",
-   "collected by hugh edwards",
-   "egypte, nubie, palestine et syrie",
+   "egypt",
+   "tombs",
+   "temple",
+   "sphinxes",
+   "pyramids",
+   "mosque",
+   "cairo",
    "19th century"
   ],
-  "image": "img/aic-144320.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/06128e4c-8449-ea7a-d81b-190116d6c8c7/full/843,/0/default.jpg",
+  "image": "img/aic-105691.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/33f9b78e-2c97-cddc-745a-ba3e4ed6273c/full/843,/0/default.jpg",
   "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Photography Gallery Fund. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/144320",
+  "credit": "Art Institute of Chicago, Purchased with funds provided by Mr. and Mrs. George Ranney. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/105691",
   "classification_raw": "photograph"
  },
  {
@@ -8305,6 +8542,32 @@
   "credit": "Art Institute of Chicago, Gift of Mrs. William Nelson Pelouze. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/9790",
   "classification_raw": "coin"
+ },
+ {
+  "id": "aic:144320",
+  "node": "aic",
+  "title": "Ibsamboul, Colosse Médial (Enfoui) du Spéos de Phrè Nubie, Palestine et Syrie, plate 106 from the album \"Egypte, Nubie, Palestine et Syrie\" (1852)",
+  "artist": "Maxime Du Camp",
+  "date": "1849/51, printed 1852",
+  "year_start": 1849,
+  "year_end": 1851,
+  "culture": "France",
+  "medium": "Salted paper print",
+  "classification": "photograph",
+  "dimensions": "Image/paper: 20.2 × 16.2 cm (8 × 6 7/16 in.); Album page: 43.1 × 30 cm (17 × 11 13/16 in.)",
+  "description": null,
+  "tags": [
+   "ancient egypt",
+   "collected by hugh edwards",
+   "egypte, nubie, palestine et syrie",
+   "19th century"
+  ],
+  "image": "img/aic-144320.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/06128e4c-8449-ea7a-d81b-190116d6c8c7/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Photography Gallery Fund. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/144320",
+  "classification_raw": "photograph"
  },
  {
   "id": "aic:1833",
@@ -8534,6 +8797,29 @@
   "classification_raw": "textile"
  },
  {
+  "id": "aic:14690",
+  "node": "aic",
+  "title": "Fragment",
+  "artist": "Italy",
+  "date": "Late 14th/15th century",
+  "year_start": 1325,
+  "year_end": 1375,
+  "culture": "Lucca",
+  "medium": "Silk and gilt-animal-substrate-wrapped linen, warp-float faced 3:1 twill weave with supplementary patterning wefts bound by secondary binding warps in (weft-float faced 1:3) twill interlacings (on reverse face secondary binding warps and supplementary wefts form detached interlacing)",
+  "classification": "textile",
+  "dimensions": "35 × 44.1 cm (13 3/4 × 17 3/8 in.); Weft repeat: H.: 13.4 cm (5 1/4 in.)",
+  "description": null,
+  "tags": [
+   "renaissance"
+  ],
+  "image": "img/aic-14690.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/b4ccdf0f-8b1b-2969-e447-5402cbe56985/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Purchased with funds provided by Mr. and Mrs. John V. Farwell, III. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/14690",
+  "classification_raw": "textile"
+ },
+ {
   "id": "aic:1895",
   "node": "aic",
   "title": "Panel",
@@ -8554,6 +8840,29 @@
   "license": "Public Domain",
   "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson through the Antiquarian Society. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/1895",
+  "classification_raw": "textile"
+ },
+ {
+  "id": "aic:14693",
+  "node": "aic",
+  "title": "Fragment",
+  "artist": "Italy",
+  "date": "1401-1425",
+  "year_start": 1401,
+  "year_end": 1425,
+  "culture": "Italy",
+  "medium": "Silk and gilt-animal-substrate-wrapped linen, warp-float faced 2:1 'S' twill weave with weft-float faced 1:3 'S' twill interlacings of secondary binding warps and supplementary patterning wefts",
+  "classification": "textile",
+  "dimensions": "50.7 × 43.9 cm (20 × 17 1/4 in.); Repeat: 45.8 × 22.2 cm (18 × 8 3/4 in.)",
+  "description": null,
+  "tags": [
+   "renaissance"
+  ],
+  "image": "img/aic-14693.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/155c11f8-0e76-501f-12eb-bd1f6d06aaa2/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Mr. and Mrs. John V. Farwell, III. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/14693",
   "classification_raw": "textile"
  },
  {
@@ -8710,27 +9019,30 @@
   "classification_raw": "painting"
  },
  {
-  "id": "aic:50993",
+  "id": "aic:1948",
   "node": "aic",
-  "title": "At the Renaissance: Sarah Bernhardt in Phèdre",
-  "artist": "Henri de Toulouse-Lautrec",
-  "date": "1893",
-  "year_start": 1893,
-  "year_end": 1893,
-  "culture": "France",
-  "medium": "Lithograph on grayish-cream wove paper",
-  "classification": "print",
-  "dimensions": "Image: 34.6 × 23.5 cm (13 5/8 × 9 5/16 in.); Sheet: 38.2 × 28.3 cm (15 1/16 × 11 3/16 in.)",
-  "description": "Known as “the Divine Sarah,” Sarah Bernhardt was probably the most famous actress in the world in the late 19th century. Her stage and film acting career spanned six decades and multiple continents. She also produced and directed plays, and from 1893 to 1899 she helmed the Paris Renaissance Theater, where she starred in a production of Jean Racine’s Phèdre , as pictured here. Her personal life was hardly less dramatic. One of her trademarks was sleeping (and reportedly, receiving suitors) in a satin-lined, rosewood coffin. She cannily had herself photographed in this contraption more than…",
+  "title": "Fragment",
+  "artist": "Italy",
+  "date": "1425-1475",
+  "year_start": 1425,
+  "year_end": 1475,
+  "culture": "Italy",
+  "medium": "Silk and gilt-animal-substrate-wrapped linen, twill weave with twill interlacings of secondary binding warps and supplementary patterning wefts",
+  "classification": "textile",
+  "dimensions": "32 × 36.2 cm (12 5/8 × 14 1/4 in.); Repeat: 21.2 × 17.7 cm (8 3/8 × 7 in.)",
+  "description": null,
   "tags": [
-   "renaissance"
+   "renaissance",
+   "cherubs",
+   "flowers",
+   "suns"
   ],
-  "image": "img/aic-50993.jpg",
-  "image_full": "https://www.artic.edu/iiif/2/401edc97-f21c-da88-89d9-07c5afa24c04/full/843,/0/default.jpg",
+  "image": "img/aic-1948.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/37224ded-0d57-5071-17b9-27b986567255/full/843,/0/default.jpg",
   "license": "Public Domain",
-  "credit": "Art Institute of Chicago, Gift of Carl O. Schniewind. Description: Art Institute of Chicago, CC BY 4.0",
-  "source_url": "https://www.artic.edu/artworks/50993",
-  "classification_raw": "print"
+  "credit": "Art Institute of Chicago, Gift of Martin A. Ryerson. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/1948",
+  "classification_raw": "textile"
  },
  {
   "id": "aic:25740",
@@ -8762,6 +9074,29 @@
   "credit": "Art Institute of Chicago, Mr. and Mrs. Martin A. Ryerson Collection. Description: Art Institute of Chicago, CC BY 4.0",
   "source_url": "https://www.artic.edu/artworks/25740",
   "classification_raw": "painting"
+ },
+ {
+  "id": "aic:50993",
+  "node": "aic",
+  "title": "At the Renaissance: Sarah Bernhardt in Phèdre",
+  "artist": "Henri de Toulouse-Lautrec",
+  "date": "1893",
+  "year_start": 1893,
+  "year_end": 1893,
+  "culture": "France",
+  "medium": "Lithograph on grayish-cream wove paper",
+  "classification": "print",
+  "dimensions": "Image: 34.6 × 23.5 cm (13 5/8 × 9 5/16 in.); Sheet: 38.2 × 28.3 cm (15 1/16 × 11 3/16 in.)",
+  "description": "Known as “the Divine Sarah,” Sarah Bernhardt was probably the most famous actress in the world in the late 19th century. Her stage and film acting career spanned six decades and multiple continents. She also produced and directed plays, and from 1893 to 1899 she helmed the Paris Renaissance Theater, where she starred in a production of Jean Racine’s Phèdre , as pictured here. Her personal life was hardly less dramatic. One of her trademarks was sleeping (and reportedly, receiving suitors) in a satin-lined, rosewood coffin. She cannily had herself photographed in this contraption more than…",
+  "tags": [
+   "renaissance"
+  ],
+  "image": "img/aic-50993.jpg",
+  "image_full": "https://www.artic.edu/iiif/2/401edc97-f21c-da88-89d9-07c5afa24c04/full/843,/0/default.jpg",
+  "license": "Public Domain",
+  "credit": "Art Institute of Chicago, Gift of Carl O. Schniewind. Description: Art Institute of Chicago, CC BY 4.0",
+  "source_url": "https://www.artic.edu/artworks/50993",
+  "classification_raw": "print"
  },
  {
   "id": "aic:5848",

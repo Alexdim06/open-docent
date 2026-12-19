@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T15:36:45.783Z",
- "total": 959,
- "image_bytes": 42865181,
+ "generated": "2026-12-19T16:01:47.510Z",
+ "total": 1004,
+ "image_bytes": 44617424,
  "per_node": {
-  "aic": 328,
-  "cma": 333,
-  "met": 298
+  "aic": 340,
+  "cma": 324,
+  "met": 340
  },
  "per_classification": {
-  "painting": 306,
-  "metalwork": 50,
-  "glass": 15,
-  "ceramic": 91,
-  "sculpture": 93,
-  "print": 186,
-  "other": 26,
-  "drawing": 104,
+  "painting": 293,
+  "metalwork": 57,
+  "glass": 23,
+  "ceramic": 99,
+  "sculpture": 105,
+  "print": 185,
+  "other": 44,
+  "drawing": 103,
   "photograph": 43,
-  "textile": 31,
+  "textile": 38,
   "furniture": 6,
   "manuscript": 8
  },
@@ -25,40 +25,39 @@
   "light": {
    "aic": 22,
    "cma": 22,
-   "met": 12
+   "met": 19
   },
   "water": {
-   "aic": 45,
-   "cma": 19,
-   "met": 17
+   "aic": 48,
+   "cma": 21,
+   "met": 20
   },
   "portrait": {
    "aic": 24,
-   "cma": 22,
-   "met": 21
+   "met": 22
   },
   "animals": {
-   "aic": 36,
-   "cma": 18,
-   "met": 16
+   "aic": 39,
+   "cma": 22,
+   "met": 26
   },
   "city": {
    "aic": 24,
-   "cma": 21,
+   "cma": 22,
    "met": 20
   },
   "war": {
    "aic": 22,
-   "cma": 21,
-   "met": 17
+   "cma": 22,
+   "met": 21
   },
   "music": {
    "aic": 22,
    "cma": 22,
-   "met": 10
+   "met": 23
   },
   "mythology": {
-   "aic": 31,
+   "aic": 32,
    "cma": 22,
    "met": 22
   },
@@ -68,38 +67,38 @@
    "met": 22
   },
   "landscape": {
-   "aic": 29,
+   "aic": 30,
    "cma": 22,
-   "met": 20
+   "met": 21
   },
   "the sea": {
    "aic": 22,
    "cma": 23,
-   "met": 20
+   "met": 21
   },
   "women artists": {
    "aic": 31,
-   "cma": 25,
+   "cma": 24,
    "met": 22
   },
   "japan": {
-   "aic": 17,
-   "cma": 19,
+   "aic": 21,
+   "cma": 21,
    "met": 21
   },
   "ancient egypt": {
    "aic": 21,
-   "cma": 23,
-   "met": 20
+   "cma": 24,
+   "met": 22
   },
   "renaissance": {
-   "aic": 18,
+   "aic": 21,
    "cma": 24,
    "met": 21
   },
   "impressionism": {
-   "aic": 56,
-   "cma": 26,
+   "aic": 57,
+   "cma": 25,
    "met": 22
   }
  }

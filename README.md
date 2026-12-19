@@ -9,7 +9,15 @@
 [![Tests](https://img.shields.io/badge/tests-35%2F35%20checks%20pass-brightgreen)](#tests-and-qa)
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
 
-**Live demo:** coming soon (demo GIF and hosted sites are added after deployment).
+**Live demo:** coming soon (hosted sites are added after deployment).
+
+![Open Docent without an AI key: plan, wall, handout, publish confirmation](docs/demo.gif)
+
+| Plan with consent | Exhibition wall | Class handout |
+|---|---|---|
+| ![Consent card](docs/screenshots/02-consent-card.png) | ![Wall](docs/screenshots/03-exhibition-wall.png) | ![Handout](docs/screenshots/04-handout-a4.png) |
+
+Also: [home](docs/screenshots/01-home-docent.png), [a Collection Node](docs/screenshots/05-collection-node.png), [publish confirmation](docs/screenshots/06-publish-confirm.png).
 
 Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
 
@@ -32,7 +40,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
 - Three Collection Nodes (Chicago, Cleveland, The Met), each a complete open agentic website on its own origin, built with the reusable Collection Node Kit.
-- 959 works in the bundled snapshot (328 + 333 + 298).
+- 1004 works in the bundled snapshot (340 + 324 + 340).
 
 ## Architecture
 
@@ -42,7 +50,7 @@ There is no backend. Everything is static files. The language model is called fr
 flowchart LR
   V([Visitor browser])
   subgraph Static["Static hosting, no server"]
-    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (959 works)"]
+    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1004 works)"]
     subgraph Nodes["Collection Node origins"]
       A["aic: Chicago node"]
       C["cma: Cleveland node"]
@@ -125,7 +133,7 @@ The three nodes in this project are built with exactly this command.
 Requires Node.js 22 or newer. No `npm install` is needed: there are no dependencies. The data snapshot is already in `src/data/out/`.
 
 ```shell
-npm run data     # validate the bundled snapshot (959 records)
+npm run data     # validate the bundled snapshot (1004 records)
 npm run build    # build/aic, build/cma, build/met, then build/docent
 npm run serve    # Docent on http://localhost:8090, nodes on :8091, :8092, :8093
 npm test         # node self-tests for the 3 nodes + Docent unit tests
@@ -165,9 +173,9 @@ Independent QA round 4, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.
 
 | Check | Result |
 |---|---|
-| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (328 / 333 / 298 records) |
+| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
 | Docent unit tests (`node --test`) | 5/5 pass |
-| Data snapshot validation | OK (aic 328, cma 333, met 298, all 959) |
+| Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
@@ -207,7 +215,7 @@ Not verified yet, so not claimed:
 
 ```
 README.md  LICENSE  NOTICE  package.json
-docs/            architecture notes, demo.gif (added after deployment)
+docs/            architecture notes, demo.gif and screenshots/
 src/contracts/   artwork schema and the contracts between parts
 src/data/        fetch, normalize, validate; out/ = snapshot (JSON + thumbnails)
 src/kit/         Collection Node Kit (make_node, build_all, serve_all, selftest)

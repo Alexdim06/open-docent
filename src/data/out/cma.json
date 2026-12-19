@@ -472,31 +472,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:161274",
-  "node": "cma",
-  "title": "End of the Harvest",
-  "artist": "Charles Angrand",
-  "date": "c. 1892–1905",
-  "year_start": 1892,
-  "year_end": 1905,
-  "culture": "France",
-  "medium": "charcoal on cream laid paper",
-  "classification": "drawing",
-  "dimensions": "Sheet: 49.1 x 63.5 cm (19 5/16 x 25 in.)",
-  "description": "This drawing's unusual technique reflects the ideas of the French painting movement known as Pointillism or Divisionism. Its most famous practitioner, Georges Seurat (1859–1891), developed a technique of applying color in short strokes or dots. Seurat's friend Charles Angrand was influenced by this method, and both artists developed a related technique for their drawings. In the sheet shown here, Angrand used a black, manufactured charcoal stick on a paper textured with tiny ridges. The highest of these ridges hold the charcoal, but the paper shows through in the small spaces between them.…",
-  "tags": [
-   "light",
-   "drawings",
-   "dr - french"
-  ],
-  "image": "img/cma-161274.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1999.49/1999.49_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/1999.49",
-  "classification_raw": "drawing"
- },
- {
   "id": "cma:121188",
   "node": "cma",
   "title": "Romaine Lacaux",
@@ -521,6 +496,31 @@
   "credit": "The Cleveland Museum of Art, Gift of the Hanna Fund",
   "source_url": "https://clevelandart.org/art/1942.1065",
   "classification_raw": "painting"
+ },
+ {
+  "id": "cma:161274",
+  "node": "cma",
+  "title": "End of the Harvest",
+  "artist": "Charles Angrand",
+  "date": "c. 1892–1905",
+  "year_start": 1892,
+  "year_end": 1905,
+  "culture": "France",
+  "medium": "charcoal on cream laid paper",
+  "classification": "drawing",
+  "dimensions": "Sheet: 49.1 x 63.5 cm (19 5/16 x 25 in.)",
+  "description": "This drawing's unusual technique reflects the ideas of the French painting movement known as Pointillism or Divisionism. Its most famous practitioner, Georges Seurat (1859–1891), developed a technique of applying color in short strokes or dots. Seurat's friend Charles Angrand was influenced by this method, and both artists developed a related technique for their drawings. In the sheet shown here, Angrand used a black, manufactured charcoal stick on a paper textured with tiny ridges. The highest of these ridges hold the charcoal, but the paper shows through in the small spaces between them.…",
+  "tags": [
+   "light",
+   "drawings",
+   "dr - french"
+  ],
+  "image": "img/cma-161274.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1999.49/1999.49_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
+  "source_url": "https://clevelandart.org/art/1999.49",
+  "classification_raw": "drawing"
  },
  {
   "id": "cma:93160",
@@ -622,6 +622,30 @@
   "classification_raw": "metalwork"
  },
  {
+  "id": "cma:147072",
+  "node": "cma",
+  "title": "Water Container (Mizusashi) with Riverscape",
+  "artist": "Unknown",
+  "date": "late 1500s–early 1600s",
+  "year_start": 1525,
+  "year_end": 1625,
+  "culture": "Japan, Momoyama period (1573-1615) to Edo period (1615-1858)",
+  "medium": "Stoneware with underglaze iron oxide slip decoration (Mino ware, Shino type)",
+  "classification": "ceramic",
+  "dimensions": "Diameter: 19.6 cm (7 11/16 in.); Lid: 2.9 x 14.7 cm (1 1/8 x 5 13/16 in.); Container: 18.4 cm (7 1/4 in.)",
+  "description": "Mizusashi are jars used to hold water for the preparation of tea at tea gatherings. This one was produced in the Mino area of present-day Gifu prefecture in central Japan, and is considered one of the finest of its type in existence, based on the complex aesthetic sensibilities developed around the tea ceremony in Japan. It is called a “picture Shino” ( e-shino ) mizusashi, as it has an abstracted design said to resemble an ink painting of reeds along a river bank and small boats in a river on one side, and a geometric pattern on the other. With its irregular shape and thick, luminous glaze,…",
+  "tags": [
+   "water",
+   "japanese art"
+  ],
+  "image": "img/cma-147072.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1972.9.a/1972.9.a_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
+  "source_url": "https://clevelandart.org/art/1972.9.a",
+  "classification_raw": "ceramic"
+ },
+ {
   "id": "cma:447727",
   "node": "cma",
   "title": "Water Container with Peonies",
@@ -718,6 +742,30 @@
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1985.110",
   "classification_raw": "painting"
+ },
+ {
+  "id": "cma:156309",
+  "node": "cma",
+  "title": "Water Ewer for Rituals (Kundika)",
+  "artist": "Unknown",
+  "date": "1100s",
+  "year_start": 1100,
+  "year_end": 1199,
+  "culture": "Korea, Goryeo dynasty (918–1392)",
+  "medium": "bronze",
+  "classification": "metalwork",
+  "dimensions": "Outer diameter: 13.7 cm (5 3/8 in.); Overall: 33 cm (13 in.)",
+  "description": "Known as kundika in Sanskrit, this distinctively shaped vessel served to purify a sacred space and to invoke a deity. In Korean Buddhist art, it appears primarily as an attribute of the Bodhisattva Avalokitesvara (Gwaneum in Korean). By the 12th century, however, it came to serve as aristocrats’ fancy water container for everyday use.",
+  "tags": [
+   "water",
+   "korean art"
+  ],
+  "image": "img/cma-156309.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1992.141/1992.141_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Seventy-fifth anniversary gift of Robert Moore",
+  "source_url": "https://clevelandart.org/art/1992.141",
+  "classification_raw": "metalwork"
  },
  {
   "id": "cma:142815",
@@ -891,30 +939,6 @@
   "classification_raw": "ceramic"
  },
  {
-  "id": "cma:299420",
-  "node": "cma",
-  "title": "Water Container with Shell and Seaweed",
-  "artist": "Seifū Yohei IV",
-  "date": "1914–46",
-  "year_start": 1914,
-  "year_end": 1946,
-  "culture": "Japan, Meiji period (1868–1912) or Taishō period (1912–26)",
-  "medium": "Porcelain with underglaze blue, blue glaze and molded design and lacquered wood lid",
-  "classification": "ceramic",
-  "dimensions": "height: 16.5 cm (6 1/2 in.); Diameter: 14 cm (5 1/2 in.)",
-  "description": "Yohei IV chose an aquatic theme for this mizusashi . He applied clay to the surface and molded the shape of a large conch on one side and, on the other, a clam and a scallop. The finer details he incised into the surface of his low-relief shapes. He then painted seaweed as though it were coming out from behind the sea creatures, and he further set off the animals using a masking technique with a gradated blue surround. Finally, he applied a translucent blue glaze, identified on the box as mizusai , over the entire body of the vessel. The resulting effect is that one imagines having descended…",
-  "tags": [
-   "water",
-   "japanese art"
-  ],
-  "image": "img/cma-299420.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2022.212/2022.212_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of James and Christine Heusinger",
-  "source_url": "https://clevelandart.org/art/2022.212",
-  "classification_raw": "ceramic"
- },
- {
   "id": "cma:104753",
   "node": "cma",
   "title": "Water Jar (Olla)",
@@ -940,28 +964,27 @@
   "classification_raw": "ceramic"
  },
  {
-  "id": "cma:117338",
+  "id": "cma:299420",
   "node": "cma",
-  "title": "Water Jar (Olla) with Rainbird",
-  "artist": "Unknown",
-  "date": "1850–60",
-  "year_start": 1850,
-  "year_end": 1860,
-  "culture": "Native North America, Southwest, New Mexico, Zuni (A:shiwi) Pueblo",
-  "medium": "ceramic, slip",
+  "title": "Water Container with Shell and Seaweed",
+  "artist": "Seifū Yohei IV",
+  "date": "1914–46",
+  "year_start": 1914,
+  "year_end": 1946,
+  "culture": "Japan, Meiji period (1868–1912) or Taishō period (1912–26)",
+  "medium": "Porcelain with underglaze blue, blue glaze and molded design and lacquered wood lid",
   "classification": "ceramic",
-  "dimensions": "Overall: 25.5 x 33 cm (10 1/16 x 13 in.)",
-  "description": "Zuni (A:shiwi) women used ollas ( oy- ahs) like this one to collect, carry, and store water. The water well was a place for socializing, and the vessels’ public visibility may help to explain their elaborate, deftly painted decoration—here an abstract creature called the Rainbird whose beak spirals between two stylized, stepped wings that may allude to moisture-bearing clouds. Milford Nahohai, the contemporary Zuni potter, believes the motif is inspired by rain clouds that roll into the Zuni River Valley, their leading edges curled under the main mass to form a curve like that of the beak.",
+  "dimensions": "height: 16.5 cm (6 1/2 in.); Diameter: 14 cm (5 1/2 in.)",
+  "description": "Yohei IV chose an aquatic theme for this mizusashi . He applied clay to the surface and molded the shape of a large conch on one side and, on the other, a clam and a scallop. The finer details he incised into the surface of his low-relief shapes. He then painted seaweed as though it were coming out from behind the sea creatures, and he further set off the animals using a masking technique with a gradated blue surround. Finally, he applied a translucent blue glaze, identified on the box as mizusai , over the entire body of the vessel. The resulting effect is that one imagines having descended…",
   "tags": [
    "water",
-   "art of the americas",
-   "aa - native north america"
+   "japanese art"
   ],
-  "image": "img/cma-117338.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1937.898/1937.898_print.jpg",
+  "image": "img/cma-299420.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2022.212/2022.212_print.jpg",
   "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Amelia Elizabeth White",
-  "source_url": "https://clevelandart.org/art/1937.898",
+  "credit": "The Cleveland Museum of Art, Gift of James and Christine Heusinger",
+  "source_url": "https://clevelandart.org/art/2022.212",
   "classification_raw": "ceramic"
  },
  {
@@ -990,6 +1013,31 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:117338",
+  "node": "cma",
+  "title": "Water Jar (Olla) with Rainbird",
+  "artist": "Unknown",
+  "date": "1850–60",
+  "year_start": 1850,
+  "year_end": 1860,
+  "culture": "Native North America, Southwest, New Mexico, Zuni (A:shiwi) Pueblo",
+  "medium": "ceramic, slip",
+  "classification": "ceramic",
+  "dimensions": "Overall: 25.5 x 33 cm (10 1/16 x 13 in.)",
+  "description": "Zuni (A:shiwi) women used ollas ( oy- ahs) like this one to collect, carry, and store water. The water well was a place for socializing, and the vessels’ public visibility may help to explain their elaborate, deftly painted decoration—here an abstract creature called the Rainbird whose beak spirals between two stylized, stepped wings that may allude to moisture-bearing clouds. Milford Nahohai, the contemporary Zuni potter, believes the motif is inspired by rain clouds that roll into the Zuni River Valley, their leading edges curled under the main mass to form a curve like that of the beak.",
+  "tags": [
+   "water",
+   "art of the americas",
+   "aa - native north america"
+  ],
+  "image": "img/cma-117338.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1937.898/1937.898_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Gift of Amelia Elizabeth White",
+  "source_url": "https://clevelandart.org/art/1937.898",
+  "classification_raw": "ceramic"
+ },
+ {
   "id": "cma:148008",
   "node": "cma",
   "title": "Black-Figure Hydria (Water Vessel): Frontal Quadriga (Body); Theseus and Minotaur (Shoulder)",
@@ -1013,559 +1061,6 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1975.1",
   "classification_raw": "ceramic"
- },
- {
-  "id": "cma:124089",
-  "node": "cma",
-  "title": "Portrait of a Woman",
-  "artist": "Rembrandt van Rijn",
-  "date": "1635 or earlier",
-  "year_start": 1630,
-  "year_end": 1635,
-  "culture": "Netherlands",
-  "medium": "oil on wood",
-  "classification": "painting",
-  "dimensions": "Framed: 97.8 x 83.8 x 6.4 cm (38 1/2 x 33 x 2 1/2 in.); Unframed: 77.5 x 64.8 cm (30 1/2 x 25 1/2 in.)",
-  "description": "At the age of 25, Rembrandt moved from his hometown of Leiden to the bustling city of Amsterdam. Within a few years he had become one of the city’s most successful portrait painters, creating remarkably vivid likenesses that seemed to express the personality and soul of the sitter. Here, Rembrandt used smooth, fluid brushstrokes to recreate the soft texture of the woman’s skin. In contrast, thicker, more textured strokes draw attention to the lavish display of her lace collar and gold jewelry—details sure to please a wealthy client. The extraordinary demand at that time for a portrait by…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - netherlandish-dutch"
-  ],
-  "image": "img/cma-124089.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1944.90/1944.90_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Elisabeth Severance Prentiss Collection",
-  "source_url": "https://clevelandart.org/art/1944.90",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:160885",
-  "node": "cma",
-  "title": "Portrait of Tieleman Roosterman",
-  "artist": "Frans Hals",
-  "date": "1634",
-  "year_start": 1634,
-  "year_end": 1634,
-  "culture": "Netherlands",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 139 x 109 x 5.5 cm (54 3/4 x 42 15/16 x 2 3/16 in.); Unframed: 117 x 87 cm (46 1/16 x 34 1/4 in.)",
-  "description": "An extremely wealthy linen and silk merchant in Haarlem, Tieleman Roosterman was 36 years old when Frans Hals painted his portrait. Unlike many Dutch painters of the period, Hals favored strong, visible brushstrokes that convey the vitality of his sitters. Roosterman strikes a confident pose, his costume sober but luxurious: his sleeves are decorated with braid and buttons, and ribbon rosettes encircle the waist of his doublet. The rich black of his suit is offset by the broad linen collar and lace-edged cuffs—fashionable details befitting a successful cloth merchant.",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - netherlandish-dutch"
-  ],
-  "image": "img/cma-160885.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1999.173/1999.173_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1999.173",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:130330",
-  "node": "cma",
-  "title": "Self-Portrait",
-  "artist": "John I Smart",
-  "date": "1802",
-  "year_start": 1802,
-  "year_end": 1802,
-  "culture": "England, early 19th Century",
-  "medium": "watercolor on ivory in a gold frame",
-  "classification": "painting",
-  "dimensions": "Framed: 7 x 5.7 cm (2 3/4 x 2 1/4 in.); Unframed: 6.9 x 5.4 cm (2 11/16 x 2 1/8 in.)",
-  "description": "This self-portrait depicts the artist’s almost full face with blue-gray eyes; gray, curly hair and sideburns; and a ruddy complexion. In spite of the fact that it was no longer in fashion, the powder on his collar indicates that even in 1802 John Smart continued to powder his hair. He wears a dark blue coat with brass buttons; white stock collar, bow, and frill; and deep yellow waistcoat. Arthur Jaffé has argued that the yellow waistcoat also seen in Smart’s portrait in the National Gallery, London, indicates his Whiggish political proclivities. The background of the miniature is yellowish…",
-  "tags": [
-   "portrait",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-130330.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1952.95/1952.95_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1952.95",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:102578",
-  "node": "cma",
-  "title": "Portrait of Dora Wheeler",
-  "artist": "William Merritt Chase",
-  "date": "1882–83",
-  "year_start": 1882,
-  "year_end": 1883,
-  "culture": "United States",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 180.6 x 188.6 x 11 cm (71 1/8 x 74 1/4 x 4 5/16 in.); Unframed: 159.8 x 166.4 cm (62 15/16 x 65 1/2 in.)",
-  "description": "Dora Wheeler became Chase's first student when he returned from overseas study in Munich and set up a teaching studio in New York. At the time, few American artists accepted women as private pupils. After her course of study, Wheeler joined her mother in launching a successful decorating firm, one of the first businesses in the country to be operated entirely by women. For the firm, she designed luxurious textiles, and the embroidered silk tapestry that fills the background in her portrait references her occupational interest. Chase's portrait was awarded a gold medal at an international…",
-  "tags": [
-   "portrait",
-   "american painting and sculpture",
-   "american - painting"
-  ],
-  "image": "img/cma-102578.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1921.1239/1921.1239_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Mrs. Boudinot Keith in memory of  Mr. and Mrs. J. H. Wade",
-  "source_url": "https://clevelandart.org/art/1921.1239",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:127571",
-  "node": "cma",
-  "title": "Portrait of a Man, Possibly Girolamo Rosati",
-  "artist": "Lorenzo Lotto",
-  "date": "1533–34",
-  "year_start": 1533,
-  "year_end": 1534,
-  "culture": "Italy",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 135.9 x 128 x 8.6 cm (53 1/2 x 50 3/8 x 3 3/8 in.); Unframed: 108.2 x 100.5 cm (42 5/8 x 39 9/16 in.)",
-  "description": "The gesture of the elegantly dressed man is a mystery. Is he rising from his chair to address someone or is he pointing to something outside the frame? His right hand rests on a piece of paper (a letter?), while on the table are clover—a symbol of abundance, good fortune, and happy marriage—and jasmine, associated with purity and love, further emphasized by the roses on the trellis. There may have been a companion portrait of the sitter’s bride, to whom he acknowledges his devotion. Another recent interpretation identifies the sitter as Girolamo Rosati, a high official in Fermo, on Italy’s…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - italian 16th & 17th century"
-  ],
-  "image": "img/cma-127571.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1950.250/1950.250_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of the Hanna Fund",
-  "source_url": "https://clevelandart.org/art/1950.250",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:124080",
-  "node": "cma",
-  "title": "Portrait of Mary Wise",
-  "artist": "Thomas Gainsborough",
-  "date": "c. 1774",
-  "year_start": 1773,
-  "year_end": 1774,
-  "culture": "England, 18th century",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Unframed: 76.2 x 63.6 cm (30 x 25 1/16 in.)",
-  "description": "Mary’s modest and contemplative demeanor is a counterpoint to a rather elaborate ensemble consisting of a gown embroidered with gold flower sprigs, trimmed with lace and pearls, and tied with a gold sash, as well as a gold-striped veil and a bracelet with eight gold bands. Gainsborough’s compact oval format and the sitter’s informal pose lend this portrait an air of intimacy.",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - british before 1800"
-  ],
-  "image": "img/cma-124080.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1944.82/1944.82_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Elisabeth Severance Prentiss Collection",
-  "source_url": "https://clevelandart.org/art/1944.82",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:109507",
-  "node": "cma",
-  "title": "Portrait of Agostino Barbarigo",
-  "artist": "Paolo Veronese",
-  "date": "after c. 1571",
-  "year_start": 1571,
-  "year_end": 1581,
-  "culture": "Italy, Venice",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 136.2 x 136.2 x 12.1 cm (53 5/8 x 53 5/8 x 4 3/4 in.); Unframed: 102.2 x 104.2 cm (40 1/4 x 41 in.)",
-  "description": "Barbarigo served as second in command of the Venetian naval forces during the Battle of Lepanto, fighting against the Ottoman Empire on October 7, 1571. During the skirmish, Barbarigo was slain by a Turkish arrow, which he holds in the portrait. Barbarigo’s identity is defined by his military prowess. In the 1500s, Venetian military portraits often portrayed the sitter in armor in a pose typical of a Roman emperor, creating a link to the valor and might of ancient armies.",
-  "tags": [
-   "war",
-   "portrait",
-   "european painting and sculpture",
-   "p - italian 16th & 17th century"
-  ],
-  "image": "img/cma-109507.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1928.16/1928.16_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Mrs. L. E. Holden, Mr. and Mrs. Guerdon S. Holden, and the L. E. Holden Fund",
-  "source_url": "https://clevelandart.org/art/1928.16",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:119036",
-  "node": "cma",
-  "title": "Portrait of a Man",
-  "artist": "Christian Friedrich Zincke",
-  "date": "c. 1735",
-  "year_start": 1730,
-  "year_end": 1737,
-  "culture": "England, 18th century",
-  "medium": "enamel on copper in a gold frame with a blue glass and hair reverse",
-  "classification": "painting",
-  "dimensions": "Framed: 5.1 x 4.3 cm (2 x 1 11/16 in.); Unframed: 4.5 x 3.6 cm (1 3/4 x 1 7/16 in.)",
-  "description": "The unknown sitter's shoulders are turned to the right, and he is painted almost full face. He wears a bright blue velvet coat with covered buttons, deep yellow embroidered waistcoat, and white stock collar with double lace frill down the front. His powdered wig falls to his shoulders. He has gray eyes and is clean shaven with rosy cheeks, and the background is dark brown. The miniature is set in a gold locket-style frame. The back displays a lock of dark brown hair inside a border of bright blue foiled glass—a popular framing style for miniatures in the late eighteenth and early nineteenth…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - british before 1800"
-  ],
-  "image": "img/cma-119036.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1940.1221/1940.1221_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1940.1221",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:94634",
-  "node": "cma",
-  "title": "The Blue Gown (Portrait of Ethel Coe)",
-  "artist": "Martha S. Baker",
-  "date": "1899",
-  "year_start": 1899,
-  "year_end": 1899,
-  "culture": "United States",
-  "medium": "watercolor on ivory",
-  "classification": "painting",
-  "dimensions": "Diameter: 10 cm (3 15/16 in.); Diameter of frame: 10.8 cm (4 1/4 in.)",
-  "description": "Martha S. Baker was best known for painting portrait miniatures on ivory. The sitter in this example was not only a fellow artist, but likely one of her former students. Interestingly, the miniature remained in Baker’s possession at the time of her death and was later gifted by her relatives to the museum.",
-  "tags": [
-   "portrait",
-   "american painting and sculpture",
-   "american - painting",
-   "women artists"
-  ],
-  "image": "img/cma-94634.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1915.142/1915.142_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. Charles E. Baker",
-  "source_url": "https://clevelandart.org/art/1915.142",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:110239",
-  "node": "cma",
-  "title": "Portrait Bust of a Man",
-  "artist": "Unknown",
-  "date": "27 BCE–14 CE",
-  "year_start": -27,
-  "year_end": 14,
-  "culture": "Italy, Roman, Augustan period",
-  "medium": "bronze",
-  "classification": "sculpture",
-  "dimensions": "Overall: 38.1 x 21.6 cm (15 x 8 1/2 in.)",
-  "description": "The realistic features of this fine life-sized portrait include wrinkles in the forehead and beside each eye, and very naturalistic ears, protruding but not quite symmetrical. The stylized hair is neatly arranged and suggests a date in the Augustan period, although some scholars have seen it as late Republican. Likely once topping a shaft as a herm bust, the portrait’s subject—now unknown—would have been identified by an inscription.",
-  "tags": [
-   "portrait",
-   "greek and roman art",
-   "gr - roman"
-  ],
-  "image": "img/cma-110239.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1928.860/1928.860_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of the John Huntington Art and Polytechnic Trust",
-  "source_url": "https://clevelandart.org/art/1928.860",
-  "classification_raw": "sculpture"
- },
- {
-  "id": "cma:120839",
-  "node": "cma",
-  "title": "Portrait of a Man",
-  "artist": "Nathaniel Plimer",
-  "date": "c. 1795",
-  "year_start": 1790,
-  "year_end": 1799,
-  "culture": "England, 18th century",
-  "medium": "watercolor on ivory in a period gold and hair frame",
-  "classification": "painting",
-  "dimensions": "Framed: 9.2 x 7.7 cm (3 5/8 x 3 1/16 in.); Sight: 6.7 x 5.3 cm (2 5/8 x 2 1/16 in.)",
-  "description": "The sitter's powdered hair is tied with a dark bow below the shoulders. He has gray eyes and wears a greenish-gray coat, white shirt, and cravat tied in a bow under his chin. The background is very pale, with ivory ground visible, but faintly light blue close to the head. Among the hallmarks of Nathaniel Plimer’s technique was the use of delicate stippling for the shadows of the face and the application of individual dots of paint to create the lower eyelashes. This portrait is probably the pendant to 1941.562.2 . The female portrait is slightly larger than the male, and both date from c.…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - british before 1800"
-  ],
-  "image": "img/cma-120839.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1941.562.1/1941.562.1_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1941.562.1",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:120827",
-  "node": "cma",
-  "title": "Portrait of Catherine Clemens and Her Son, John Marcus Clemens",
-  "artist": "Richard Cosway",
-  "date": "c. 1800",
-  "year_start": 1795,
-  "year_end": 1805,
-  "culture": "England, 19th century",
-  "medium": "watercolor on ivory in a gold and split pearl frame",
-  "classification": "painting",
-  "dimensions": "Framed: 9 x 7.3 cm (3 9/16 x 2 7/8 in.); Sight: 8 x 6.1 cm (3 1/8 x 2 3/8 in.)",
-  "description": "This sensitive portrait of Catherine Clemens and her son, John Marcus, was painted around 1800 and exemplifies the prettiness for which Cosway was so well known. The artist’s trademark turquoise blue sky is reflected in the boy’s brilliant blue eyes and the bow on the frock that slips informally off his shoulder. This miniature also showcases Cosway’s mature technique of delicate stipplework throughout the faces, contrasted with looser brushstrokes for the hair and garments. Both John Marcus and his mother are swathed in white ruffled fabric, against which the paleness of their skin seems…",
-  "tags": [
-   "portrait",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-120827.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1941.552/1941.552_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1941.552",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:125247",
-  "node": "cma",
-  "title": "Portrait of Isabella Brant",
-  "artist": "Peter Paul Rubens",
-  "date": "c. 1620–25",
-  "year_start": 1620,
-  "year_end": 1625,
-  "culture": "Flanders",
-  "medium": "oil on wood",
-  "classification": "painting",
-  "dimensions": "Framed: 83 x 73.5 x 9 cm (32 11/16 x 28 15/16 x 3 9/16 in.); Unframed: 53 x 46 cm (20 7/8 x 18 1/8 in.)",
-  "description": "Isabella Brant was Rubens’s first wife. He painted her many times in many different ways before she died at the age of 35 (she is a model for a nymph in the other work by Rubens in this room). This intimate portrait, painted at least five years before her death, suggests the close relationship between the painter and sitter through the warm palette, the luscious brushstrokes, and her lively expression.",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - netherlandish-flemish"
-  ],
-  "image": "img/cma-125247.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1947.207/1947.207_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund",
-  "source_url": "https://clevelandart.org/art/1947.207",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:97155",
-  "node": "cma",
-  "title": "Portrait of a Couple",
-  "artist": "Unknown",
-  "date": "c. 1580–88",
-  "year_start": 1580,
-  "year_end": 1588,
-  "culture": "Northern Italy, late 16th century",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 132 x 173 x 10.5 cm (51 15/16 x 68 1/8 x 4 1/8 in.); Unframed: 99.8 x 140.5 cm (39 5/16 x 55 5/16 in.)",
-  "description": "While the attribution remains hotly debated, this work exemplifies how Italian portraiture of the 1500s could articulate family alliances through marriage. The inscription gives the sitters’ ages as 35 and 28, and their elaborate jewelry, weapons, and garments, made of expensive materials, convey their elite status. The marten skin attached to the woman’s waist-its head decorated with gems-symbolized propriety. These expressions of wealth convey achievements and position rather than accurate personalities, and the figures, though lifelike, stand in awkward relationship to each other, their…",
-  "tags": [
-   "renaissance",
-   "portrait",
-   "european painting and sculpture",
-   "p - italian 16th & 17th century"
-  ],
-  "image": "img/cma-97155.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1916.793/1916.793_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Holden Collection",
-  "source_url": "https://clevelandart.org/art/1916.793",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:128299",
-  "node": "cma",
-  "title": "Portrait Bust of a Girl",
-  "artist": "Unknown",
-  "date": "c. 250–75 CE",
-  "year_start": 250,
-  "year_end": 275,
-  "culture": "Italy, Roman",
-  "medium": "marble",
-  "classification": "sculpture",
-  "dimensions": "Overall: 52.1 cm (20 1/2 in.)",
-  "description": "This portrait bust depicts a young child, perhaps three or four years old, with soft, fleshy cheeks and delicate features. The neck is slight, the skull relatively large and round, with closely cropped hair indicated by fine incisions. Although this hairstyle may appear masculine today, the child wears a high-belted chiton , a long garment usually worn by women and girls. Together with the rope running diagonally across the chest, this suggests a female funerary portrait, perhaps showing the deceased in the guise of the huntress Diana.",
-  "tags": [
-   "portrait",
-   "greek and roman art",
-   "gr - roman"
-  ],
-  "image": "img/cma-128299.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1951.288/1951.288_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
-  "source_url": "https://clevelandart.org/art/1951.288",
-  "classification_raw": "sculpture"
- },
- {
-  "id": "cma:167142",
-  "node": "cma",
-  "title": "Portrait of a Man",
-  "artist": "Gustave Caillebotte",
-  "date": "1880",
-  "year_start": 1880,
-  "year_end": 1880,
-  "culture": "France",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Unframed: 81.3 x 65.6 cm (32 x 25 13/16 in.)",
-  "description": "This portrait of Albert Courtier was painted in the fourth-floor apartment at 31 boulevard Hausmann in Paris that Gustave Caillebotte shared with his brother Martial. The interior and balcony of this apartment provided the setting for numerous paintings of men in Caillebotte’s social circle surveying the city. Courtier’s pose and unguarded gaze suggest a comfortable rapport with the artist. Their relationship was close: Courtier posed for Caillebotte on several occasions, owned four of the artist’s paintings, and designated his friend as godfather to his eldest daughter.",
-  "tags": [
-   "impressionism",
-   "portrait",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-167142.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2009.157/2009.157_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Bequest of Muriel Butkin",
-  "source_url": "https://clevelandart.org/art/2009.157",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:120843",
-  "node": "cma",
-  "title": "Portrait of Mr. Gambier",
-  "artist": "John I Smart",
-  "date": "c. 1776",
-  "year_start": 1770,
-  "year_end": 1779,
-  "culture": "England, 18th century",
-  "medium": "graphite and wash on laid paper",
-  "classification": "painting",
-  "dimensions": "Framed: 7.9 x 6.9 cm (3 1/8 x 2 11/16 in.); Unframed: 5.8 x 2.8 cm (2 5/16 x 1 1/8 in.)",
-  "description": "Although it is impossible to say if it was always part of the artist’s process to execute a preparatory sketch prior to painting each miniature, we do know that John Smart retained many hundreds of these sketches. A group of preparatory sketches—of which this portrait is one—descended through the Smirke family after Smart’s daughter Sarah gave a sketchbook containing preparatory portrait studies to her friend Mary Smirke, sister of the celebrated Victorian architect Sydney Smirke. This book was probably broken up around 1877 when it was divided between Sydney’s daughters Mary Jemmett and…",
-  "tags": [
-   "portrait",
-   "drawings",
-   "dr - british"
-  ],
-  "image": "img/cma-120843.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1941.566/1941.566_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1941.566",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:145412",
-  "node": "cma",
-  "title": "Portrait of Hottō Enmyō Kokushi",
-  "artist": "Unknown",
-  "date": "c. 1295–1315",
-  "year_start": 1295,
-  "year_end": 1315,
-  "culture": "Japan, Kamakura period (1185–1333)",
-  "medium": "Hinoki cypress wood with lacquer, metal staples and fittings",
-  "classification": "sculpture",
-  "dimensions": "Overall: 91.4 cm (36 in.)",
-  "description": "Hottō Enmyō Kokushi, is a posthumous title bestowed upon the Zen Buddhist monk Shinchi Kakushin (1203–1298) by the emperor Go-Daigo. The title means “perfectly awakened national teacher of the Dharma lamp.” Considered a fine example of “Kamakura realism,” while downplaying detail in the body, the sculpture emphasizes fidelity in representing the visage of Kakushin.",
-  "tags": [
-   "portrait",
-   "japanese art"
-  ],
-  "image": "img/cma-145412.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1970.67/1970.67_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1970.67",
-  "classification_raw": "sculpture"
- },
- {
-  "id": "cma:119033",
-  "node": "cma",
-  "title": "Portrait of a Man, Possibly Sir Soulden Lawrence",
-  "artist": "John I Smart",
-  "date": "1770",
-  "year_start": 1770,
-  "year_end": 1770,
-  "culture": "England, 18th century",
-  "medium": "watercolor on ivory in an amalgam frame",
-  "classification": "painting",
-  "dimensions": "Framed: 4.4 x 3.8 cm (1 3/4 x 1 1/2 in.); Unframed: 3.2 x 3.1 cm (1 1/4 x 1 1/4 in.)",
-  "description": "This portrait is an excellent example of John Smart’s early work. The unknown sitter has blue eyes and wears a light blue coat embroidered in gold, a white waistcoat, and a high white collar with a lace frill down the front. He also dons a powdered wig—still fashionable in 1770. While the sitter’s cheeks are flushed with a delicate pink, his complexion does not have the ruddy quality so often seen in Smart’s later work. The intricate gold embroidery on the sitter’s jacket exemplifies the ornamentation lavished upon menswear during the early and mid-eighteenth century—a male fashion trend…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - british before 1800"
-  ],
-  "image": "img/cma-119033.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1940.1219/1940.1219_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1940.1219",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:121288",
-  "node": "cma",
-  "title": "Portrait of Sandford Peacocke",
-  "artist": "William Wood",
-  "date": "1801",
-  "year_start": 1801,
-  "year_end": 1801,
-  "culture": "England, early 19th century",
-  "medium": "watercolor on ivory in a gold frame with glazed reverse",
-  "classification": "painting",
-  "dimensions": "Framed: 8.6 x 7.3 cm (3 3/8 x 2 7/8 in.); Sight: 8 x 6.7 cm (3 1/8 x 2 5/8 in.)",
-  "description": "William Wood worked primarily in London and exhibited over 100 miniatures at the Royal Academy, where he began his training at the age of 16. His portraits of men in particular are regarded as highly refined and remarkably sensitive psychological studies. While Wood is known to have copied miniatures by Richard Cosway (1742–1821), George Engleheart (1752–1829), and John Smart (1741–1811), his distinctive style can be observed in the network of small dots and dashes of paint that follow the contours of a sitter’s face. In addition to portrait miniatures, Wood executed a number of eye…",
-  "tags": [
-   "portrait",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-121288.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1942.1159/1942.1159_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, The Edward B. Greene Collection",
-  "source_url": "https://clevelandart.org/art/1942.1159",
-  "classification_raw": "portrait miniature"
- },
- {
-  "id": "cma:141549",
-  "node": "cma",
-  "title": "Portrait of the Jester Calabazas",
-  "artist": "Diego Velázquez",
-  "date": "c. 1631–32",
-  "year_start": 1631,
-  "year_end": 1632,
-  "culture": "Spain",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Framed: 199.3 x 133.1 x 12.7 cm (78 7/16 x 52 3/8 x 5 in.); Unframed: 175 x 106 cm (68 7/8 x 41 3/4 in.)",
-  "description": "Calabazas, a jester in the court of King Philip IV of Spain, had physical and mental disabilities, a state that the artist emphasizes, rather than tries to hide. While the Spanish court prized and doted upon people with disabilities such as Calabazas, Velázquez transformed their depiction in portraiture. This startling work uses the format of the formal, full-length court portrait to present a type of person who was generally perceived as marginal at this point in history and profoundly humanizes him.",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - spanish before 1800"
-  ],
-  "image": "img/cma-141549.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1965.15/1965.15_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1965.15",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:153603",
-  "node": "cma",
-  "title": "Portrait of Machtelt Suijs",
-  "artist": "Maerten van Heemskerck",
-  "date": "c. 1540–45",
-  "year_start": 1540,
-  "year_end": 1545,
-  "culture": "Flanders",
-  "medium": "oil on wood",
-  "classification": "painting",
-  "dimensions": "Framed: 107 x 97 x 8 cm (42 1/8 x 38 3/16 x 3 1/8 in.); Unframed: 85 x 74 cm (33 7/16 x 29 1/8 in.)",
-  "description": "Maerten van Heemskerck lived in Rome for four years (1532–36) and was deeply affected by the city's art and antiquities. Here, the half-length, seated figure, the tense yet elegant hands, and even the grotesque classical mask reflect the impact of that experience, while the love of meticulously represented textures is traditionally associated with northern European art. Machtelt Suijs married Dirick van Teijlingen in 1535 and lived in Alkmaar (the Netherlands), where Heemskerck must have painted her. The coat-of-arms that hangs from the mask combines family emblems, indicating that her…",
-  "tags": [
-   "portrait",
-   "european painting and sculpture",
-   "p - netherlandish-flemish"
-  ],
-  "image": "img/cma-153603.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1987.136/1987.136_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1987.136",
-  "classification_raw": "painting"
  },
  {
   "id": "cma:161427",
@@ -1618,6 +1113,31 @@
   "classification_raw": "metalwork"
  },
  {
+  "id": "cma:125175",
+  "node": "cma",
+  "title": "Animal-Headed Figure Pendant",
+  "artist": "Unknown",
+  "date": "1–800 CE",
+  "year_start": 1,
+  "year_end": 800,
+  "culture": "Colombia, Quimbaya or Yotoco style",
+  "medium": "cast gold",
+  "classification": "metalwork",
+  "dimensions": "Overall: 5.5 x 3.9 x 1.9 cm (2 3/16 x 1 9/16 x 3/4 in.)",
+  "description": "The same creature, with a human body but the head of an animal, appears in both pendants. It holds batons to its mouth, and whiskers or ears flare from the sides of the head. The headdress domes are mystifying; they have been described as mushrooms or gourds, among other things.",
+  "tags": [
+   "animals",
+   "art of the americas",
+   "aa - intermediate region"
+  ],
+  "image": "img/cma-125175.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1947.15/1947.15_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, In memory of Mr. and Mrs. Henry Humphreys, gift of their daughter Helen",
+  "source_url": "https://clevelandart.org/art/1947.15",
+  "classification_raw": "metalwork"
+ },
+ {
   "id": "cma:123038",
   "node": "cma",
   "title": "Curly-Tailed Animal Pendant",
@@ -1641,6 +1161,81 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1943.288",
   "classification_raw": "metalwork"
+ },
+ {
+  "id": "cma:125947",
+  "node": "cma",
+  "title": "Animal-Headed Figure Pendant",
+  "artist": "Unknown",
+  "date": "c. 1000–1550",
+  "year_start": 1000,
+  "year_end": 1550,
+  "culture": "Costa Rica, Diquís region, 11th-16th century",
+  "medium": "cast gold",
+  "classification": "metalwork",
+  "dimensions": "Overall: 8.7 x 9 x 3.1 cm (3 7/16 x 3 9/16 x 1 1/4 in.)",
+  "description": "Among the pendants shown here are a crustacean (1943.290), an animal-headed figure (1948.18), and two pendants featuring birds (1951.442 and 1946.223). The latter were dubbed aguilas (eagles) by Christopher Columbus, who saw natives wearing them as necklace ornaments. Modern researchers are not as sure of the species shown, but some believe that they are birds of prey because talons and beaks are prominent and often clutch something, in one example here a small, disembodied head that holds a clapper. In both examples, two tufts in the form of crocodiles in profile flank the birds’ heads.",
+  "tags": [
+   "animals",
+   "art of the americas",
+   "aa - intermediate region"
+  ],
+  "image": "img/cma-125947.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1948.18/1948.18_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, James Albert Ford Memorial Fund",
+  "source_url": "https://clevelandart.org/art/1948.18",
+  "classification_raw": "metalwork"
+ },
+ {
+  "id": "cma:160142",
+  "node": "cma",
+  "title": "Animal-Headed Figure Pendant",
+  "artist": "Unknown",
+  "date": "c. 1000–1550",
+  "year_start": 1000,
+  "year_end": 1550,
+  "culture": "Panama, Veraguas or Parita style, c. 1000-1550",
+  "medium": "cast gold",
+  "classification": "metalwork",
+  "dimensions": "Overall: 10.5 x 9.8 x 2 cm (4 1/8 x 3 7/8 x 13/16 in.)",
+  "description": "The culture area that extends from southern Central America to northern South America is generally referred to as the Intermediate Region because of its location between the two high culture zones of Mesoamerica and the central Andes. Research to date indicates that the pre-Columbian peoples of the Intermediate Region were organized into small, competitive chiefdoms, rather than large-scale states or empires. Despite political competition and warfare, trade in prestige goods such as jade and gold was common. Gold, obtained through panning and mining, was worked by hammering and lost-wax…",
+  "tags": [
+   "animals",
+   "art of the americas",
+   "aa - intermediate region"
+  ],
+  "image": "img/cma-160142.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1998.1/1998.1_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
+  "source_url": "https://clevelandart.org/art/1998.1",
+  "classification_raw": "metalwork"
+ },
+ {
+  "id": "cma:147936",
+  "node": "cma",
+  "title": "Recumbent Animal on Grater or Scraper",
+  "artist": "Unknown",
+  "date": "700–500 BCE",
+  "year_start": -700,
+  "year_end": -500,
+  "culture": "Greece or Anatolia",
+  "medium": "bronze with iron grating plate",
+  "classification": "sculpture",
+  "dimensions": "Overall: 4.1 cm (1 5/8 in.); Base: 7.6 x 4.3 cm (3 x 1 11/16 in.)",
+  "description": "An emaciated bull (or perhaps goat) lying on the ground, his legs tucked under in a resting position, may constitute a handle for this unusual object—likely a grater or scraper, judging from the perforated metal plate on its underside. The anatomically curious ridges across the neck and torso of the animal, as well as the large horned head turned perpendicular to the body, may have helped the owner grip the object while in use.",
+  "tags": [
+   "animals",
+   "greek and roman art",
+   "gr - greek"
+  ],
+  "image": "img/cma-147936.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1974.37/1974.37_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Andrew R. and Martha Holden Jennings Fund",
+  "source_url": "https://clevelandart.org/art/1974.37",
+  "classification_raw": "sculpture"
  },
  {
   "id": "cma:126684",
@@ -1693,31 +1288,6 @@
   "classification_raw": "metalwork"
  },
  {
-  "id": "cma:147936",
-  "node": "cma",
-  "title": "Recumbent Animal on Grater or Scraper",
-  "artist": "Unknown",
-  "date": "700–500 BCE",
-  "year_start": -700,
-  "year_end": -500,
-  "culture": "Greece or Anatolia",
-  "medium": "bronze with iron grating plate",
-  "classification": "sculpture",
-  "dimensions": "Overall: 4.1 cm (1 5/8 in.); Base: 7.6 x 4.3 cm (3 x 1 11/16 in.)",
-  "description": "An emaciated bull (or perhaps goat) lying on the ground, his legs tucked under in a resting position, may constitute a handle for this unusual object—likely a grater or scraper, judging from the perforated metal plate on its underside. The anatomically curious ridges across the neck and torso of the animal, as well as the large horned head turned perpendicular to the body, may have helped the owner grip the object while in use.",
-  "tags": [
-   "animals",
-   "greek and roman art",
-   "gr - greek"
-  ],
-  "image": "img/cma-147936.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1974.37/1974.37_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Andrew R. and Martha Holden Jennings Fund",
-  "source_url": "https://clevelandart.org/art/1974.37",
-  "classification_raw": "sculpture"
- },
- {
   "id": "cma:151358",
   "node": "cma",
   "title": "Ceremonial Dagger-Axe with Animal Masks (Ge)",
@@ -1741,6 +1311,31 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1983.2",
   "classification_raw": "jade"
+ },
+ {
+  "id": "cma:125910",
+  "node": "cma",
+  "title": "Curly-Tailed Animal Pendant",
+  "artist": "Unknown",
+  "date": "100–800 CE",
+  "year_start": 100,
+  "year_end": 800,
+  "culture": "Panama, Initial style",
+  "medium": "agate",
+  "classification": "sculpture",
+  "dimensions": "Overall: 5.2 x 3.1 cm (2 1/16 x 1 1/4 in.)",
+  "description": "A favored Initial-style subject is a charming animal whose curly tail-its most impressive feature-may derive from a monkey's. Its other traits vary considerably, causing it to be identified as everything from a dog to a duck. Initial-style gold ornaments represent Panama's oldest metalwork. Since metal technologies appeared suddenly and fully developed in Panama, it is likely that they were introduced from the outside, probably from Colombia to the south.",
+  "tags": [
+   "animals",
+   "art of the americas",
+   "aa - intermediate region"
+  ],
+  "image": "img/cma-125910.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1948.15/1948.15_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, In memory of Mr. and Mrs. Henry Humphreys, gift of their daughter Helen",
+  "source_url": "https://clevelandart.org/art/1948.15",
+  "classification_raw": "sculpture"
  },
  {
   "id": "cma:160041",
@@ -2140,6 +1735,31 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:679114",
+  "node": "cma",
+  "title": "Print of Xu Gate and the City Moat",
+  "artist": "Unknown",
+  "date": "1736–95",
+  "year_start": 1736,
+  "year_end": 1795,
+  "culture": "Southeast China, Suzhou, Qing dynasty (1644–1911), Qianlong reign (1736–95)",
+  "medium": "Multicolor woodblock print; ink and color on paper, printed in black, later hand colored, possibly in Europe",
+  "classification": "print",
+  "dimensions": "Diameter: 24.3 cm (9 9/16 in.); Sheet: 27.4 x 30.2 cm (10 13/16 x 11 7/8 in.)",
+  "description": "Designed with an innovative perspective, as if the viewer is looking at the scenes through a camera lens, this round print shows the scenery and arch of Xu Gate, part of the city wall, in the west of Suzhou. The location was traditionally frequented at the lantern festival during New Year celebrations in early spring. The print thus combined multiple selling points: it could be sold to locals as New Year prints, as souvenirs to tourists, and as curious images of China to agents from overseas.",
+  "tags": [
+   "city",
+   "chinese art",
+   "china - qing dynasty"
+  ],
+  "image": "img/cma-679114.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2025.86/2025.86_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
+  "source_url": "https://clevelandart.org/art/2025.86",
+  "classification_raw": "print"
+ },
+ {
   "id": "cma:163456",
   "node": "cma",
   "title": "Harbor of Boston, with the City in the Distance",
@@ -2464,7 +2084,7 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Gift of the John Huntington Art and Polytechnic Trust",
   "source_url": "https://clevelandart.org/art/1917.988",
-  "classification_raw": "coin"
+  "classification_raw": "coins"
  },
  {
   "id": "cma:127250",
@@ -2492,31 +2112,6 @@
   "classification_raw": "print"
  },
  {
-  "id": "cma:165557",
-  "node": "cma",
-  "title": "Liberty Enlightening the World, Offered to the City of Paris by the Americans",
-  "artist": "Auguste Louis Lepère",
-  "date": "1885",
-  "year_start": 1885,
-  "year_end": 1885,
-  "culture": "France",
-  "medium": "wood engraving",
-  "classification": "print",
-  "dimensions": "Sheet: 45 x 32.4 cm (17 11/16 x 12 3/4 in.); Image: 26.2 x 20.2 cm (10 5/16 x 7 15/16 in.)",
-  "description": "Although this statue may be recognizable, the scene is not set in New York. Hundreds of smaller versions of the Statue of Liberty reside around the world, including the one depicted in this print, which is located in Paris. Both the United States and France see the statue as a symbol of freedom, and Americans gave one as a gift to Parisians during the 19th century.",
-  "tags": [
-   "city",
-   "prints",
-   "pr - wood engraving"
-  ],
-  "image": "img/cma-165557.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2007.293/2007.293_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Carole W. and Charles B. Rosenblatt",
-  "source_url": "https://clevelandart.org/art/2007.293",
-  "classification_raw": "print"
- },
- {
   "id": "cma:160214",
   "node": "cma",
   "title": "Book of Hours (Use of Utrecht): fol. 157v, Text",
@@ -2540,6 +2135,31 @@
   "credit": "The Cleveland Museum of Art, Gift of Milton B. Freudenheim in memory of his wife, Elizabeth Ege Freudenheim",
   "source_url": "https://clevelandart.org/art/1998.124.157.b",
   "classification_raw": "bound volume"
+ },
+ {
+  "id": "cma:165557",
+  "node": "cma",
+  "title": "Liberty Enlightening the World, Offered to the City of Paris by the Americans",
+  "artist": "Auguste Louis Lepère",
+  "date": "1885",
+  "year_start": 1885,
+  "year_end": 1885,
+  "culture": "France",
+  "medium": "wood engraving",
+  "classification": "print",
+  "dimensions": "Sheet: 45 x 32.4 cm (17 11/16 x 12 3/4 in.); Image: 26.2 x 20.2 cm (10 5/16 x 7 15/16 in.)",
+  "description": "Although this statue may be recognizable, the scene is not set in New York. Hundreds of smaller versions of the Statue of Liberty reside around the world, including the one depicted in this print, which is located in Paris. Both the United States and France see the statue as a symbol of freedom, and Americans gave one as a gift to Parisians during the 19th century.",
+  "tags": [
+   "city",
+   "prints",
+   "pr - wood engraving"
+  ],
+  "image": "img/cma-165557.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2007.293/2007.293_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Gift of Carole W. and Charles B. Rosenblatt",
+  "source_url": "https://clevelandart.org/art/2007.293",
+  "classification_raw": "print"
  },
  {
   "id": "cma:143142",
@@ -2715,6 +2335,31 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Edward L. Whittemore Fund",
   "source_url": "https://clevelandart.org/art/1945.171",
+  "classification_raw": "painting"
+ },
+ {
+  "id": "cma:109507",
+  "node": "cma",
+  "title": "Portrait of Agostino Barbarigo",
+  "artist": "Paolo Veronese",
+  "date": "after c. 1571",
+  "year_start": 1571,
+  "year_end": 1581,
+  "culture": "Italy, Venice",
+  "medium": "oil on canvas",
+  "classification": "painting",
+  "dimensions": "Framed: 136.2 x 136.2 x 12.1 cm (53 5/8 x 53 5/8 x 4 3/4 in.); Unframed: 102.2 x 104.2 cm (40 1/4 x 41 in.)",
+  "description": "Barbarigo served as second in command of the Venetian naval forces during the Battle of Lepanto, fighting against the Ottoman Empire on October 7, 1571. During the skirmish, Barbarigo was slain by a Turkish arrow, which he holds in the portrait. Barbarigo’s identity is defined by his military prowess. In the 1500s, Venetian military portraits often portrayed the sitter in armor in a pose typical of a Roman emperor, creating a link to the valor and might of ancient armies.",
+  "tags": [
+   "war",
+   "european painting and sculpture",
+   "p - italian 16th & 17th century"
+  ],
+  "image": "img/cma-109507.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1928.16/1928.16_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Gift of Mrs. L. E. Holden, Mr. and Mrs. Guerdon S. Holden, and the L. E. Holden Fund",
+  "source_url": "https://clevelandart.org/art/1928.16",
   "classification_raw": "painting"
  },
  {
@@ -2969,6 +2614,31 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:95901",
+  "node": "cma",
+  "title": "Battle Axe",
+  "artist": "Unknown",
+  "date": "1400s",
+  "year_start": 1400,
+  "year_end": 1499,
+  "culture": "Scandinavia (?), 15th century",
+  "medium": "Steel and wood",
+  "classification": "metalwork",
+  "dimensions": "Overall: 93.3 cm (36 3/4 in.); Blade: 18.7 cm (7 3/8 in.)",
+  "description": null,
+  "tags": [
+   "war",
+   "medieval art",
+   "med - arms & armor"
+  ],
+  "image": "img/cma-95901.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1916.1601/1916.1601_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Gift of Mr. and Mrs. John L. Severance",
+  "source_url": "https://clevelandart.org/art/1916.1601",
+  "classification_raw": "arms and armor"
+ },
+ {
   "id": "cma:170805",
   "node": "cma",
   "title": "Battle of Ravana and Jatayu, from Chapters 50 and 51 of the Aranya Kanda (Book of the Forest) of Valmiki's Ramayana (Rama’s Journey); folio from the \"Burnt\" Ramayana",
@@ -2994,6 +2664,31 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:154211",
+  "node": "cma",
+  "title": "Battle Axe",
+  "artist": "Unknown",
+  "date": "c. 1500 BCE",
+  "year_start": -1505,
+  "year_end": -1495,
+  "culture": "Hungary, Bronze Age",
+  "medium": "bronze, solid-cast",
+  "classification": "metalwork",
+  "dimensions": "Overall: 24.2 x 6.1 cm (9 1/2 x 2 3/8 in.)",
+  "description": null,
+  "tags": [
+   "war",
+   "greek and roman art",
+   "gr - european bronze age"
+  ],
+  "image": "img/cma-154211.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1988.3/1988.3_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
+  "source_url": "https://clevelandart.org/art/1988.3",
+  "classification_raw": "metalwork"
+ },
+ {
   "id": "cma:111500",
   "node": "cma",
   "title": "Black-Figure Neck-Amphora (Storage Vessel): Departing Warrior with Chariot (A); Battling Warriors (B)",
@@ -3017,31 +2712,6 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1929.979",
   "classification_raw": "ceramic"
- },
- {
-  "id": "cma:156571",
-  "node": "cma",
-  "title": "God of War",
-  "artist": "Paul Klee",
-  "date": "1937",
-  "year_start": 1937,
-  "year_end": 1937,
-  "culture": "Germany, 20th century",
-  "medium": "Gouache and tempera",
-  "classification": "drawing",
-  "dimensions": "Sheet: 35.2 x 29 cm (13 7/8 x 11 7/16 in.); Secondary Support: 64.6 x 49.3 cm (25 7/16 x 19 7/16 in.)",
-  "description": "This drawing belongs to a series of large format works with bold colors, thick painterly lines, and pictograph formations that Paul Klee created late in his career. The period during which they were made was marked by anxiety for the artist, as political turmoil grew in Europe during the 1930s. To suggest this experience, Klee painted on a sheet of newspaper, allowing the printed text to intermingle with his own sign-like marks. The article visible here, for example, discusses the Spanish civil war. The figures that dominate the work more subtly suggest this crisis, including a large face…",
-  "tags": [
-   "war",
-   "drawings",
-   "dr - german"
-  ],
-  "image": "img/cma-156571.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1992.278/1992.278_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Bequest of Lockwood Thompson",
-  "source_url": "https://clevelandart.org/art/1992.278",
-  "classification_raw": "drawing"
  },
  {
   "id": "cma:128391",
@@ -3621,31 +3291,6 @@
   "classification_raw": "ceramic"
  },
  {
-  "id": "cma:143775",
-  "node": "cma",
-  "title": "Terpsichore Lyran (Muse of Lyric Poetry)",
-  "artist": "Antonio Canova",
-  "date": "1816",
-  "year_start": 1816,
-  "year_end": 1816,
-  "culture": "Italy, 19th century",
-  "medium": "marble",
-  "classification": "sculpture",
-  "dimensions": "Overall: 177.5 x 78.1 x 61 cm (69 7/8 x 30 3/4 x 24 in.)",
-  "description": "In Greek mythology, Terpsichore was one of the nine Muses, or goddesses of creative inspiration. The lyre, the Greek inscription on the short column, and the caduceus (entwined snakes) on the side identify the figure as Terpsichore Lyran, muse of lyric poetry. This sculpture began with a commission from Napoleon's brother, Lucien, for an idealized portrait of his wife, Alexandrine. Antonio Canova made this version for a British aristocrat and exhibited it in 1817 at the Royal Academy in London to great acclaim.",
-  "tags": [
-   "mythology",
-   "modern european painting and sculpture",
-   "mod euro - sculpture 1800-1960"
-  ],
-  "image": "img/cma-143775.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1968.212/1968.212_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
-  "source_url": "https://clevelandart.org/art/1968.212",
-  "classification_raw": "sculpture"
- },
- {
   "id": "cma:156754",
   "node": "cma",
   "title": "Dancing Satyr Group",
@@ -3668,6 +3313,31 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1992.352",
+  "classification_raw": "sculpture"
+ },
+ {
+  "id": "cma:143775",
+  "node": "cma",
+  "title": "Terpsichore Lyran (Muse of Lyric Poetry)",
+  "artist": "Antonio Canova",
+  "date": "1816",
+  "year_start": 1816,
+  "year_end": 1816,
+  "culture": "Italy, 19th century",
+  "medium": "marble",
+  "classification": "sculpture",
+  "dimensions": "Overall: 177.5 x 78.1 x 61 cm (69 7/8 x 30 3/4 x 24 in.)",
+  "description": "In Greek mythology, Terpsichore was one of the nine Muses, or goddesses of creative inspiration. The lyre, the Greek inscription on the short column, and the caduceus (entwined snakes) on the side identify the figure as Terpsichore Lyran, muse of lyric poetry. This sculpture began with a commission from Napoleon's brother, Lucien, for an idealized portrait of his wife, Alexandrine. Antonio Canova made this version for a British aristocrat and exhibited it in 1817 at the Royal Academy in London to great acclaim.",
+  "tags": [
+   "mythology",
+   "modern european painting and sculpture",
+   "mod euro - sculpture 1800-1960"
+  ],
+  "image": "img/cma-143775.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1968.212/1968.212_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
+  "source_url": "https://clevelandart.org/art/1968.212",
   "classification_raw": "sculpture"
  },
  {
@@ -4569,31 +4239,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:157424",
-  "node": "cma",
-  "title": "Mount Washington, Massachusetts, July 22, 1890",
-  "artist": "Robert Stuart Redfield",
-  "date": "1890",
-  "year_start": 1890,
-  "year_end": 1890,
-  "culture": "America",
-  "medium": "platinum print",
-  "classification": "photograph",
-  "dimensions": "Image: 19.3 x 24.1 cm (7 5/8 x 9 1/2 in.); Matted: 40.6 x 50.8 cm (16 x 20 in.)",
-  "description": "At the turn of the 20th century, Redfield was a leading proponent of staging simple genre scenes outdoors, instead of being limited to a studio setting. Here, the Philadelphia-born photographer carefully positioned three children in the foreground of this picturesque landscape dominated by a split-rail and stone fence. The print features his interests in clarity and fidelity and atmospheric effects. In this rural scene, he used the warm, delicate tonal range of a platinum print to render subtle variations and nuances of light. For two decades around 1900, Redfield was a leading advocate of…",
-  "tags": [
-   "everyday life",
-   "photography",
-   "ph - american 19th century"
-  ],
-  "image": "img/cma-157424.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1994.279/1994.279_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1994.279",
-  "classification_raw": "photograph"
- },
- {
   "id": "cma:148857",
   "node": "cma",
   "title": "Horse Race at the Kamo Shrine",
@@ -4617,6 +4262,31 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1976.95",
   "classification_raw": "painting"
+ },
+ {
+  "id": "cma:157424",
+  "node": "cma",
+  "title": "Mount Washington, Massachusetts, July 22, 1890",
+  "artist": "Robert Stuart Redfield",
+  "date": "1890",
+  "year_start": 1890,
+  "year_end": 1890,
+  "culture": "America",
+  "medium": "platinum print",
+  "classification": "photograph",
+  "dimensions": "Image: 19.3 x 24.1 cm (7 5/8 x 9 1/2 in.); Matted: 40.6 x 50.8 cm (16 x 20 in.)",
+  "description": "At the turn of the 20th century, Redfield was a leading proponent of staging simple genre scenes outdoors, instead of being limited to a studio setting. Here, the Philadelphia-born photographer carefully positioned three children in the foreground of this picturesque landscape dominated by a split-rail and stone fence. The print features his interests in clarity and fidelity and atmospheric effects. In this rural scene, he used the warm, delicate tonal range of a platinum print to render subtle variations and nuances of light. For two decades around 1900, Redfield was a leading advocate of…",
+  "tags": [
+   "everyday life",
+   "photography",
+   "ph - american 19th century"
+  ],
+  "image": "img/cma-157424.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1994.279/1994.279_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
+  "source_url": "https://clevelandart.org/art/1994.279",
+  "classification_raw": "photograph"
  },
  {
   "id": "cma:160298",
@@ -5045,31 +4715,6 @@
   "classification_raw": "print"
  },
  {
-  "id": "cma:141639",
-  "node": "cma",
-  "title": "Twilight in the Wilderness",
-  "artist": "Frederic Edwin Church",
-  "date": "1860",
-  "year_start": 1860,
-  "year_end": 1860,
-  "culture": "United States",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Unframed: 101.6 x 162.6 cm (40 x 64 in.); Framed: 124 x 185 x 13 cm (48 13/16 x 72 13/16 x 5 1/8 in.)",
-  "description": "In his New York studio, Church painted this spectacular view of a blazing sunset over wilderness near Mount Katahdin in Maine, which he had sketched during a visit nearly two years earlier. Although Church often extolled the grandeur of American landscape in his work, this painting appears to have additional overtones. Created on the eve of the Civil War, the painting's subject can be interpreted as symbolically evoking the coming conflagration. Church's considerable technical skills and clever showmanship contributed to his fame as the premier artist of his generation. Rather than debut…",
-  "tags": [
-   "landscape",
-   "american painting and sculpture",
-   "american - painting"
-  ],
-  "image": "img/cma-141639.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1965.233/1965.233_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund",
-  "source_url": "https://clevelandart.org/art/1965.233",
-  "classification_raw": "painting"
- },
- {
   "id": "cma:150176",
   "node": "cma",
   "title": "Classical Landscape",
@@ -5093,6 +4738,31 @@
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1980.91",
   "classification_raw": "drawing"
+ },
+ {
+  "id": "cma:141639",
+  "node": "cma",
+  "title": "Twilight in the Wilderness",
+  "artist": "Frederic Edwin Church",
+  "date": "1860",
+  "year_start": 1860,
+  "year_end": 1860,
+  "culture": "United States",
+  "medium": "oil on canvas",
+  "classification": "painting",
+  "dimensions": "Unframed: 101.6 x 162.6 cm (40 x 64 in.); Framed: 124 x 185 x 13 cm (48 13/16 x 72 13/16 x 5 1/8 in.)",
+  "description": "In his New York studio, Church painted this spectacular view of a blazing sunset over wilderness near Mount Katahdin in Maine, which he had sketched during a visit nearly two years earlier. Although Church often extolled the grandeur of American landscape in his work, this painting appears to have additional overtones. Created on the eve of the Civil War, the painting's subject can be interpreted as symbolically evoking the coming conflagration. Church's considerable technical skills and clever showmanship contributed to his fame as the premier artist of his generation. Rather than debut…",
+  "tags": [
+   "landscape",
+   "american painting and sculpture",
+   "american - painting"
+  ],
+  "image": "img/cma-141639.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1965.233/1965.233_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund",
+  "source_url": "https://clevelandart.org/art/1965.233",
+  "classification_raw": "painting"
  },
  {
   "id": "cma:159769",
@@ -5145,6 +4815,30 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:172785",
+  "node": "cma",
+  "title": "Landscape",
+  "artist": "Unknown",
+  "date": "1800s",
+  "year_start": 1800,
+  "year_end": 1899,
+  "culture": "Japan, Edo period (1615–1868) or Korea, Joseon dynasty (1392–1910)",
+  "medium": "Ink and color on paper",
+  "classification": "painting",
+  "dimensions": "Overall: 182.6 x 74.2 cm (71 7/8 x 29 3/16 in.)",
+  "description": "The artist of this landscape painting follows a tradition called the Southern school (南宗画). Generally, painters of the Southern school worked with monochrome ink and light colors, emphasizing calligraphic brushstrokes.",
+  "tags": [
+   "landscape",
+   "korean art"
+  ],
+  "image": "img/cma-172785.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1915.217/1915.217_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Gift of the John Huntington Art and Polytechnic Trust",
+  "source_url": "https://clevelandart.org/art/1915.217",
+  "classification_raw": "painting"
+ },
+ {
   "id": "cma:142642",
   "node": "cma",
   "title": "Spring Landscape",
@@ -5170,52 +4864,29 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:172785",
+  "id": "cma:97604",
   "node": "cma",
   "title": "Landscape",
   "artist": "Unknown",
-  "date": "1800s",
-  "year_start": 1800,
-  "year_end": 1899,
-  "culture": "Japan, Edo period (1615–1868) or Korea, Joseon dynasty (1392–1910)",
-  "medium": "Ink and color on paper",
-  "classification": "painting",
-  "dimensions": "Overall: 182.6 x 74.2 cm (71 7/8 x 29 3/16 in.)",
-  "description": "The artist of this landscape painting follows a tradition called the Southern school (南宗画). Generally, painters of the Southern school worked with monochrome ink and light colors, emphasizing calligraphic brushstrokes.",
+  "date": "1644–1911",
+  "year_start": 1644,
+  "year_end": 1911,
+  "culture": "China, Qing dynasty (1644-1911)",
+  "medium": "soapstone",
+  "classification": "other",
+  "dimensions": "Overall: 15.3 x 22.3 x 9.6 cm (6 x 8 3/4 x 3 3/4 in.)",
+  "description": "A mountain scenery surrounded by water and fish is meticulously carved out of soapstone, with a pond, bridge, waterfall, and temple front in its center. The unidentified figure scene on the left includes an ox and a man wearing what appears to be a Korean hat. A Buddha figure hidden in the depth of the temple can be glimpsed from the backside. The inscribed pillar on the right reads “Stonegate Cave to Heaven ( shimen dongtian )”. Indentations all over the stone suggest that the miniature mountain was once adorned with precious stones and metal, presumably representing an earthly paradise to…",
   "tags": [
    "landscape",
-   "korean art"
+   "chinese art",
+   "china - qing dynasty"
   ],
-  "image": "img/cma-172785.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1915.217/1915.217_print.jpg",
+  "image": "img/cma-97604.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1917.25/1917.25_print.jpg",
   "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of the John Huntington Art and Polytechnic Trust",
-  "source_url": "https://clevelandart.org/art/1915.217",
-  "classification_raw": "painting"
- },
- {
-  "id": "cma:447099",
-  "node": "cma",
-  "title": "Sweets Dish with Landscape",
-  "artist": "Seifū Yohei II",
-  "date": "1874",
-  "year_start": 1874,
-  "year_end": 1874,
-  "culture": "Japan, Meiji period (1868–1912)",
-  "medium": "Porcelain with underglaze blue",
-  "classification": "ceramic",
-  "dimensions": "height: 5 cm (1 15/16 in.); Diameter: 16 cm (6 5/16 in.)",
-  "description": "Seifū Yohei II excelled as a painter, as evidenced by his floral and landscape designs. His works were selected as the best among Kyoto ceramics shown to jurists from Europe and the US, thus paving the way for international recognition of the studio in the late 1800s.",
-  "tags": [
-   "landscape",
-   "japanese art"
-  ],
-  "image": "img/cma-447099.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2022.148/2022.148_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of James and Christine Heusinger",
-  "source_url": "https://clevelandart.org/art/2022.148",
-  "classification_raw": "ceramic"
+  "credit": "The Cleveland Museum of Art, Worcester R. Warner Collection",
+  "source_url": "https://clevelandart.org/art/1917.25",
+  "classification_raw": "stone"
  },
  {
   "id": "cma:149665",
@@ -5921,31 +5592,6 @@
   "classification_raw": "drawing"
  },
  {
-  "id": "cma:166895",
-  "node": "cma",
-  "title": "After-Dinner Coffee (verso)",
-  "artist": "Mary Cassatt",
-  "date": "c. 1889",
-  "year_start": 1884,
-  "year_end": 1894,
-  "culture": "America",
-  "medium": "transferred soft (etching) ground",
-  "classification": "print",
-  "dimensions": "Sheet: 20 x 14 cm (7 7/8 x 5 1/2 in.)",
-  "description": "Cassatt exhibited prints for the first time in 1880 at the fifth Impressionist exhibition. As the decade progressed, she continued to show her graphic work alongside pastels and paintings. In the spring of 1890, at the Deuxième Exposition de Peintres-Graveurs, she showed a group of drypoints, remarkable in their delicacy and precision, as well as a group of prints made with a combination of aquatint and softground etching that appeared quickly drawn and spontaneous. After-Dinner Coffee is a study for a softground etching with aquatint.",
-  "tags": [
-   "women artists",
-   "prints",
-   "pr - etching"
-  ],
-  "image": "img/cma-166895.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2009.137.b/2009.137.b_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Bequest of Muriel Butkin",
-  "source_url": "https://clevelandart.org/art/2009.137.b",
-  "classification_raw": "print"
- },
- {
   "id": "cma:111372",
   "node": "cma",
   "title": "Mary Cassatt at the Louvre: The Etruscan Gallery",
@@ -5968,6 +5614,31 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, The Charles W. Harkness Endowment Fund",
   "source_url": "https://clevelandart.org/art/1929.877",
+  "classification_raw": "print"
+ },
+ {
+  "id": "cma:166895",
+  "node": "cma",
+  "title": "After-Dinner Coffee (verso)",
+  "artist": "Mary Cassatt",
+  "date": "c. 1889",
+  "year_start": 1884,
+  "year_end": 1894,
+  "culture": "America",
+  "medium": "transferred soft (etching) ground",
+  "classification": "print",
+  "dimensions": "Sheet: 20 x 14 cm (7 7/8 x 5 1/2 in.)",
+  "description": "Cassatt exhibited prints for the first time in 1880 at the fifth Impressionist exhibition. As the decade progressed, she continued to show her graphic work alongside pastels and paintings. In the spring of 1890, at the Deuxième Exposition de Peintres-Graveurs, she showed a group of drypoints, remarkable in their delicacy and precision, as well as a group of prints made with a combination of aquatint and softground etching that appeared quickly drawn and spontaneous. After-Dinner Coffee is a study for a softground etching with aquatint.",
+  "tags": [
+   "women artists",
+   "prints",
+   "pr - etching"
+  ],
+  "image": "img/cma-166895.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2009.137.b/2009.137.b_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Bequest of Muriel Butkin",
+  "source_url": "https://clevelandart.org/art/2009.137.b",
   "classification_raw": "print"
  },
  {
@@ -6096,31 +5767,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:703436",
-  "node": "cma",
-  "title": "Sewing near the Window",
-  "artist": "Berthe Morisot",
-  "date": "about 1885",
-  "year_start": 1880,
-  "year_end": 1890,
-  "culture": "France",
-  "medium": "watercolor and graphite on paper",
-  "classification": "drawing",
-  "dimensions": "Sheet: 28.6 x 22.9 cm (11 1/4 x 9 in.)",
-  "description": "This watercolor depicts Euphrasie, or Pasie, the nanny for Berthe Morisot’s young daughter Julie. Pasie appears in the artist’s apartment, sewing before a window during a contemplative moment. As with many of Morisot’s works in the medium, she used this example to develop the composition of a future painting into which she added Julie and more tightly cropped the scene. Watercolor was a constant interest for Morisot, and she practiced it from around 1870 throughout the rest of her career, creating both finished and preparatory works.",
-  "tags": [
-   "women artists",
-   "drawings",
-   "dr - french"
-  ],
-  "image": "img/cma-703436.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2025.209/2025.209_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Sundry Art - Miscellaneous Fund",
-  "source_url": "https://clevelandart.org/art/2025.209",
-  "classification_raw": "drawing"
- },
- {
   "id": "cma:676651",
   "node": "cma",
   "title": "Young Woman at Rest",
@@ -6144,6 +5790,31 @@
   "credit": "The Cleveland Museum of Art, Dr. Gerard and Phyllis Seltzer Fund",
   "source_url": "https://clevelandart.org/art/2024.34",
   "classification_raw": "print"
+ },
+ {
+  "id": "cma:703436",
+  "node": "cma",
+  "title": "Sewing near the Window",
+  "artist": "Berthe Morisot",
+  "date": "about 1885",
+  "year_start": 1880,
+  "year_end": 1890,
+  "culture": "France",
+  "medium": "watercolor and graphite on paper",
+  "classification": "drawing",
+  "dimensions": "Sheet: 28.6 x 22.9 cm (11 1/4 x 9 in.)",
+  "description": "This watercolor depicts Euphrasie, or Pasie, the nanny for Berthe Morisot’s young daughter Julie. Pasie appears in the artist’s apartment, sewing before a window during a contemplative moment. As with many of Morisot’s works in the medium, she used this example to develop the composition of a future painting into which she added Julie and more tightly cropped the scene. Watercolor was a constant interest for Morisot, and she practiced it from around 1870 throughout the rest of her career, creating both finished and preparatory works.",
+  "tags": [
+   "women artists",
+   "drawings",
+   "dr - french"
+  ],
+  "image": "img/cma-703436.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2025.209/2025.209_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Sundry Art - Miscellaneous Fund",
+  "source_url": "https://clevelandart.org/art/2025.209",
+  "classification_raw": "drawing"
  },
  {
   "id": "cma:130020",
@@ -6345,6 +6016,56 @@
   "classification_raw": "painting"
  },
  {
+  "id": "cma:136312",
+  "node": "cma",
+  "title": "Arrival of the \"Southern Barbarians\"",
+  "artist": "Unknown",
+  "date": "c. 1600",
+  "year_start": 1595,
+  "year_end": 1605,
+  "culture": "Japan, Momoyama period (1573–1615)",
+  "medium": "One of a pair of six-panel folding screens; ink, color, and gold on paper",
+  "classification": "painting",
+  "dimensions": "Image: 146.7 x 337.2 cm (57 3/4 x 132 3/4 in.)",
+  "description": "This screen and its corresponding screen show Portuguese merchants arriving in Japan, having crossed the oceans in their large ship with a multinational crew. The Portuguese were known in Japan as the “Southern Barbarians” because they arrived from the south and their customs and manners were unfamiliar to the Japanese, who had not encountered anyone from Europe until their first appearance in 1543. In 1639, the Portuguese were forced out of Japan, mainly owing to internal difficulties caused by their Catholic missionaries, but they were a major conduit for both objects and ideas from Europe…",
+  "tags": [
+   "japan",
+   "japanese art",
+   "asian - folding screen"
+  ],
+  "image": "img/cma-136312.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1960.193.1/1960.193.1_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
+  "source_url": "https://clevelandart.org/art/1960.193.1",
+  "classification_raw": "painting"
+ },
+ {
+  "id": "cma:136313",
+  "node": "cma",
+  "title": "Arrival of the \"Southern Barbarians\"",
+  "artist": "Unknown",
+  "date": "c. 1600",
+  "year_start": 1595,
+  "year_end": 1605,
+  "culture": "Japan, Momoyama period (1573–1615)",
+  "medium": "One of a pair of six-panel folding screens; ink, color, and gold on paper",
+  "classification": "painting",
+  "dimensions": "Image: 146.7 x 337.2 cm (57 3/4 x 132 3/4 in.)",
+  "description": "This screen and its corresponding screen show Portuguese merchants arriving in Japan, having crossed the oceans in their large ship with a multinational crew. The Portuguese were known in Japan as the “Southern Barbarians” because they arrived from the south and their customs and manners were unfamiliar to the Japanese, who had not encountered anyone from Europe until their first appearance in 1543. In 1639, the Portuguese were forced out of Japan, mainly owing to internal difficulties caused by their Catholic missionaries, but they were a major conduit for both objects and ideas from Europe…",
+  "tags": [
+   "japan",
+   "japanese art",
+   "asian - folding screen"
+  ],
+  "image": "img/cma-136313.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1960.193.2/1960.193.2_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Leonard C. Hanna Jr. Fund",
+  "source_url": "https://clevelandart.org/art/1960.193.2",
+  "classification_raw": "painting"
+ },
+ {
   "id": "cma:144301",
   "node": "cma",
   "title": "Repository for the Great Perfection of Wisdom Sutra and Eleven Volumes of the Great Perfection of Wisdom Sutra",
@@ -6438,6 +6159,30 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1950.86.b",
+  "classification_raw": "sculpture"
+ },
+ {
+  "id": "cma:439542",
+  "node": "cma",
+  "title": "Buddha of the Future (Miroku Bosatsu)",
+  "artist": "Unknown",
+  "date": "late 600s",
+  "year_start": 675,
+  "year_end": 699,
+  "culture": "Japan, Asuka period (538–710)",
+  "medium": "cast bronze, incised, with traces of gilding",
+  "classification": "sculpture",
+  "dimensions": "Figure: 39.4 cm (15 1/2 in.)",
+  "description": "Buddhism was introduced to Japan in the sixth century. For early Japanese devotees, Buddhism offered the promise of salvation through faith in the Buddha of the Future, who would appear at the end of the world. The concept of eternal salvation held particular resonance with the Japanese aristocracy, who became the staunchest supporters of this new faith. Small sculptures like this one, with its gentle grace and powerful presence, were popular devotional objects.",
+  "tags": [
+   "japan",
+   "japanese art"
+  ],
+  "image": "img/cma-439542.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1950.86.a/1950.86.a_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
+  "source_url": "https://clevelandart.org/art/1950.86.a",
   "classification_raw": "sculpture"
  },
  {
@@ -6684,31 +6429,6 @@
   "classification_raw": "sculpture"
  },
  {
-  "id": "cma:151971",
-  "node": "cma",
-  "title": "Susuki Grass",
-  "artist": "Unknown",
-  "date": "c. 1525",
-  "year_start": 1500,
-  "year_end": 1550,
-  "culture": "Japan, Muromachi period (1392–1573)",
-  "medium": "Pair of six-panel folding screens; ink, color, and gold on paper",
-  "classification": "painting",
-  "dimensions": "Overall: 150.3 x 348.8 cm (59 3/16 x 137 5/16 in.)",
-  "description": "Susuki grass has a seasonal association with autumn in the Japanese visual and literary tradition. It is one of the “Seven Flowers of Autumn,” along with bush clover, arrowroot, pink, patrinia , mistflower, and bellflower. This composition immerses the beholder in a field of grasses and golden bands of mist. The design may have served as a backdrop for poems brushed in ink on decorated papers and attached to the surface of the screens, a practice with a long tradition in Japan.",
-  "tags": [
-   "japan",
-   "japanese art",
-   "asian - folding screen"
-  ],
-  "image": "img/cma-151971.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1984.43/1984.43_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1984.43",
-  "classification_raw": "painting"
- },
- {
   "id": "cma:152444",
   "node": "cma",
   "title": "A Beauty",
@@ -6810,6 +6530,31 @@
   "classification_raw": "sculpture"
  },
  {
+  "id": "cma:131670",
+  "node": "cma",
+  "title": "The Flight into Egypt",
+  "artist": "Martin Schongauer",
+  "date": "1470–74",
+  "year_start": 1465,
+  "year_end": 1479,
+  "culture": "Germany",
+  "medium": "engraving",
+  "classification": "print",
+  "dimensions": "Image: 25.5 x 17.1 cm (10 1/16 x 6 3/4 in.); Sheet: 25.5 x 17.1 cm (10 1/16 x 6 3/4 in.)",
+  "description": "According to the apocryphal Gospel by Pseudo-Matthew, while resting in Egypt after fleeing the Massacre of the Innocents and their home in Israel, the Virgin Mary asked Joseph to harvest some dates from a palm. As Joseph could not reach the fruits on the three, Jesus ordered the plant to bend down. Martin Schongauer's print is clearly inspired by this episode. the Virgin Mary is shown holding him and riding on a donkey, which is momentarily resting under a palm. Five hovering angels are pulling down the top of the tree to enable Joseph to pick dates. This print belongs to a set of four…",
+  "tags": [
+   "ancient egypt",
+   "prints",
+   "pr - engraving"
+  ],
+  "image": "img/cma-131670.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1954.260/1954.260_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, John L. Severance Fund",
+  "source_url": "https://clevelandart.org/art/1954.260",
+  "classification_raw": "print"
+ },
+ {
   "id": "cma:137195",
   "node": "cma",
   "title": "Rest on the Flight into Egypt",
@@ -6835,29 +6580,29 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:131670",
+  "id": "cma:148798",
   "node": "cma",
-  "title": "The Flight into Egypt",
-  "artist": "Martin Schongauer",
-  "date": "1470–74",
-  "year_start": 1465,
-  "year_end": 1479,
-  "culture": "Germany",
-  "medium": "engraving",
-  "classification": "print",
-  "dimensions": "Image: 25.5 x 17.1 cm (10 1/16 x 6 3/4 in.); Sheet: 25.5 x 17.1 cm (10 1/16 x 6 3/4 in.)",
-  "description": "According to the apocryphal Gospel by Pseudo-Matthew, while resting in Egypt after fleeing the Massacre of the Innocents and their home in Israel, the Virgin Mary asked Joseph to harvest some dates from a palm. As Joseph could not reach the fruits on the three, Jesus ordered the plant to bend down. Martin Schongauer's print is clearly inspired by this episode. the Virgin Mary is shown holding him and riding on a donkey, which is momentarily resting under a palm. Five hovering angels are pulling down the top of the tree to enable Joseph to pick dates. This print belongs to a set of four…",
+  "title": "Nome Gods Bearing Offerings",
+  "artist": "Unknown",
+  "date": "c. 1391–1353 BCE",
+  "year_start": -1391,
+  "year_end": -1353,
+  "culture": "Egypt, New Kingdom (1540–1069 BCE), Dynasty 18, reign of Amenhotep III (1390–1352 BCE)",
+  "medium": "painted limestone",
+  "classification": "sculpture",
+  "dimensions": "Overall: 66 x 133 cm (26 x 52 3/8 in.)",
+  "description": "These blocks from a temple wall have preserved their original painted decoration to a remarkable degree. The four portly figures in the lower register bear emblems on their heads identifying them as nomes, or provinces, of ancient Egypt. Carrying trays heaped with offerings and leading sacrificial animals, they personify the bounty of the land. First (on the right) is the Oryx Nome, followed by the Dog Nome, the Falcon Nome, and the Double Scepter Nome. The face of each nome figure is a miniature portrait of Amenhotep III, and each recites a speech in the king's name. The first figure says,…",
   "tags": [
    "ancient egypt",
-   "prints",
-   "pr - engraving"
+   "egyptian and ancient near eastern art",
+   "egypt - new kingdom"
   ],
-  "image": "img/cma-131670.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1954.260/1954.260_print.jpg",
+  "image": "img/cma-148798.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1976.51/1976.51_print.jpg",
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
-  "source_url": "https://clevelandart.org/art/1954.260",
-  "classification_raw": "print"
+  "source_url": "https://clevelandart.org/art/1976.51",
+  "classification_raw": "sculpture"
  },
  {
   "id": "cma:129204",
@@ -6956,7 +6701,7 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1998.26",
-  "classification_raw": "amulet"
+  "classification_raw": "amulets"
  },
  {
   "id": "cma:145925",
@@ -7056,7 +6801,7 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Norman O. Stone and Ella A. Stone Memorial Fund",
   "source_url": "https://clevelandart.org/art/1973.29",
-  "classification_raw": "amulet"
+  "classification_raw": "amulets"
  },
  {
   "id": "cma:93984",
@@ -7255,7 +7000,7 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
   "source_url": "https://clevelandart.org/art/1995.13",
-  "classification_raw": "vessel"
+  "classification_raw": "vessels"
  },
  {
   "id": "cma:113202",
@@ -7381,6 +7126,31 @@
   "credit": "The Cleveland Museum of Art, John L. Severance Fund",
   "source_url": "https://clevelandart.org/art/1968.188.2",
   "classification_raw": "glass"
+ },
+ {
+  "id": "cma:97155",
+  "node": "cma",
+  "title": "Portrait of a Couple",
+  "artist": "Unknown",
+  "date": "c. 1580–88",
+  "year_start": 1580,
+  "year_end": 1588,
+  "culture": "Northern Italy, late 16th century",
+  "medium": "oil on canvas",
+  "classification": "painting",
+  "dimensions": "Framed: 132 x 173 x 10.5 cm (51 15/16 x 68 1/8 x 4 1/8 in.); Unframed: 99.8 x 140.5 cm (39 5/16 x 55 5/16 in.)",
+  "description": "While the attribution remains hotly debated, this work exemplifies how Italian portraiture of the 1500s could articulate family alliances through marriage. The inscription gives the sitters’ ages as 35 and 28, and their elaborate jewelry, weapons, and garments, made of expensive materials, convey their elite status. The marten skin attached to the woman’s waist-its head decorated with gems-symbolized propriety. These expressions of wealth convey achievements and position rather than accurate personalities, and the figures, though lifelike, stand in awkward relationship to each other, their…",
+  "tags": [
+   "renaissance",
+   "european painting and sculpture",
+   "p - italian 16th & 17th century"
+  ],
+  "image": "img/cma-97155.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1916.793/1916.793_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Holden Collection",
+  "source_url": "https://clevelandart.org/art/1916.793",
+  "classification_raw": "painting"
  },
  {
   "id": "cma:148301",
@@ -7608,6 +7378,31 @@
   "classification_raw": "ceramic"
  },
  {
+  "id": "cma:123273",
+  "node": "cma",
+  "title": "Pharmacy Bottle",
+  "artist": "Unknown",
+  "date": "c. 1500–1510",
+  "year_start": 1500,
+  "year_end": 1510,
+  "culture": "Italy, Papal States, Faenza",
+  "medium": "tin-glazed earthenware (maiolica)",
+  "classification": "ceramic",
+  "dimensions": "Overall: 38.8 cm (15 1/4 in.)",
+  "description": "Pharmacy bottles that lined the shelves of Renaissance pharmacies often held medicinal herbs, spices, and ointments. The inscription on this bottle reads SCABIOS, or “scabious water,” which may refer to a teasel root compound that was used to clean and decontaminate velvet.",
+  "tags": [
+   "renaissance",
+   "decorative art and design",
+   "decorative arts"
+  ],
+  "image": "img/cma-123273.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1943.52.1/1943.52.1_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Purchase from the J. H. Wade Fund",
+  "source_url": "https://clevelandart.org/art/1943.52.1",
+  "classification_raw": "ceramic"
+ },
+ {
   "id": "cma:124131",
   "node": "cma",
   "title": "Saltcellar",
@@ -7731,31 +7526,6 @@
   "credit": "The Cleveland Museum of Art, Gift of Alan Kennedy",
   "source_url": "https://clevelandart.org/art/1965.470",
   "classification_raw": "drawing"
- },
- {
-  "id": "cma:108501",
-  "node": "cma",
-  "title": "Melencolia I",
-  "artist": "Albrecht Dürer",
-  "date": "1514",
-  "year_start": 1514,
-  "year_end": 1514,
-  "culture": "Germany",
-  "medium": "engraving",
-  "classification": "print",
-  "dimensions": "Platemark: 23.8 x 18.9 cm (9 3/8 x 7 7/16 in.); Sheet: 24.5 x 19.4 cm (9 5/8 x 7 5/8 in.)",
-  "description": "A crowning achievement of Albrecht Dürer’s engraved works, Melencolia I captivates the viewer with abundant variety. Melancholy, or sadness, was associated with introspective, creative minds, and here, Dürer personified it as an immobilized, winged figure, unable to use the tools scattered around her. A magic square whose numbers total 34 in all directions, an emaciated dog, an hourglass, and a ladder evoke time, order, suffering, life, and death. Despite its implication of inner turmoil, the engraving demonstrates Dürer’s expertise in capturing visual perception. Light behaves differently…",
-  "tags": [
-   "renaissance",
-   "prints",
-   "pr - engraving"
-  ],
-  "image": "img/cma-108501.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1926.211/1926.211_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Gift of Leonard C. Hanna Jr., in memory of Ralph King",
-  "source_url": "https://clevelandart.org/art/1926.211",
-  "classification_raw": "print"
  },
  {
   "id": "cma:320778",
@@ -7958,31 +7728,6 @@
   "classification_raw": "painting"
  },
  {
-  "id": "cma:135185",
-  "node": "cma",
-  "title": "Mount Sainte-Victoire",
-  "artist": "Paul Cezanne",
-  "date": "c. 1904",
-  "year_start": 1899,
-  "year_end": 1909,
-  "culture": "France, late 19th-early 20th Century",
-  "medium": "oil on fabric",
-  "classification": "painting",
-  "dimensions": "Framed: 87.5 x 106.5 x 7 cm (34 7/16 x 41 15/16 x 2 3/4 in.); Unframed: 72.2 x 92.4 cm (28 7/16 x 36 3/8 in.)",
-  "description": "During the last 20 years of his life, Cezanne repeatedly painted Mount Sainte-Victoire near his home in Aix-en-Provence in southern France. Cezanne painted this view from life at one of his favorite sites, a small road that led from Aix eastward toward Mount Sainte-Victoire. He set up his easel at the edge of the road where he could see two umbrella pines and the mountain towering over the scene. A branch of one of the pines extends from the left of the canvas across the sky, echoing the slope of the mountain, linking the near and the far.",
-  "tags": [
-   "impressionism",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-135185.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/1958.21/1958.21_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Bequest of Leonard C. Hanna Jr.",
-  "source_url": "https://clevelandart.org/art/1958.21",
-  "classification_raw": "painting"
- },
- {
   "id": "cma:125234",
   "node": "cma",
   "title": "Low Tide at Pourville, near Dieppe, 1882",
@@ -8005,6 +7750,31 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Gift of Mrs. Henry White Cannon",
   "source_url": "https://clevelandart.org/art/1947.196",
+  "classification_raw": "painting"
+ },
+ {
+  "id": "cma:135185",
+  "node": "cma",
+  "title": "Mount Sainte-Victoire",
+  "artist": "Paul Cezanne",
+  "date": "c. 1904",
+  "year_start": 1899,
+  "year_end": 1909,
+  "culture": "France, late 19th-early 20th Century",
+  "medium": "oil on fabric",
+  "classification": "painting",
+  "dimensions": "Framed: 87.5 x 106.5 x 7 cm (34 7/16 x 41 15/16 x 2 3/4 in.); Unframed: 72.2 x 92.4 cm (28 7/16 x 36 3/8 in.)",
+  "description": "During the last 20 years of his life, Cezanne repeatedly painted Mount Sainte-Victoire near his home in Aix-en-Provence in southern France. Cezanne painted this view from life at one of his favorite sites, a small road that led from Aix eastward toward Mount Sainte-Victoire. He set up his easel at the edge of the road where he could see two umbrella pines and the mountain towering over the scene. A branch of one of the pines extends from the left of the canvas across the sky, echoing the slope of the mountain, linking the near and the far.",
+  "tags": [
+   "impressionism",
+   "modern european painting and sculpture",
+   "mod euro - painting 1800-1960"
+  ],
+  "image": "img/cma-135185.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/1958.21/1958.21_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Bequest of Leonard C. Hanna Jr.",
+  "source_url": "https://clevelandart.org/art/1958.21",
   "classification_raw": "painting"
  },
  {
@@ -8105,6 +7875,31 @@
   "license": "CC0",
   "credit": "The Cleveland Museum of Art, Nancy F. and Joseph P. Keithley Collection Gift",
   "source_url": "https://clevelandart.org/art/2020.109",
+  "classification_raw": "painting"
+ },
+ {
+  "id": "cma:167142",
+  "node": "cma",
+  "title": "Portrait of a Man",
+  "artist": "Gustave Caillebotte",
+  "date": "1880",
+  "year_start": 1880,
+  "year_end": 1880,
+  "culture": "France",
+  "medium": "oil on canvas",
+  "classification": "painting",
+  "dimensions": "Unframed: 81.3 x 65.6 cm (32 x 25 13/16 in.)",
+  "description": "This portrait of Albert Courtier was painted in the fourth-floor apartment at 31 boulevard Hausmann in Paris that Gustave Caillebotte shared with his brother Martial. The interior and balcony of this apartment provided the setting for numerous paintings of men in Caillebotte’s social circle surveying the city. Courtier’s pose and unguarded gaze suggest a comfortable rapport with the artist. Their relationship was close: Courtier posed for Caillebotte on several occasions, owned four of the artist’s paintings, and designated his friend as godfather to his eldest daughter.",
+  "tags": [
+   "impressionism",
+   "modern european painting and sculpture",
+   "mod euro - painting 1800-1960"
+  ],
+  "image": "img/cma-167142.jpg",
+  "image_full": "https://openaccess-cdn.clevelandart.org/2009.157/2009.157_print.jpg",
+  "license": "CC0",
+  "credit": "The Cleveland Museum of Art, Bequest of Muriel Butkin",
+  "source_url": "https://clevelandart.org/art/2009.157",
   "classification_raw": "painting"
  },
  {
@@ -8281,30 +8076,5 @@
   "credit": "The Cleveland Museum of Art, Bequest of Noah L. Butkin",
   "source_url": "https://clevelandart.org/art/1980.275",
   "classification_raw": "sculpture"
- },
- {
-  "id": "cma:444535",
-  "node": "cma",
-  "title": "Portrait of Renoir",
-  "artist": "Frédéric Bazille",
-  "date": "1867",
-  "year_start": 1867,
-  "year_end": 1867,
-  "culture": "France",
-  "medium": "oil on canvas",
-  "classification": "painting",
-  "dimensions": "Unframed: 40.5 x 32.5 cm (15 15/16 x 12 13/16 in.)",
-  "description": "Frédéric Bazille painted this charming, poignant portrait of his close friend and fellow Impressionist Pierre-Auguste Renoir at a time when he was sharing his studio with Renoir and Claude Monet. Although Bazille played an important role in the early development of Impressionism, he is not as well-known as his colleagues due to his early death at age 28 while serving in the French army during the Franco-Prussian War of 1870.",
-  "tags": [
-   "impressionism",
-   "modern european painting and sculpture",
-   "mod euro - painting 1800-1960"
-  ],
-  "image": "img/cma-444535.jpg",
-  "image_full": "https://openaccess-cdn.clevelandart.org/2021.134/2021.134_print.jpg",
-  "license": "CC0",
-  "credit": "The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund",
-  "source_url": "https://clevelandart.org/art/2021.134",
-  "classification_raw": "painting"
  }
 ]

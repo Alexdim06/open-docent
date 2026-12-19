@@ -24,6 +24,30 @@
   "classification_raw": "chordophone-lute-plucked-fretted"
  },
  {
+  "id": "met:503823",
+  "node": "met",
+  "title": "Harp Lute",
+  "artist": "Edward Light",
+  "date": "ca. 1815",
+  "year_start": 1805,
+  "year_end": 1825,
+  "culture": "British",
+  "medium": "Wood, lacquered and gilded",
+  "classification": "other",
+  "dimensions": "Overall: 35.2 x 12.9 x 84.1 cm (13 7/8 x 5 1/16 x 33 1/8 in.)",
+  "description": null,
+  "tags": [
+   "light",
+   "musical instruments"
+  ],
+  "image": "img/met-503823.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP109502.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Funds from various donors, 1950",
+  "source_url": "https://www.metmuseum.org/art/collection/search/503823",
+  "classification_raw": "chordophone-lute-plucked-fretted"
+ },
+ {
   "id": "met:9591",
   "node": "met",
   "title": "Vigil Light",
@@ -69,6 +93,30 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Helen Hay Whitney, 1944",
   "source_url": "https://www.metmuseum.org/art/collection/search/2062",
+  "classification_raw": "hanging light"
+ },
+ {
+  "id": "met:4257",
+  "node": "met",
+  "title": "Hanging Light",
+  "artist": "Unknown",
+  "date": "1780–1825",
+  "year_start": 1780,
+  "year_end": 1825,
+  "culture": "American or British",
+  "medium": "Blown pattern-molded green glass",
+  "classification": "glass",
+  "dimensions": "H. 2 3/4 in. (7 cm); Diam. 2 3/8 in. (6 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "the american wing"
+  ],
+  "image": "img/met-4257.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ad/original/53388.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Mrs. J. Insley Blair, 1923",
+  "source_url": "https://www.metmuseum.org/art/collection/search/4257",
   "classification_raw": "hanging light"
  },
  {
@@ -120,6 +168,102 @@
   "credit": "The Metropolitan Museum of Art, Gift of J. Pierpont Morgan, 1906",
   "source_url": "https://www.metmuseum.org/art/collection/search/189370",
   "classification_raw": "woodwork"
+ },
+ {
+  "id": "met:4258",
+  "node": "met",
+  "title": "Hanging Light",
+  "artist": "Unknown",
+  "date": "1780–1825",
+  "year_start": 1780,
+  "year_end": 1825,
+  "culture": "American or British",
+  "medium": "Blown pattern-molded blue glass",
+  "classification": "glass",
+  "dimensions": "H. 3 in. (7.6 cm); Diam. 2 3/4 in. (7 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "the american wing"
+  ],
+  "image": "img/met-4258.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ad/original/APS1137.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Mrs. J. Insley Blair, 1930",
+  "source_url": "https://www.metmuseum.org/art/collection/search/4258",
+  "classification_raw": "hanging light"
+ },
+ {
+  "id": "met:2064",
+  "node": "met",
+  "title": "Hanging Light",
+  "artist": "Unknown",
+  "date": "1780–1825",
+  "year_start": 1780,
+  "year_end": 1825,
+  "culture": "American",
+  "medium": "Blown pattern-molded amethyst glass",
+  "classification": "glass",
+  "dimensions": "H. 2 9/16 in. (6.5 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "the american wing"
+  ],
+  "image": "img/met-2064.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ad/original/ADA5132.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Henry G. Schiff, 1980",
+  "source_url": "https://www.metmuseum.org/art/collection/search/2064",
+  "classification_raw": "hanging light"
+ },
+ {
+  "id": "met:2063",
+  "node": "met",
+  "title": "Hanging Light",
+  "artist": "Unknown",
+  "date": "1780–1825",
+  "year_start": 1780,
+  "year_end": 1825,
+  "culture": "American",
+  "medium": "Blown pattern-molded green glass",
+  "classification": "glass",
+  "dimensions": "H. 2 3/4 in. (7 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "the american wing"
+  ],
+  "image": "img/met-2063.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ad/original/ADA5132.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Henry G. Schiff, 1980",
+  "source_url": "https://www.metmuseum.org/art/collection/search/2063",
+  "classification_raw": "hanging light"
+ },
+ {
+  "id": "met:2061",
+  "node": "met",
+  "title": "Hanging Light",
+  "artist": "Unknown",
+  "date": "1780–1825",
+  "year_start": 1780,
+  "year_end": 1825,
+  "culture": "American or British",
+  "medium": "Blown pattern-molded blue glass",
+  "classification": "glass",
+  "dimensions": "H. 2 7/8 in. (7.3 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "the american wing"
+  ],
+  "image": "img/met-2061.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ad/original/134114.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Bequest of Helen Hay Whitney, 1944",
+  "source_url": "https://www.metmuseum.org/art/collection/search/2061",
+  "classification_raw": "hanging light"
  },
  {
   "id": "met:472326",
@@ -221,7 +365,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of  A. S. Colgate, 1952",
   "source_url": "https://www.metmuseum.org/art/collection/search/659972",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:207509",
@@ -299,6 +443,33 @@
   "classification_raw": "metalwork-silver"
  },
  {
+  "id": "met:202396",
+  "node": "met",
+  "title": "Nine-light candelabrum",
+  "artist": "Paul Storr",
+  "date": "1835–36",
+  "year_start": 1835,
+  "year_end": 1836,
+  "culture": null,
+  "medium": "Silver, gilt",
+  "classification": "metalwork",
+  "dimensions": "Overall (confirmed): 40 1/2 × 27 1/2 × 27 1/2 in. (102.9 × 69.9 × 69.9 cm)",
+  "description": null,
+  "tags": [
+   "light",
+   "children",
+   "cupid",
+   "dragons",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-202396.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/DP155345.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Bequest of Rupert L. Joseph, 1959",
+  "source_url": "https://www.metmuseum.org/art/collection/search/202396",
+  "classification_raw": "metalwork-silver"
+ },
+ {
   "id": "met:823888",
   "node": "met",
   "title": "Salt Water and Fresh Water",
@@ -325,7 +496,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/823888",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:9755",
@@ -472,7 +643,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1951",
   "source_url": "https://www.metmuseum.org/art/collection/search/361617",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:203012",
@@ -522,7 +693,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Fletcher Fund, 1925",
   "source_url": "https://www.metmuseum.org/art/collection/search/63103",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "met:9756",
@@ -646,7 +817,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Howard Mansfield Collection, Gift of Howard Mansfield, 1936",
   "source_url": "https://www.metmuseum.org/art/collection/search/63313",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "met:460674",
@@ -671,7 +842,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/460674",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "met:47044",
@@ -695,7 +866,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase by subscription, 1879",
   "source_url": "https://www.metmuseum.org/art/collection/search/47044",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
  },
  {
   "id": "met:447459",
@@ -719,7 +890,79 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
   "source_url": "https://www.metmuseum.org/art/collection/search/447459",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
+ },
+ {
+  "id": "met:447426",
+  "node": "met",
+  "title": "Water Filter",
+  "artist": "Unknown",
+  "date": "10th–12th century",
+  "year_start": 900,
+  "year_end": 1199,
+  "culture": null,
+  "medium": "Earthenware",
+  "classification": "ceramic",
+  "dimensions": "H. 2 3/16 in. (5.6 cm)\r\nW. 3 5/16 in. (8.4 cm)\r\nD. 3 3/16 in. (8.1 cm)\r\nWt. 2.3 oz. (65.2 g)",
+  "description": null,
+  "tags": [
+   "water",
+   "islamic art"
+  ],
+  "image": "img/met-447426.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/is/original/sf21-173-5a.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund. 1921",
+  "source_url": "https://www.metmuseum.org/art/collection/search/447426",
+  "classification_raw": "ceramics"
+ },
+ {
+  "id": "met:447440",
+  "node": "met",
+  "title": "Water Filter",
+  "artist": "Unknown",
+  "date": "10th–12th century",
+  "year_start": 900,
+  "year_end": 1199,
+  "culture": null,
+  "medium": "Earthenware",
+  "classification": "ceramic",
+  "dimensions": "H. 1 3/8 in. (3.5 cm)\r\nW. 2 7/8 in. (7.3 cm)\r\nD. 2 5/8 in. (6.7 cm)\r\nWt. 1.7 oz. (48.2 g)",
+  "description": null,
+  "tags": [
+   "water",
+   "islamic art"
+  ],
+  "image": "img/met-447440.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/is/original/sf21-173-20a.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
+  "source_url": "https://www.metmuseum.org/art/collection/search/447440",
+  "classification_raw": "ceramics"
+ },
+ {
+  "id": "met:447456",
+  "node": "met",
+  "title": "Water Filter",
+  "artist": "Unknown",
+  "date": "10th–12th century",
+  "year_start": 900,
+  "year_end": 1199,
+  "culture": null,
+  "medium": "Earthenware",
+  "classification": "ceramic",
+  "dimensions": "H. 1 1/2 in. (3.8 cm)\r\nW. 2 1/4 in. (5.7 cm)\r\nD. 2 1/8 in. (5.4 cm)\r\nWt. 1.1 oz. (31.2 g)",
+  "description": null,
+  "tags": [
+   "water",
+   "islamic art"
+  ],
+  "image": "img/met-447456.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/is/original/sf21-173-37a.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
+  "source_url": "https://www.metmuseum.org/art/collection/search/447456",
+  "classification_raw": "ceramics"
  },
  {
   "id": "met:226943",
@@ -745,7 +988,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1942",
   "source_url": "https://www.metmuseum.org/art/collection/search/226943",
-  "classification_raw": "textiles-velvet"
+  "classification_raw": "textiles-velvets"
  },
  {
   "id": "met:191566",
@@ -774,6 +1017,32 @@
   "classification_raw": "glass-painted"
  },
  {
+  "id": "met:191567",
+  "node": "met",
+  "title": "Portrait",
+  "artist": "Unknown",
+  "date": "ca. 1780–90",
+  "year_start": 1775,
+  "year_end": 1795,
+  "culture": null,
+  "medium": "Glass",
+  "classification": "glass",
+  "dimensions": "11 3/4 × 9 1/2 in. (29.8 × 24.1 cm)",
+  "description": null,
+  "tags": [
+   "portrait",
+   "portraits",
+   "women",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-191567.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/17619.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Mrs. Russell Sage, 1909",
+  "source_url": "https://www.metmuseum.org/art/collection/search/191567",
+  "classification_raw": "glass-painted"
+ },
+ {
   "id": "met:340070",
   "node": "met",
   "title": "Portrait",
@@ -797,7 +1066,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/340070",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:21209",
@@ -853,7 +1122,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, PECO Foundation Gift, 2023",
   "source_url": "https://www.metmuseum.org/art/collection/search/893517",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:374222",
@@ -879,7 +1148,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of the Work Projects Administration, New York, 1943",
   "source_url": "https://www.metmuseum.org/art/collection/search/374222",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:15026",
@@ -931,7 +1200,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1935",
   "source_url": "https://www.metmuseum.org/art/collection/search/334004",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:426019",
@@ -957,7 +1226,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Brooke Russell Astor Bequest, 2013",
   "source_url": "https://www.metmuseum.org/art/collection/search/426019",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:11366",
@@ -1009,7 +1278,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Harriette and Noel Levine Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/285630",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:208978",
@@ -1061,7 +1330,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Iris and B. Gerald Cantor Foundation Gift, in honor of James Draper, 2014",
   "source_url": "https://www.metmuseum.org/art/collection/search/667471",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:15307",
@@ -1140,7 +1409,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Walter C. Baker, 1971",
   "source_url": "https://www.metmuseum.org/art/collection/search/334312",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:435895",
@@ -1166,7 +1435,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1943",
   "source_url": "https://www.metmuseum.org/art/collection/search/435895",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:441115",
@@ -1192,7 +1461,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 2010",
   "source_url": "https://www.metmuseum.org/art/collection/search/441115",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:286386",
@@ -1218,7 +1487,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Harriette and Noel Levine Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/286386",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:13105",
@@ -1321,6 +1590,54 @@
   "classification_raw": "ceramics-sculpture"
  },
  {
+  "id": "met:478467",
+  "node": "met",
+  "title": "Animal",
+  "artist": "Unknown",
+  "date": "4th–7th century",
+  "year_start": 300,
+  "year_end": 699,
+  "culture": "Coptic",
+  "medium": "Earthenware",
+  "classification": "ceramic",
+  "dimensions": "Overall: 2 5/16 x 5 1/4 x 1 11/16 in. (5.9 x 13.4 x 4.3 cm)",
+  "description": null,
+  "tags": [
+   "animals",
+   "medieval art"
+  ],
+  "image": "img/met-478467.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/md/original/Cop0275.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1925",
+  "source_url": "https://www.metmuseum.org/art/collection/search/478467",
+  "classification_raw": "ceramics"
+ },
+ {
+  "id": "met:478746",
+  "node": "met",
+  "title": "Animal",
+  "artist": "Unknown",
+  "date": "4th–7th century",
+  "year_start": 300,
+  "year_end": 699,
+  "culture": "Coptic",
+  "medium": "Earthenware",
+  "classification": "ceramic",
+  "dimensions": "Overall: 2 9/16 x 3 7/16 x 1 9/16 in. (6.5 x 8.7 x 4 cm)",
+  "description": null,
+  "tags": [
+   "animals",
+   "medieval art"
+  ],
+  "image": "img/met-478746.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/md/original/cop0467s1.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1925",
+  "source_url": "https://www.metmuseum.org/art/collection/search/478746",
+  "classification_raw": "ceramics"
+ },
+ {
   "id": "met:478425",
   "node": "met",
   "title": "Animal (?)",
@@ -1342,7 +1659,31 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1925",
   "source_url": "https://www.metmuseum.org/art/collection/search/478425",
-  "classification_raw": "ceramic"
+  "classification_raw": "ceramics"
+ },
+ {
+  "id": "met:478734",
+  "node": "met",
+  "title": "Animal",
+  "artist": "Unknown",
+  "date": "4th–7th century",
+  "year_start": 300,
+  "year_end": 699,
+  "culture": "Coptic",
+  "medium": "Plaster",
+  "classification": "sculpture",
+  "dimensions": "Overall: 3 11/16 x 2 13/16 x 1 1/8 in. (9.3 x 7.2 x 2.8 cm)",
+  "description": null,
+  "tags": [
+   "animals",
+   "medieval art"
+  ],
+  "image": "img/met-478734.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/md/original/cop0455s1.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1925",
+  "source_url": "https://www.metmuseum.org/art/collection/search/478734",
+  "classification_raw": "sculpture-plaster"
  },
  {
   "id": "met:42138",
@@ -1393,6 +1734,31 @@
   "classification_raw": "glass"
  },
  {
+  "id": "met:453670",
+  "node": "met",
+  "title": "Animal flask",
+  "artist": "Unknown",
+  "date": "late 7th–8th century",
+  "year_start": 675,
+  "year_end": 799,
+  "culture": null,
+  "medium": "Glass, yellowish and pinkish; blown, applied decoration",
+  "classification": "glass",
+  "dimensions": "H. 3 3/8 in. (8.6 cm)",
+  "description": null,
+  "tags": [
+   "animals",
+   "camels",
+   "islamic art"
+  ],
+  "image": "img/met-453670.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/is/original/DP216091.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Purchase, Friends of Islamic Art Gifts, 1999",
+  "source_url": "https://www.metmuseum.org/art/collection/search/453670",
+  "classification_raw": "glass"
+ },
+ {
   "id": "met:309952",
   "node": "met",
   "title": "Animal pendant",
@@ -1414,7 +1780,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift and Bequest of Alice K. Bache, 1974, 1977",
   "source_url": "https://www.metmuseum.org/art/collection/search/309952",
-  "classification_raw": "metal-ornament"
+  "classification_raw": "metal-ornaments"
  },
  {
   "id": "met:556849",
@@ -1438,6 +1804,30 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
   "source_url": "https://www.metmuseum.org/art/collection/search/556849",
+  "classification_raw": "figurine, animal"
+ },
+ {
+  "id": "met:556846",
+  "node": "met",
+  "title": "Animal figurine",
+  "artist": "Unknown",
+  "date": "ca. 1981–1640 B.C.",
+  "year_start": -1981,
+  "year_end": -1640,
+  "culture": "Middle Kingdom",
+  "medium": "Clay",
+  "classification": "sculpture",
+  "dimensions": "H. 3 × W. 2.7 × D. 7 cm (1 3/16 × 1 1/16 × 2 3/4 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "egyptian art"
+  ],
+  "image": "img/met-556846.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/eg/original/LC-15_3_997_EGDP035648.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
+  "source_url": "https://www.metmuseum.org/art/collection/search/556846",
   "classification_raw": "figurine, animal"
  },
  {
@@ -1489,6 +1879,102 @@
   "classification_raw": "animal figure"
  },
  {
+  "id": "met:546738",
+  "node": "met",
+  "title": "Animal figure",
+  "artist": "Unknown",
+  "date": "ca. 1850–1640 B.C.",
+  "year_start": -1850,
+  "year_end": -1640,
+  "culture": "Middle Kingdom",
+  "medium": "Mud, faience",
+  "classification": "sculpture",
+  "dimensions": "H. 4.6 × W. 1.7 × D. 2.1 cm (1 13/16 × 11/16 × 13/16 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "egyptian art"
+  ],
+  "image": "img/met-546738.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/eg/original/15.3.272_view_2.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
+  "source_url": "https://www.metmuseum.org/art/collection/search/546738",
+  "classification_raw": "figurine, animal"
+ },
+ {
+  "id": "met:546739",
+  "node": "met",
+  "title": "Animal figure",
+  "artist": "Unknown",
+  "date": "ca. 1850–1640 B.C.",
+  "year_start": -1850,
+  "year_end": -1640,
+  "culture": "Middle Kingdom",
+  "medium": "Mud, faience",
+  "classification": "sculpture",
+  "dimensions": "H. 4.5 × W. 2.3 × D. 1.9 cm (1 3/4 × 7/8 × 3/4 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "egyptian art"
+  ],
+  "image": "img/met-546739.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/eg/original/15_3_272-view1.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
+  "source_url": "https://www.metmuseum.org/art/collection/search/546739",
+  "classification_raw": "figurine, animal"
+ },
+ {
+  "id": "met:556845",
+  "node": "met",
+  "title": "Animal figurine",
+  "artist": "Unknown",
+  "date": "ca. 1981–1640 B.C.",
+  "year_start": -1981,
+  "year_end": -1640,
+  "culture": "Middle Kingdom",
+  "medium": "Clay",
+  "classification": "sculpture",
+  "dimensions": "H. 4.9 × W. 2.2 × D. 2.6 cm (1 15/16 × 7/8 × 1 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "egyptian art"
+  ],
+  "image": "img/met-556845.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/eg/original/LC-15_3_990_EGDP035633.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
+  "source_url": "https://www.metmuseum.org/art/collection/search/556845",
+  "classification_raw": "figurine, animal"
+ },
+ {
+  "id": "met:560905",
+  "node": "met",
+  "title": "Animal figurine",
+  "artist": "Unknown",
+  "date": "ca. 1981–1640 B.C.",
+  "year_start": -1981,
+  "year_end": -1640,
+  "culture": "Middle Kingdom",
+  "medium": "Clay",
+  "classification": "sculpture",
+  "dimensions": "H. 4.2 × W. 2 × D. 2.2 cm (1 5/8 × 13/16 × 7/8 in.)",
+  "description": null,
+  "tags": [
+   "animals",
+   "egyptian art"
+  ],
+  "image": "img/met-560905.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/eg/original/LC-15_3_991_EGDP035638.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Rogers Fund, 1915",
+  "source_url": "https://www.metmuseum.org/art/collection/search/560905",
+  "classification_raw": "figurine, animal"
+ },
+ {
   "id": "met:555612",
   "node": "met",
   "title": "Animal head",
@@ -1538,7 +2024,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Jack Kilgore, 1997",
   "source_url": "https://www.metmuseum.org/art/collection/search/334683",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:313754",
@@ -1562,7 +2048,31 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Jane Costello Goldberg, from the Collection of Arnold I. Goldberg, 1980",
   "source_url": "https://www.metmuseum.org/art/collection/search/313754",
-  "classification_raw": "metal-ornament"
+  "classification_raw": "metal-ornaments"
+ },
+ {
+  "id": "met:315141",
+  "node": "met",
+  "title": "Animal Ornament",
+  "artist": "Unknown",
+  "date": "6th–7th century",
+  "year_start": 500,
+  "year_end": 700,
+  "culture": "Moche",
+  "medium": "Copper",
+  "classification": "metalwork",
+  "dimensions": "H x W: 2 11/16 x 3 1/8in. (6.8 x 8cm)",
+  "description": null,
+  "tags": [
+   "animals",
+   "the michael c. rockefeller wing"
+  ],
+  "image": "img/met-315141.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/ao/original/DP-15936-065.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Bequest of Jane Costello Goldberg, from the Collection of Arnold I. Goldberg, 1986",
+  "source_url": "https://www.metmuseum.org/art/collection/search/315141",
+  "classification_raw": "metal-ornaments"
  },
  {
   "id": "met:9347",
@@ -1690,7 +2200,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Robert Rosenkranz Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/289322",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:16988",
@@ -1743,7 +2253,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Carole and Irwin Lainoff, Ruth P. Lasser and Joseph R. Lasser, Mr. and Mrs. John T. Marvin, Martin E. and Joan Messinger, Richard L. Yett and Sheri and Paul Siegel, 1986",
   "source_url": "https://www.metmuseum.org/art/collection/search/264982",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:374782",
@@ -1771,7 +2281,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of the Work Projects Administration, New York, 1943",
   "source_url": "https://www.metmuseum.org/art/collection/search/374782",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:811099",
@@ -1800,7 +2310,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/811099",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:774768",
@@ -1830,7 +2340,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/774768",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:392503",
@@ -1858,7 +2368,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1917",
   "source_url": "https://www.metmuseum.org/art/collection/search/392503",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:12268",
@@ -1910,7 +2420,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/341945",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:10872",
@@ -1964,7 +2474,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/739835",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:6159",
@@ -2015,7 +2525,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1917",
   "source_url": "https://www.metmuseum.org/art/collection/search/372613",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:658769",
@@ -2116,7 +2626,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Mr. and Mrs. Jerome A. Straka Gift, Fletcher Fund and Margaret Mushekian Gift, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/452795",
-  "classification_raw": "codex"
+  "classification_raw": "codices"
  },
  {
   "id": "met:544279",
@@ -2166,7 +2676,34 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/460868",
-  "classification_raw": "plaquette"
+  "classification_raw": "plaquettes"
+ },
+ {
+  "id": "met:461111",
+  "node": "met",
+  "title": "Battle Scene",
+  "artist": "Unknown",
+  "date": "model third quarter 16th century (cast late 16th or 17th century)",
+  "year_start": 1550,
+  "year_end": 1575,
+  "culture": "South German or North Italian",
+  "medium": "Copper alloy with a light brown patina.",
+  "classification": "sculpture",
+  "dimensions": "Diam. 9.1 cm, wt. 94.54 g.",
+  "description": null,
+  "tags": [
+   "war",
+   "battles",
+   "men",
+   "horses",
+   "robert lehman collection"
+  ],
+  "image": "img/met-461111.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/rl/original/1362r.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
+  "source_url": "https://www.metmuseum.org/art/collection/search/461111",
+  "classification_raw": "plaquettes"
  },
  {
   "id": "met:894770",
@@ -2190,7 +2727,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Rosemarie and Leighton R. Longhi, in honor of Monika Bincsik, 2023",
   "source_url": "https://www.metmuseum.org/art/collection/search/894770",
-  "classification_raw": "costume"
+  "classification_raw": "costumes"
  },
  {
   "id": "met:338534",
@@ -2217,7 +2754,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1968",
   "source_url": "https://www.metmuseum.org/art/collection/search/338534",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:436890",
@@ -2245,7 +2782,60 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, 1871",
   "source_url": "https://www.metmuseum.org/art/collection/search/436890",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
+ },
+ {
+  "id": "met:209994",
+  "node": "met",
+  "title": "Battle scene",
+  "artist": "Unknown",
+  "date": "19th century",
+  "year_start": 1800,
+  "year_end": 1899,
+  "culture": null,
+  "medium": "Stained glass",
+  "classification": "glass",
+  "dimensions": "Overall: 28 3/4 × 32 3/4 in. (73 × 83.2 cm)",
+  "description": null,
+  "tags": [
+   "war",
+   "battles",
+   "soldiers",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-209994.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/127069.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Bequest of George D. Pratt, 1935",
+  "source_url": "https://www.metmuseum.org/art/collection/search/209994",
+  "classification_raw": "glass-stained"
+ },
+ {
+  "id": "met:193483",
+  "node": "met",
+  "title": "Battle Scene",
+  "artist": "Unknown",
+  "date": "16th century",
+  "year_start": 1500,
+  "year_end": 1599,
+  "culture": null,
+  "medium": "Boxwood",
+  "classification": "sculpture",
+  "dimensions": "Overall: 1 1/2 × 7 1/8 in. (3.8 × 18.1 cm)",
+  "description": null,
+  "tags": [
+   "war",
+   "battles",
+   "soldiers",
+   "horses",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-193483.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/DP-46771-001.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of J. Pierpont Morgan, 1917",
+  "source_url": "https://www.metmuseum.org/art/collection/search/193483",
+  "classification_raw": "sculpture-miniature"
  },
  {
   "id": "met:338012",
@@ -2272,7 +2862,35 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/338012",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
+ },
+ {
+  "id": "met:202602",
+  "node": "met",
+  "title": "Battle scene",
+  "artist": "Unknown",
+  "date": "early 15th century",
+  "year_start": 1400,
+  "year_end": 1415,
+  "culture": null,
+  "medium": "Boxwood",
+  "classification": "sculpture",
+  "dimensions": "Framed: 2 1/2 × 2 7/8 in. (6.4 × 7.3 cm);\r\nUnframed: 1 7/16 × 1 3/4 in. (3.7 × 4.4 cm)",
+  "description": null,
+  "tags": [
+   "war",
+   "battles",
+   "soldiers",
+   "men",
+   "horses",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-202602.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/DP-45688-001.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Harry G. Friedman, 1961",
+  "source_url": "https://www.metmuseum.org/art/collection/search/202602",
+  "classification_raw": "sculpture-miniature"
  },
  {
   "id": "met:336722",
@@ -2300,7 +2918,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1949",
   "source_url": "https://www.metmuseum.org/art/collection/search/336722",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:342333",
@@ -2329,7 +2947,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Harry G. Friedman, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/342333",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:371419",
@@ -2358,7 +2976,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Jean A. Bonna Gift, 2006",
   "source_url": "https://www.metmuseum.org/art/collection/search/371419",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:381311",
@@ -2384,7 +3002,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/381311",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:746201",
@@ -2408,7 +3026,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1953",
   "source_url": "https://www.metmuseum.org/art/collection/search/746201",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336552",
@@ -2435,7 +3053,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/336552",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:337313",
@@ -2462,7 +3080,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1947",
   "source_url": "https://www.metmuseum.org/art/collection/search/337313",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:355340",
@@ -2489,7 +3107,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/355340",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:357098",
@@ -2517,7 +3135,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Regina Slatkin, 1963",
   "source_url": "https://www.metmuseum.org/art/collection/search/357098",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:334757",
@@ -2546,7 +3164,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Anna Mont, in memory of Frederick Mont, 1998",
   "source_url": "https://www.metmuseum.org/art/collection/search/334757",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:380952",
@@ -2570,7 +3188,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Edward W. C. Arnold Collection of New York Prints, Maps and Pictures, Bequest of Edward W. C. Arnold, 1954",
   "source_url": "https://www.metmuseum.org/art/collection/search/380952",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:202695",
@@ -2673,6 +3291,274 @@
   "classification_raw": "idiophone"
  },
  {
+  "id": "met:505646",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 7.9 cm (3 1/8 in.) x W. 5.1 cm ( 2 in.) x D. 1.6 cm (5.8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505646.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210883.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505646",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505645",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 6 cm (2 3/8in.) x W. 2.2 cm (7/8 in.) x D. 1.1 cm (7/16)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505645.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210146.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505645",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505667",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "1823",
+  "year_start": 1823,
+  "year_end": 1823,
+  "culture": "British",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 8.6 cm (3 3/8 in.) x 5.1 cm (2 in.) x 3.2 cm (1 1/4 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505667.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210134.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505667",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505649",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L.  8.6 cm (3 3/8 in.) x W. 5.1 cm (2 in.) x D. 2.2 cm (7/8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "seascapes",
+   "musical instruments"
+  ],
+  "image": "img/met-505649.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210122.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505649",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505666",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 10 cm (3 15/16 in.) x W. 5.2 cm (2 1/16 in.) x 2.2 cm (7/8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505666.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210133.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505666",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505642",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L.  6.4 cm (2 1/2 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505642.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP169433.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505642",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505647",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1800",
+  "year_start": 1780,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "H.  7.3 cm (2 7/8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505647.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP169429.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505647",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505652",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1820",
+  "year_start": 1800,
+  "year_end": 1840,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 8.3 cm (3 1/4 in.) x W. 5.7 cm (2 1/4 in.) x D. 2.2 cm (7/8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "men",
+   "musical instruments"
+  ],
+  "image": "img/met-505652.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP170006.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505652",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505662",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1815",
+  "year_start": 1810,
+  "year_end": 1820,
+  "culture": "French or Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 6.7 cm (2 5/8 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505662.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210887.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505662",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505655",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1840",
+  "year_start": 1830,
+  "year_end": 1850,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "H. 5.1 cm (2 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505655.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP170007.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505655",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505648",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "early 19th century",
+  "year_start": 1801,
+  "year_end": 1833,
+  "culture": "French or Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "H. 8.3 cm (3 1/4 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "fruit",
+   "flowers",
+   "musical instruments"
+  ],
+  "image": "img/met-505648.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/DP169438.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505648",
+  "classification_raw": "idiophone"
+ },
+ {
   "id": "met:5395",
   "node": "met",
   "title": "Music Rack",
@@ -2697,6 +3583,54 @@
   "classification_raw": "music rack"
  },
  {
+  "id": "met:505663",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1810",
+  "year_start": 1800,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "L. 7.1 cm (2 13/16 in.) x W. 1.9 cm (3/4 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505663.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210888.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505663",
+  "classification_raw": "idiophone"
+ },
+ {
+  "id": "met:505660",
+  "node": "met",
+  "title": "Music Box",
+  "artist": "Unknown",
+  "date": "ca. 1815",
+  "year_start": 1810,
+  "year_end": 1820,
+  "culture": "Swiss",
+  "medium": "Various materials",
+  "classification": "other",
+  "dimensions": "H. 5.1 cm (2 in.)",
+  "description": null,
+  "tags": [
+   "music",
+   "musical instruments"
+  ],
+  "image": "img/met-505660.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/mi/original/210103.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Murtogh D. Guinness, 1976",
+  "source_url": "https://www.metmuseum.org/art/collection/search/505660",
+  "classification_raw": "idiophone"
+ },
+ {
   "id": "met:819981",
   "node": "met",
   "title": "Music",
@@ -2718,7 +3652,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1962",
   "source_url": "https://www.metmuseum.org/art/collection/search/819981",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:645457",
@@ -2745,7 +3679,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Harry G. Friedman, 1956",
   "source_url": "https://www.metmuseum.org/art/collection/search/645457",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:390234",
@@ -2769,7 +3703,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Herbert Mitchell, 2008",
   "source_url": "https://www.metmuseum.org/art/collection/search/390234",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:340474",
@@ -2798,7 +3732,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/340474",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:376763",
@@ -2825,7 +3759,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376763",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:412365",
@@ -2852,7 +3786,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Phyllis Massar, 2011",
   "source_url": "https://www.metmuseum.org/art/collection/search/412365",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:412367",
@@ -2878,7 +3812,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Phyllis Massar, 2011",
   "source_url": "https://www.metmuseum.org/art/collection/search/412367",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376721",
@@ -2904,7 +3838,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376721",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376716",
@@ -2930,7 +3864,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376716",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376717",
@@ -2954,7 +3888,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376717",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376718",
@@ -2981,7 +3915,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376718",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376720",
@@ -3008,7 +3942,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376720",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376722",
@@ -3034,7 +3968,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376722",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376724",
@@ -3059,7 +3993,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376724",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376725",
@@ -3086,7 +4020,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376725",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376731",
@@ -3112,7 +4046,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne. 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376731",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376734",
@@ -3139,7 +4073,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376734",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376742",
@@ -3165,7 +4099,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376742",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376746",
@@ -3190,7 +4124,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376746",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376747",
@@ -3216,7 +4150,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376747",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376748",
@@ -3242,7 +4176,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376748",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376752",
@@ -3267,7 +4201,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376752",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376754",
@@ -3295,7 +4229,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376754",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376755",
@@ -3321,7 +4255,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376755",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:376756",
@@ -3352,7 +4286,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Hartshorne, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/376756",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:193846",
@@ -3462,7 +4396,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Joseph Pulitzer Bequest, 1918",
   "source_url": "https://www.metmuseum.org/art/collection/search/37017",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:918331",
@@ -3539,7 +4473,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, The Horace W. Goldsmith Foundation Gift through Joyce and Robert Menschel, Samuel J. Wagstaff Jr. Bequest, and Pfeiffer Fund, 1993",
   "source_url": "https://www.metmuseum.org/art/collection/search/266983",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:437636",
@@ -3569,7 +4503,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Edward Fowles, 1971",
   "source_url": "https://www.metmuseum.org/art/collection/search/437636",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:339441",
@@ -3597,7 +4531,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1968",
   "source_url": "https://www.metmuseum.org/art/collection/search/339441",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:248440",
@@ -3623,7 +4557,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1910",
   "source_url": "https://www.metmuseum.org/art/collection/search/248440",
-  "classification_raw": "terracotta"
+  "classification_raw": "terracottas"
  },
  {
   "id": "met:437072",
@@ -3654,7 +4588,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of William H. Herriman, 1920",
   "source_url": "https://www.metmuseum.org/art/collection/search/437072",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:20888",
@@ -3733,7 +4667,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Alfred Stieglitz Collection, 1949",
   "source_url": "https://www.metmuseum.org/art/collection/search/334097",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:286059",
@@ -3790,7 +4724,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Alfred Stieglitz Society Gifts, 2013",
   "source_url": "https://www.metmuseum.org/art/collection/search/301954",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:735909",
@@ -3819,7 +4753,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Roberto Berdecio, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/735909",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:437956",
@@ -3849,7 +4783,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1906",
   "source_url": "https://www.metmuseum.org/art/collection/search/437956",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:205230",
@@ -3931,7 +4865,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Mrs. Morris Manges, in memory of her husband, Dr. Morris Manges, 1947",
   "source_url": "https://www.metmuseum.org/art/collection/search/56507",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:306333",
@@ -3958,7 +4892,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Maurice B. Sendak, 2012",
   "source_url": "https://www.metmuseum.org/art/collection/search/306333",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:340468",
@@ -3983,7 +4917,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Lila Acheson Wallace Gift, 1993",
   "source_url": "https://www.metmuseum.org/art/collection/search/340468",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:10181",
@@ -4034,7 +4968,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Mr. and Mrs. Richard J. Bernhard Gift, 1972",
   "source_url": "https://www.metmuseum.org/art/collection/search/359362",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:335112",
@@ -4062,7 +4996,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/335112",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:11181",
@@ -4114,7 +5048,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/459968",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:45072",
@@ -4140,7 +5074,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Hope Skillman Schary, 1981",
   "source_url": "https://www.metmuseum.org/art/collection/search/45072",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:690986",
@@ -4167,7 +5101,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Joseph Pulitzer Bequest, Lila Acheson Wallace Gift, Van Day Truex Fund, and several members of The Chairman's Council Gifts, 2015",
   "source_url": "https://www.metmuseum.org/art/collection/search/690986",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:44895",
@@ -4192,7 +5126,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Harry G. C. Packard Collection of Asian Art, Gift of Harry G. C. Packard, and Purchase, Fletcher, Rogers, Harris Brisbane Dick, and Louis V. Bell Funds, Joseph Pulitzer Bequest, and The Annenberg Fund Inc. Gift, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/44895",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:45070",
@@ -4218,7 +5152,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Fletcher Fund,1951",
   "source_url": "https://www.metmuseum.org/art/collection/search/45070",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:337306",
@@ -4244,7 +5178,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of David Gardiner, 1928",
   "source_url": "https://www.metmuseum.org/art/collection/search/337306",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:267087",
@@ -4271,7 +5205,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Louis V. Bell Fund, 1994",
   "source_url": "https://www.metmuseum.org/art/collection/search/267087",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:10560",
@@ -4350,7 +5284,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Edward Elliott Family Collection, Purchase, The Dillon Fund Gift, 1981",
   "source_url": "https://www.metmuseum.org/art/collection/search/48968",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:11774",
@@ -4404,7 +5338,31 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/342003",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
+ },
+ {
+  "id": "met:910606",
+  "node": "met",
+  "title": "Landscape",
+  "artist": "Edgar Degas",
+  "date": "ca. 1877–79",
+  "year_start": 1872,
+  "year_end": 1882,
+  "culture": null,
+  "medium": "Monotype",
+  "classification": "print",
+  "dimensions": "Plate: 6 5/16 × 8 5/16 in. (16.1 × 21.1 cm)",
+  "description": null,
+  "tags": [
+   "landscape",
+   "drawings and prints"
+  ],
+  "image": "img/met-910606.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/dp/original/DP-35262-001.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Purchase, The Derald H. Ruttenberg Foundation Gift, 2024",
+  "source_url": "https://www.metmuseum.org/art/collection/search/910606",
+  "classification_raw": "prints"
  },
  {
   "id": "met:335621",
@@ -4430,7 +5388,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967",
   "source_url": "https://www.metmuseum.org/art/collection/search/335621",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:719895",
@@ -4456,7 +5414,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/719895",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:51498",
@@ -4482,7 +5440,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, John Stewart Kennedy Fund, 1913",
   "source_url": "https://www.metmuseum.org/art/collection/search/51498",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:502724",
@@ -4533,7 +5491,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Dikran G. Kelekian Gift, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/436021",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:361765",
@@ -4560,7 +5518,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Harry G. Friedman, 1962",
   "source_url": "https://www.metmuseum.org/art/collection/search/361765",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:195362",
@@ -4611,7 +5569,32 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1906",
   "source_url": "https://www.metmuseum.org/art/collection/search/437914",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
+ },
+ {
+  "id": "met:207000",
+  "node": "met",
+  "title": "Sea monster",
+  "artist": "Severo Calzetta da Ravenna",
+  "date": "ca. 1500–1510",
+  "year_start": 1495,
+  "year_end": 1515,
+  "culture": null,
+  "medium": "Bronze",
+  "classification": "sculpture",
+  "dimensions": "Length: 10 in. (25.4 cm)",
+  "description": null,
+  "tags": [
+   "the sea",
+   "monsters",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-207000.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/DP-12420-001.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, The Jack and Belle Linsky Collection, 1982",
+  "source_url": "https://www.metmuseum.org/art/collection/search/207000",
+  "classification_raw": "sculpture-bronze"
  },
  {
   "id": "met:11321",
@@ -4689,7 +5672,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Robert Tuggle, in memory of Charles Ryskamp, 2014",
   "source_url": "https://www.metmuseum.org/art/collection/search/676968",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:340348",
@@ -4716,7 +5699,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Cornelius Vanderbilt, 1880",
   "source_url": "https://www.metmuseum.org/art/collection/search/340348",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:335271",
@@ -4742,7 +5725,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Mrs. John H. Wright, 1949",
   "source_url": "https://www.metmuseum.org/art/collection/search/335271",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:348235",
@@ -4768,7 +5751,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1906",
   "source_url": "https://www.metmuseum.org/art/collection/search/348235",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:788234",
@@ -4796,7 +5779,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/788234",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:10480",
@@ -4877,7 +5860,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Fund, 1970",
   "source_url": "https://www.metmuseum.org/art/collection/search/335360",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:338555",
@@ -4904,7 +5887,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1964",
   "source_url": "https://www.metmuseum.org/art/collection/search/338555",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:788067",
@@ -4933,7 +5916,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/788067",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:191807",
@@ -4985,7 +5968,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Michael C. Rockefeller Memorial Collection, Purchase, Nelson A. Rockefeller Gift, 1961",
   "source_url": "https://www.metmuseum.org/art/collection/search/310521",
-  "classification_raw": "ceramics-container"
+  "classification_raw": "ceramics-containers"
  },
  {
   "id": "met:336528",
@@ -5010,7 +5993,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift from the Karen B. Cohen Collection of Eugène Delacroix, in honor of Jill Newhouse, 2014",
   "source_url": "https://www.metmuseum.org/art/collection/search/336528",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:336670",
@@ -5036,7 +6019,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336670",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:438009",
@@ -5062,7 +6045,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Walter H. and Leonore Annenberg Collection, Bequest of Walter H. Annenberg, 2002",
   "source_url": "https://www.metmuseum.org/art/collection/search/438009",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:460066",
@@ -5087,7 +6070,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/460066",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:437159",
@@ -5113,7 +6096,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Miss Adelaide Milton de Groot (1876-1967), 1967",
   "source_url": "https://www.metmuseum.org/art/collection/search/437159",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:336386",
@@ -5138,7 +6121,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336386",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336387",
@@ -5163,7 +6146,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336387",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336388",
@@ -5187,7 +6170,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336388",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336389",
@@ -5212,7 +6195,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336389",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336669",
@@ -5237,7 +6220,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336669",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336671",
@@ -5264,7 +6247,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336671",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:336672",
@@ -5289,7 +6272,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Rogers Fund and Jacob H. Schiff Bequest, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/336672",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:337864",
@@ -5315,7 +6298,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1948",
   "source_url": "https://www.metmuseum.org/art/collection/search/337864",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:337557",
@@ -5341,7 +6324,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1926",
   "source_url": "https://www.metmuseum.org/art/collection/search/337557",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:377501",
@@ -5368,7 +6351,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1922",
   "source_url": "https://www.metmuseum.org/art/collection/search/377501",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:337626",
@@ -5394,7 +6377,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1923",
   "source_url": "https://www.metmuseum.org/art/collection/search/337626",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:337556",
@@ -5420,7 +6403,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
   "source_url": "https://www.metmuseum.org/art/collection/search/337556",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:337627",
@@ -5446,7 +6429,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
   "source_url": "https://www.metmuseum.org/art/collection/search/337627",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:337554",
@@ -5474,7 +6457,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1921",
   "source_url": "https://www.metmuseum.org/art/collection/search/337554",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:334345",
@@ -5501,7 +6484,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Joan Whitney Payson, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/334345",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:436149",
@@ -5528,7 +6511,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
   "source_url": "https://www.metmuseum.org/art/collection/search/436149",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:334373",
@@ -5554,7 +6537,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Harris Brisbane Dick Fund, David T. Schiff Gift, and Gifts in memory of Joseph Thomas, 1984",
   "source_url": "https://www.metmuseum.org/art/collection/search/334373",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:284452",
@@ -5580,7 +6563,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Paul F. Walter, 2000",
   "source_url": "https://www.metmuseum.org/art/collection/search/284452",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:505626",
@@ -5629,7 +6612,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Jay H. McDonald Gift and funds from various donors, 2026",
   "source_url": "https://www.metmuseum.org/art/collection/search/935670",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:353912",
@@ -5654,7 +6637,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1954",
   "source_url": "https://www.metmuseum.org/art/collection/search/353912",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:728305",
@@ -5678,7 +6661,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Cynthia Hazen Polsky Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/728305",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:764802",
@@ -5702,7 +6685,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Horace W. Goldsmith Foundation Fund, through Joyce and Robert Menschel, 2017",
   "source_url": "https://www.metmuseum.org/art/collection/search/764802",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:10189",
@@ -5756,7 +6739,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1957, transferred from the Library",
   "source_url": "https://www.metmuseum.org/art/collection/search/266362",
-  "classification_raw": "album"
+  "classification_raw": "albums"
  },
  {
   "id": "met:811180",
@@ -5806,7 +6789,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of the Estate of James Hazen Hyde, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/720007",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:728165",
@@ -5830,7 +6813,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Cynthia Hazen Polsky Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/728165",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:57917",
@@ -5884,7 +6867,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Lincoln Kirstein, 1960",
   "source_url": "https://www.metmuseum.org/art/collection/search/55532",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:418476",
@@ -5908,7 +6891,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Edwin De T. Bechtel, 1957",
   "source_url": "https://www.metmuseum.org/art/collection/search/418476",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:728166",
@@ -5932,7 +6915,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, Cynthia Hazen Polsky Gift, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/728166",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:764799",
@@ -5958,7 +6941,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Horace W. Goldsmith Foundation Fund, through Joyce and Robert Menschel, 2017",
   "source_url": "https://www.metmuseum.org/art/collection/search/764799",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:58376",
@@ -6008,7 +6991,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Ronin Gallery, 2018",
   "source_url": "https://www.metmuseum.org/art/collection/search/789145",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:789144",
@@ -6032,7 +7015,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Ronin Gallery, 2018",
   "source_url": "https://www.metmuseum.org/art/collection/search/789144",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:789148",
@@ -6056,7 +7039,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Ronin Gallery, 2018",
   "source_url": "https://www.metmuseum.org/art/collection/search/789148",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:819963",
@@ -6080,7 +7063,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Alan and Barbara Medaugh Gift, 2019",
   "source_url": "https://www.metmuseum.org/art/collection/search/819963",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:789147",
@@ -6104,7 +7087,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Ronin Gallery, 2018",
   "source_url": "https://www.metmuseum.org/art/collection/search/789147",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:726471",
@@ -6129,7 +7112,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Mr. and Mrs. John A. Moran Gift, in memory of Louise Chisholm Moran, Joyce F. Menschel Gift, Joseph Pulitzer Bequest, 2016 Benefit Fund, and Gift of Dr. Mortimer D. Sackler, Theresa Sackler and Family, 2016",
   "source_url": "https://www.metmuseum.org/art/collection/search/726471",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:437849",
@@ -6158,7 +7141,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Jules Bache Collection, 1949",
   "source_url": "https://www.metmuseum.org/art/collection/search/437849",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:201739",
@@ -6210,7 +7193,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Museum Purchase, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/286266",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:343491",
@@ -6239,7 +7222,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Emma Avery Welcher and Amy Ogden Welcher, 1965",
   "source_url": "https://www.metmuseum.org/art/collection/search/343491",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:368271",
@@ -6268,7 +7251,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1927",
   "source_url": "https://www.metmuseum.org/art/collection/search/368271",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:373941",
@@ -6297,7 +7280,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1966",
   "source_url": "https://www.metmuseum.org/art/collection/search/373941",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:386167",
@@ -6324,7 +7307,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1953",
   "source_url": "https://www.metmuseum.org/art/collection/search/386167",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:400618",
@@ -6353,7 +7336,31 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1951",
   "source_url": "https://www.metmuseum.org/art/collection/search/400618",
-  "classification_raw": "print"
+  "classification_raw": "prints"
+ },
+ {
+  "id": "met:855592",
+  "node": "met",
+  "title": "Flight into Egypt",
+  "artist": "Unknown",
+  "date": "1575–1599",
+  "year_start": 1575,
+  "year_end": 1599,
+  "culture": null,
+  "medium": "Bronze",
+  "classification": "sculpture",
+  "dimensions": "Height: 6 5/8 in. (169 mm)\r\nWidth: 4 15/16 in. (126 mm)",
+  "description": null,
+  "tags": [
+   "ancient egypt",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-855592.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/DP-34147-016.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of The Mark and Lottie Salton Trust, 2021",
+  "source_url": "https://www.metmuseum.org/art/collection/search/855592",
+  "classification_raw": "medals and plaquettes"
  },
  {
   "id": "met:438128",
@@ -6387,7 +7394,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Mrs. Charles Wrightsman, 2019",
   "source_url": "https://www.metmuseum.org/art/collection/search/438128",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:816629",
@@ -6415,7 +7422,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Errol M. Rudman, 2020",
   "source_url": "https://www.metmuseum.org/art/collection/search/816629",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:700931",
@@ -6443,7 +7450,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Donato Esposito, 2015",
   "source_url": "https://www.metmuseum.org/art/collection/search/700931",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:554490",
@@ -6569,7 +7576,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Mr. and Mrs. William B. Jaffe, 1956",
   "source_url": "https://www.metmuseum.org/art/collection/search/336453",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:197109",
@@ -6597,7 +7604,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Friedsam Collection, Bequest of Michael Friedsam, 1931",
   "source_url": "https://www.metmuseum.org/art/collection/search/197109",
-  "classification_raw": "enamel"
+  "classification_raw": "enamels"
  },
  {
   "id": "met:198310",
@@ -6624,6 +7631,34 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1938",
   "source_url": "https://www.metmuseum.org/art/collection/search/198310",
+  "classification_raw": "medals and plaquettes"
+ },
+ {
+  "id": "met:207531",
+  "node": "met",
+  "title": "The Flight into Egypt",
+  "artist": "Unknown",
+  "date": "17th century",
+  "year_start": 1600,
+  "year_end": 1699,
+  "culture": null,
+  "medium": "Gilt bronze",
+  "classification": "sculpture",
+  "dimensions": "6 5/16 × 5 1/8 in. (16 × 13 cm)",
+  "description": null,
+  "tags": [
+   "ancient egypt",
+   "infants",
+   "men",
+   "women",
+   "angels",
+   "european sculpture and decorative arts"
+  ],
+  "image": "img/met-207531.jpg",
+  "image_full": "https://images.metmuseum.org/CRDImages/es/original/238207.jpg",
+  "license": "CC0",
+  "credit": "The Metropolitan Museum of Art, Gift of Ruth Blumka, in honor of Ashton Hawkins, 1985",
+  "source_url": "https://www.metmuseum.org/art/collection/search/207531",
   "classification_raw": "medals and plaquettes"
  },
  {
@@ -6781,7 +7816,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Donna Schneier, 1976",
   "source_url": "https://www.metmuseum.org/art/collection/search/261921",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:384075",
@@ -6805,7 +7840,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift from the Karen B. Cohen Collection of Eugène Delacroix, in honor of Marilyn Davimos, 2024",
   "source_url": "https://www.metmuseum.org/art/collection/search/384075",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:197060",
@@ -6855,7 +7890,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Mrs. James Eads Switzer, in memory of her aunt, Yrene Ceballos de Sanz, 1945",
   "source_url": "https://www.metmuseum.org/art/collection/search/437750",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:191798",
@@ -6906,7 +7941,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1963",
   "source_url": "https://www.metmuseum.org/art/collection/search/386555",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:390196",
@@ -6932,7 +7967,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Herbert Mitchell, 2008",
   "source_url": "https://www.metmuseum.org/art/collection/search/390196",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:192363",
@@ -7058,7 +8093,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1959",
   "source_url": "https://www.metmuseum.org/art/collection/search/386596",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:386903",
@@ -7083,7 +8118,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1938",
   "source_url": "https://www.metmuseum.org/art/collection/search/386903",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:334172",
@@ -7109,7 +8144,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1954",
   "source_url": "https://www.metmuseum.org/art/collection/search/334172",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:185990",
@@ -7188,7 +8223,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, The Elisha Whittelsey Collection, The Elisha Whittelsey Fund, 1949",
   "source_url": "https://www.metmuseum.org/art/collection/search/358160",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:13177",
@@ -7263,7 +8298,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Mary Oenslager Fund, 2022",
   "source_url": "https://www.metmuseum.org/art/collection/search/893272",
-  "classification_raw": "print"
+  "classification_raw": "prints"
  },
  {
   "id": "met:339689",
@@ -7288,7 +8323,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Purchase, Bequest of Helen Hay Whitney, by exchange, 1995",
   "source_url": "https://www.metmuseum.org/art/collection/search/339689",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:19523",
@@ -7342,7 +8377,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
   "source_url": "https://www.metmuseum.org/art/collection/search/435877",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:437344",
@@ -7370,7 +8405,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Rogers Fund, 1906",
   "source_url": "https://www.metmuseum.org/art/collection/search/437344",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:11105",
@@ -7424,7 +8459,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of Catherine Vance Gaisman, 2010",
   "source_url": "https://www.metmuseum.org/art/collection/search/441104",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:436880",
@@ -7452,7 +8487,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of George I. Seney, 1887",
   "source_url": "https://www.metmuseum.org/art/collection/search/436880",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:13183",
@@ -7507,7 +8542,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
   "source_url": "https://www.metmuseum.org/art/collection/search/437430",
-  "classification_raw": "painting"
+  "classification_raw": "paintings"
  },
  {
   "id": "met:333817",
@@ -7533,7 +8568,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gift of Mrs. Helena M. Loewel, in memory of her brother, Charles W. Kraushaar, 1919",
   "source_url": "https://www.metmuseum.org/art/collection/search/333817",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:459738",
@@ -7558,7 +8593,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Robert Lehman Collection, 1975",
   "source_url": "https://www.metmuseum.org/art/collection/search/459738",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:334087",
@@ -7584,7 +8619,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Harris Brisbane Dick Fund, 1948",
   "source_url": "https://www.metmuseum.org/art/collection/search/334087",
-  "classification_raw": "drawing"
+  "classification_raw": "drawings"
  },
  {
   "id": "met:286070",
@@ -7610,7 +8645,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Museum Purchase, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/286070",
-  "classification_raw": "photograph"
+  "classification_raw": "photographs"
  },
  {
   "id": "met:243085",
@@ -7658,7 +8693,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Bequest of John B. Elliott, 1997",
   "source_url": "https://www.metmuseum.org/art/collection/search/317991",
-  "classification_raw": "ceramics-container"
+  "classification_raw": "ceramics-containers"
  },
  {
   "id": "met:324876",
@@ -7730,7 +8765,7 @@
   "license": "CC0",
   "credit": "The Metropolitan Museum of Art, Gilman Collection, Purchase, The Horace W. Goldsmith Foundation Gift, through Joyce and Robert Menschel, 2005",
   "source_url": "https://www.metmuseum.org/art/collection/search/286656",
-  "classification_raw": "album"
+  "classification_raw": "albums"
  },
  {
   "id": "met:323307",

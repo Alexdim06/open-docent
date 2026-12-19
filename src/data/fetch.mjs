@@ -191,10 +191,15 @@ async function pool(items, n, fn) {
   return res;
 }
 
-// Keep the first record of each title+artist within one museum.
+// Keep the first record of each title+artist+date within one museum.
+// Unknown/empty artist is not an identity: such records are keyed by id (never merged by title).
 export function dedupe(records) {
   const seen = new Set();
-  return records.filter((r) => { const k = `${r.title}|${r.artist}`.trim().toLowerCase(); return !seen.has(k) && seen.add(k); });
+  return records.filter((r) => {
+    const a = String(r.artist ?? '').trim().toLowerCase();
+    const k = !a || a === 'unknown' ? `id|${r.id}` : `${r.title}|${a}|${r.date ?? ''}`.trim().toLowerCase();
+    return !seen.has(k) && seen.add(k);
+  });
 }
 
 async function fetchNode(node) {
