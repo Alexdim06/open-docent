@@ -42,4 +42,4 @@ Partners: the three node networks by URL, in `allowed_peers`.
 aic `http://localhost:8091`, cma `http://127.0.0.1:8092`, met `http://[::1]:8093`, docent `http://localhost:8090`. Production: four separate Cloudflare Pages projects (decided by the manager).
 
 ## LLM (zero cost)
-Default `llm_router` = Otari (as the reference runtime). BYOK presets: Otari, OpenRouter, Gemini (OpenAI-compatible endpoint), Groq, Ollama. Never a key in files. No Claude API.
+Default `llm_router` = Otari (as the reference runtime). BYOK presets: Otari, OpenRouter, Gemini (OpenAI-compatible endpoint), Groq, Ollama. Never a key in files. No paid API keys.
