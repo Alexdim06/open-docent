@@ -45,8 +45,9 @@ node src/docent/build.mjs --origins prod.json
 
 The build swaps each origin in the partner tools, `link_labels` and `allowed_peers`. The
 network names (`aic_collection`, `cma_collection`, `met_collection`) and the tool names
-stay the same. `_headers` is written for Cloudflare Pages: it sets CORS on the public agent
-files.
+stay the same. `_headers` is written for Cloudflare Pages: it sets CORS (`Access-Control-Allow-Origin: *`)
+and `Content-Type: application/json` on the public agent files. See `docs/DEPLOY.md`; a
+template is in `src/docent/prod.example.json`.
 
 ## Network `open_docent`
 
@@ -65,7 +66,11 @@ buttons use):
 | `plan_exhibition`, `set_exhibition_brief`, `add_to_exhibition`, `remove_from_exhibition`, `reorder_exhibition`, `make_handout` | write (Undo on the wall) |
 | `publish_exhibition` | irreversible. The browser asks first, with the title, the number of works and the link. The link carries the brief and the ids in its hash. Opening it shows a read-only exhibition. |
 
-Default flow: 3 node calls in one turn, then `plan_exhibition` (about 5 to 6 model calls). Fallback: when a node declines, fails or is down, the planner uses fewer picks or calls `plan_exhibition` without picks, which uses the bundled copy. Picks are checked against the open record: its id must exist and museum and license must match.
+Default flow (AI mode): the planner never asks the visitor questions. It reads the request and calls the 3 nodes together, in parallel, in one turn. Each node has its own consent card, so the visitor approves or declines each one. The planner then calls `plan_exhibition` with picks built from the replies (about 5 to 6 model calls in all). Picks are checked against the open record: the id must exist, and museum and license must match.
+
+Fallback: when a node declines, fails or is down, the planner uses the picks it has, or calls `plan_exhibition` with no picks. That searches the bundled copy of all three collections, so the wall is never empty.
+
+No key: no model call is made. The landing prompt builds a starter wall from the bundled data (a mix of all three museums). Search, add, reorder, notes, handout and publish then work by hand.
 
 ## Linked sites and privacy
 

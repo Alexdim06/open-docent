@@ -202,7 +202,7 @@ function manifest(config) {
 
 function headers(net) {
   const cors = ["/agent-manifest.json", `/${net}.network.json`, "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];
-  return `${cors.map((file) => `${file}\n  Access-Control-Allow-Origin: *\n`).join("")}/runtime/sandbox-worker.js
+  return `${cors.map((file) => `${file}\n  Access-Control-Allow-Origin: *\n  Content-Type: application/json; charset=utf-8\n`).join("")}/runtime/sandbox-worker.js
   Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
 /*
   X-Content-Type-Options: nosniff

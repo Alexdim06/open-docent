@@ -47,7 +47,7 @@ if (await exists(join(dataDir, "img"))) await cp(join(dataDir, "img"), join(OUT,
 
 // Cloudflare Pages headers, as the Collection Nodes use: CORS on the public agent files.
 const cors = ["/agent-manifest.json", "/open_docent.network.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];
-await writeFile(join(OUT, "_headers"), cors.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n`).join("")
+await writeFile(join(OUT, "_headers"), cors.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n  Content-Type: application/json; charset=utf-8\n`).join("")
   + "/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n"
   + "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n");
 
