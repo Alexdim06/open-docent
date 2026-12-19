@@ -124,8 +124,8 @@ The three nodes in this project are built with exactly this command.
 ## Zero-cost design
 
 - **No server.** Static hosting only (Cloudflare Pages, Netlify, GitHub Pages or any web server).
-- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
-- **No key needed to try it.** The gallery, search, starter wall and handout work with no model.
+- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier, 8000 tokens a minute: it may throttle a full plan, so a Gemini free key or Otari credits is recommended), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
+- **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
 - No accounts, no tracking, no API keys in any file of this repository.
 
 ## Run locally
@@ -169,7 +169,7 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA round 4, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
+Independent QA round 6, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
 
 | Check | Result |
 |---|---|
