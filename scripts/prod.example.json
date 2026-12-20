@@ -1,0 +1,7 @@
+{
+  "projects": { "aic": "open-docent-aic", "cma": "open-docent-cma", "met": "open-docent-met", "docent": "open-docent" },
+  "aic": "https://open-docent-aic.pages.dev",
+  "cma": "https://open-docent-cma.pages.dev",
+  "met": "https://open-docent-met.pages.dev",
+  "docent": "https://open-docent.pages.dev"
+}

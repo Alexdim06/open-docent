@@ -43,3 +43,13 @@ Also check by hand:
 - In a private window, open Docent, press a starter chip (wall appears), and run one real plan with a free key (3 consent cards, wall, handout).
 - No key text in any file of `build/` (secret scan), and the hosting stays free and public until 18.01.2027.
 - Replace the TODO URLs in `submission/DEVPOST.md`, README and `CATALOG-ROW.md`.
+
+## One-step version (after approval)
+```shell
+cp scripts/prod.example.json prod.json       # edit project names and the 4 live URLs
+scripts/deploy.sh                            # dry run: temp build, local tests, prints the 4 wrangler commands
+scripts/deploy.sh --go                       # rebuilds build/ with --origins, runs npm test, runs the 4 deploys
+scripts/postdeploy.sh                        # check_site on 4 URLs + check_partner from Docent -> qa/live-check.txt
+node scripts/fill_urls.mjs                   # replaces https://TODO-<aic|cma|met|docent>.pages.dev in README.md and submission/*.md
+```
+The README live links sit in one block between `LIVE-URLS:START` and `LIVE-URLS:END`.

@@ -9,7 +9,11 @@
 [![Tests](https://img.shields.io/badge/tests-34%2F34%20checks%20pass-brightgreen)](#tests-and-qa)
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
 
-**Live demo:** coming soon (hosted sites are added after deployment).
+<!-- LIVE-URLS:START (filled by scripts/fill_urls.mjs from prod.json) -->
+**Live demo:** [https://TODO-docent.pages.dev](https://TODO-docent.pages.dev)
+
+Collection Nodes: [Chicago](https://TODO-aic.pages.dev) | [Cleveland](https://TODO-cma.pages.dev) | [The Met](https://TODO-met.pages.dev)
+<!-- LIVE-URLS:END -->
 
 ![Open Docent without an AI key: plan, wall, handout, publish confirmation](docs/demo.gif)
 
