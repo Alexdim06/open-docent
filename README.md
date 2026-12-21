@@ -121,13 +121,13 @@ A community tool: turn any museum, library or archive open collection into an op
 node src/kit/make_node.mjs --config my-museum/config.json --data my-museum/records.json --img my-museum/img --out site/
 ```
 
-Give it a records file (JSON or CSV with a column mapping) and a folder of thumbnails. It produces a static gallery (search, filters, detail view, favorites), an AI curator, the manifest and network files, a read-only bridge for other agent sites, and hosting headers for Cloudflare Pages and Netlify. Upload `site/` to any static host. Needs Node.js 22 or newer, no npm packages, no accounts. Only `CC0` and `Public Domain` records are accepted. Full documentation: [src/kit/README.md](src/kit/README.md).
+Give it a records file (JSON or CSV with a column mapping) and a folder of thumbnails. It produces a static gallery (search, filters, detail view, favorites), an AI curator, the manifest and network files, a read-only bridge for other agent sites, and hosting headers for Cloudflare (Workers static assets or Pages) and Netlify. Upload `site/` to any static host. Needs Node.js 22 or newer, no npm packages, no accounts. Only `CC0` and `Public Domain` records are accepted. Full documentation: [src/kit/README.md](src/kit/README.md).
 
 The three nodes in this project are built with exactly this command.
 
 ## Zero-cost design
 
-- **No server.** Static hosting only (Cloudflare Pages, Netlify, GitHub Pages or any web server).
+- **No server.** Static hosting only (Cloudflare Workers static assets, Netlify, GitHub Pages or any web server).
 - **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier, 8000 tokens a minute: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so Otari credits are the safest choice; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
 - **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
 - No accounts, no tracking, no API keys in any file of this repository.
@@ -173,7 +173,7 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA round 9, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md). Readiness: 70%.
+Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) for the current findings and readiness. Stable facts: the scripted and build checks pass; the real-model run is partial (see below).
 
 | Check | Result |
 |---|---|
@@ -184,7 +184,7 @@ Independent QA round 9, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
-| Browser walk-through (no model) | 26/26 pass, 0 console errors |
+| Browser walk-through (no model) | 14/14 pass, 0 console errors |
 | Real-model test (Gemini free tier) | Partial: see below |
 
 Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): three real runs on the Gemini free tier. Run 1: plan with 3 consent cards and a 6-work wall in 33 s; the handout was throttled (429/503) and did not finish. Run 2: 38 upstream calls, 21 of them 429; the plan ended with "AI unavailable, showing local results", so the wall and handout came from the local builder, not the model. Run 3 (10-call cap): consent cards worked, the cap ended the model turn, the local fallback built the wall and handout and kept the brief title; the model never wrote a handout. No run shows a full model-written plan plus handout.
