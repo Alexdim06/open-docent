@@ -147,7 +147,7 @@ class DocentPage {
 
   picture(r, cls = "") {
     const alt = `${r.title}, ${r.artist && r.artist !== "Unknown" ? `by ${r.artist}, ` : ""}${r.date}`;
-    return `<div class="pic ${cls}"><img src="${esc(r.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="pic-fallback" aria-hidden="true">${esc(NODES[r.node]?.short || "")}<br>image not in this copy</span></div>`;
+    return `<div class="pic ${cls}"><img src="${esc(r.image)}" alt="${esc(alt)}" width="400" height="300" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="pic-fallback" aria-hidden="true">${esc(NODES[r.node]?.short || "")}<br>image not in this copy</span></div>`;
   }
 
   caption(r) {

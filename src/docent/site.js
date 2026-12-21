@@ -18,7 +18,7 @@ function hardenProviderFetch() {
   window.__docentFetch = true;
   let storage = null;
   try { storage = window.sessionStorage; } catch { /* no cache */ }
-  window.fetch = hardenFetch(window.fetch.bind(window), { storage });
+  window.fetch = hardenFetch(window.fetch.bind(window), { storage, tries: window.__DOCENT_TRIES || 3 });
 }
 
 export class AssistantMount {

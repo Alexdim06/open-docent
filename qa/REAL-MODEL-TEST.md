@@ -46,3 +46,17 @@ Same setup (fresh Playwright context, local proxy, `gemini-3.5-flash-lite`), but
 | Brief / title | "Water in art" on the wall and on the handout; intro "a small exhibition on water". The old defect (brief replaced by "the wall") did not return. |
 
 Conclusion: the fix holds on the live path and on the offline path. This run does not show a model-written handout: 10 calls are not enough for a full multi-agent run, and I did not test beyond the cap. Gemini itself did not throttle in this run.
+
+## Run 4 (paced proxy, one full recorded run)
+
+Setup: fresh Playwright context with video; local proxy `qa/local/gemini_proxy.mjs` now queues requests, keeps at least 6 s between upstream calls, retries only a 503 once, and has a hard cap of 40 upstream calls (key never printed). Model `gemini-3.5-flash-lite` (free tier). The app's retry layer was set to 2 tries (`window.__DOCENT_TRIES`) so the total stays under the cap. Flow: topic, planner, 3 consent cards, wall, handout. Frames and video: `research/real-run/` (git-ignored); 5 key screenshots in `qa/real-run-shots/`.
+
+| Measure | Result |
+|---|---|
+| Upstream calls | 27 of 40: 25 x 200, 0 x 429, 2 x 503 (the 503s were retried once by the proxy) |
+| Message 1 (plan) | Three consent cards shown and approved (Chicago, Cleveland, The Met) within 17 s. The turn then hit the app's own 90 s limit ("The agents did not finish within the 90 seconds each message gets"): with 6 s pacing the model path is slower than 90 s, so this is a pacing effect, not Gemini throttling. |
+| Wall | Empty (0 works) after message 1: the turn timed out before the wall was filled. No local fallback fill happened in this run. |
+| Message 2 (handout) | About 57 s to a model-written chat answer ("The class handout ... has been successfully generated"), after Get Exhibition, Get Wall Rows, Make Handout and Handout Writer steps. The printable handout sheet did not appear (the wall was empty). |
+| Model-written handout | Model-written chat text yes; model-written handout sheet no. |
+
+Conclusion: with a paced free-tier key there was no 429 and the model ran all steps, but pacing made message 1 exceed the 90 s limit, so no wall and no sheet. This run does not show a full plan-wall-handout pass on Gemini free. A faster provider (Otari) or a longer per-message limit is needed; Otari has not been tested here.

@@ -68,7 +68,7 @@ export const SYNONYMS = {
   myth: "mythology god goddess hero zeus apollo athena venus dragon angel saint legend",
   religion: "christ madonna saint angel buddha church temple altar crucifixion prayer bible monk",
   trade: "market merchant ship harbor harbour port shop money coin trade craft workers street",
-  night: "moon moonlight nocturne star stars evening dusk lantern dark candle lamp",
+  night: "moon moonlight nocturne star stars evening dusk lantern dark candle",
   flowers: "flower lily lilies rose garden bouquet blossom iris poppy peony sunflower orchid",
   city: "street building bridge tower town urban square cathedral view houses paris venice london",
   music: "musician singer violin guitar piano flute concert dance lute orchestra drum instrument",
@@ -81,7 +81,7 @@ export const SYNONYMS = {
   women: "woman girl lady mother queen goddess portrait",
   mythology: "god goddess hero zeus apollo athena venus dragon legend",
 };
-const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot".split(" "));
+const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot pendant brooch amulet lamp ring".split(" "));
 const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
 const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
 const stem = (w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
@@ -107,7 +107,9 @@ export function themeScore(r, { terms, extra }) {
   if (!asksObject) {
     // "water jar": the theme word only names a utensil, so the work does not depict it.
     if (terms.some((t) => title.some((w, i) => (w === t || stem(w) === stem(t)) && UTENSIL.has(stem(title[i + 1] || ""))))) score -= 6;
-    score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
+    // Theme word only in the title (no tag or description mention): a literal hit, probably not a depiction.
+    if (terms.some((t) => has(title, t)) && !terms.some((t) => has(tags, t) || has(rest, t))) score -= 3;
+    if (score > 0) score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
   }
   return score;
 }

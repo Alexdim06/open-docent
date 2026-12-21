@@ -72,7 +72,7 @@ function renderResult() {
   $("#flow-wall").innerHTML = ws.map((w) => {
     const r = App.page.record(w.id);
     const alt = `${r.title}, ${r.artist && r.artist !== "Unknown" ? `by ${r.artist}, ` : ""}${r.date}`;
-    return `<li class="fw-${esc(r.node)}" data-id="${esc(w.id)}" data-node="${esc(r.node)}"><img src="${esc(r.image)}" alt="${esc(alt)}" decoding="async" onerror="this.parentNode.classList.add('noimg');this.parentNode.textContent=this.alt"></li>`;
+    return `<li class="fw-${esc(r.node)}" data-id="${esc(w.id)}" data-node="${esc(r.node)}"><img src="${esc(r.image)}" alt="${esc(alt)}" width="400" height="500" decoding="async" onerror="this.parentNode.classList.add('noimg');this.parentNode.textContent=this.alt"></li>`;
   }).join("");
   const fresh = $$("#flow-wall li").filter((li) => !shown.has(li.dataset.id));
   shown.clear();

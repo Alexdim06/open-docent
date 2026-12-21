@@ -15,6 +15,7 @@ research/
 qa/*
 !qa/QA-REPORT*.md
 !qa/REAL-MODEL-TEST.md
+!qa/real-run-shots/
 !qa/KNOWN-ISSUES.md
 !qa/starter_wall_mix.mjs
 submission/

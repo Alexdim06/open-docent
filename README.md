@@ -128,7 +128,7 @@ The three nodes in this project are built with exactly this command.
 ## Zero-cost design
 
 - **No server.** Static hosting only (Cloudflare Workers static assets, Netlify, GitHub Pages or any web server).
-- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so a paid key or Otari credits is recommended, but Otari has not been tested here; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
+- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so a paid key or Otari credits is recommended, but Otari has not been tested here; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The site's default router and model are the organizers' Otari default (`alibaba/qwen3.8-flash`, set in `src/docent/open_docent.hocon`). Visitors bring their own key and choose the provider in "Connect AI" (Otari, Gemini free, Groq free, OpenRouter); no key is shipped with the site, and the no-key local mode always works. Gemini and Groq are options, not defaults. The host pays nothing for AI.
 - **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
 - No accounts, no tracking, no API keys in any tracked file of this repository.
 

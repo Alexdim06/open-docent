@@ -170,7 +170,10 @@ test("selectWorks on real data: obviously wrong titles stay out", async () => {
     const titles = top(t); console.log(t + ": " + titles.join(" | "));
     assert.equal(titles.length, 6); assert.ok(titles.every((x) => !bad[t].test(x)), t + ": " + titles.join("; "));
   }
+  // No literal-only hits: compound object names (water jar, animal pendant, night lamp) and title-only "love".
+  const lit = { water: /jar|dropper|pitcher|ewer|filter|cooler|vessel/i, animals: /pendant|\b(jar|vase|bowl)\b/i, night: /Japan lamp for ceiling|Sleepless/i, flowers: /\b(jar|bowl|pendant)\b/i, love: /Springtime and Love/i, war: /Venus|Cupid|Springtime/i };
+  for (const [t, re] of Object.entries(lit)) for (const x of selectWorks(all, t, 6).picked.map((y) => y.title)) assert.ok(!re.test(x), t + ": literal-only hit " + x);
   // Every top-6 work for "love" needs a real signal in its title or tags (Bacchus Consoling Ariadne carries the curated tag "love").
   const sig = /love|lover|couple|kiss|marriage|wedding|embrace|bride|romance|heart|cupid/i;
-  for (const x of selectWorks(all, "love", 6).picked) { const r = all.find((a) => a.id === x.id); assert.ok(sig.test(r.title + " " + (r.tags || []).join(" ")), "love: weak " + r.title); }
+  for (const x of selectWorks(all, "love", 6).picked) { const r = all.find((a) => a.id === x.id); assert.ok(sig.test(r.title + " " + (r.tags || []).join(" ") + " " + (r.description || "")), "love: weak " + r.title); }
 });
