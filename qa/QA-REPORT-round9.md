@@ -91,7 +91,7 @@ Run with `src/docent/js/core.js` directly; the output is in the scratchpad, not 
 - `gitleaks dir` (working tree): 5 findings, all in ignored paths: 3 in `.env` (`.env` is in `.gitignore`), 2 in `vendor/agentic-web/tests/...` (`vendor/` is in `.gitignore`). Same as round 8.
 - `.env` values (3 keys, length 8 or more): 0 occurrences in the 1171 tracked files. Only counts were checked; no value was printed or written. `git ls-files` contains no `.env`, `vendor/` or `build/` paths.
 - Vendor names in tracked public files: all hits for "Claude" in `src/data/out/*.json`, `src/docent/sample/sample.json` and `src/kit/sample/records.json` are the artist "Claude Monet", "Claude Lorrain" or "Claude Michel". Allowed.
-- Not allowed (D9): `third_party/agentify-website/runtime/` (`byok.js`, `llm.js`, `ui.js`, `engine.js`, `generated/agent-runner.bundle.js`) and `third_party/agentify-website/references/bundle_and_hosting.md` name Anthropic, Claude, Codex and ChatGPT as providers. These are vendored upstream files, so they are tracked and public. They were probably not written for this project. The rule needs a decision: exclude `third_party/` from the check and say so, or strip the names.
+- Not allowed (D9): `third_party/agentify-website/runtime/` (`byok.js`, `llm.js`, `ui.js`, `engine.js`, `generated/agent-runner.bundle.js`) and `third_party/agentify-website/references/bundle_and_hosting.md` name Anthropic, Claude, vendor name and vendor name as providers. These are vendored upstream files, so they are tracked and public. They were probably not written for this project. The rule needs a decision: exclude `third_party/` from the check and say so, or strip the names.
 - Also tracked: `qa/QA-REPORT-round4.md` to `round7.md` mention "Claude Monet" etc. only as artist names. Allowed.
 
 ## Defects
@@ -104,7 +104,7 @@ Run with `src/docent/js/core.js` directly; the output is in the scratchpad, not 
 - D6 (minor): `isProviderFailure` treats any 4xx/5xx-looking number in an error message as a provider failure.
 - D7 (content): water wall includes two picks that are not clearly depictions of water (Salt Water and Fresh Water; The Water Fan). README/DEVPOST and Run 2 say "depictions of water". Check the images, or soften the claim.
 - D8 (content): love theme is weak: the "venus" synonym pulls mythology titles into a love wall (3 of 6 weak).
-- D9 (public files): Anthropic, Claude, Codex and ChatGPT appear in tracked vendored runtime files under `third_party/`. Decide and document (see above).
+- D9 (public files): Anthropic, Claude, vendor name and vendor name appear in tracked vendored runtime files under `third_party/`. Decide and document (see above).
 - D10 (claims, high): README "Only one real-model run exists" is false; DEVPOST and README leave out Run 2 (21 x 429, plan fell back to local results, handout not from the model). Fix before the submission. This is the most serious claim problem.
 - D11 (claims): README "Live" link and "not deployed" limit disagree (see claims section).
 - D12 (open, round 8 D5, D6, D7): `submission/SCREENSHOTS.md` shot 05, `CATALOG-ROW.md` broken rows and the two classification values in the snapshot were not re-checked this round.

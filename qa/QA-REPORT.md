@@ -45,7 +45,7 @@ Verified as true:
 
 **MINOR (action needed, needs manager approval, carried over)**
 - M2. The live Docent is older than the repo. GET-only read: the live `js/docent.js` and `site.js` contain no `selectWorks`, `shouldReplan` or `hardenFetch`. Repo commits `91c1502` and `77e2379` (and later) are not live. This is disclosed in README, DEVPOST, DEPLOY and CHECKLIST, and the judge-facing text describes repo behaviour. Before submitting, redeploy Docent (after approval), then re-run `scripts/postdeploy.sh`. The disclosure is accurate, so this is not new.
-- M3. Five tracked files under `third_party/agentify-website/runtime/` and `references/` name Anthropic, Claude, Codex or ChatGPT. They are unmodified upstream Apache-2.0 code, not our own files, so the rule is not clearly broken. The decision left open in round 9 (D9) is still open. Decide and document it.
+- M3. Five tracked files under `third_party/agentify-website/runtime/` and `references/` name Anthropic, Claude, vendor name or vendor name. They are unmodified upstream Apache-2.0 code, not our own files, so the rule is not clearly broken. The decision left open in round 9 (D9) is still open. Decide and document it.
 
 **Notes (no action)**
 - The local conformance runs read the check's key file but used `--scripted-only`; the model requests were intercepted by the check's own script. No real model call was made.
