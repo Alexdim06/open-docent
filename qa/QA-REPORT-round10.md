@@ -32,7 +32,7 @@ Walk-through screenshot and video files: `qa/local/walk.mjs` writes to `docs/scr
 - `gitleaks git` (full history, `--no-banner`): 0 findings.
 - `gitleaks dir` (working tree): 5 findings, all in ignored paths: 3 in `.env` (git-ignored, never tracked), 2 in `vendor/agentic-web/tests/...` (`vendor/` is git-ignored). None in `build/`.
 - `.env` values: 3 keys (`GROQ_API_KEY`, `CONFORMANCE_GROQ_API_KEY`, `GEMINI_API_KEY`), values of length 8 or more checked against the 1173 tracked files: 0 occurrences. `.env` is not in `git ls-files`.
-- Vendor and brand names in tracked files outside `third_party/` and `vendor/`: the only hits for Claude, Anthropic, vendor name or vendor name are artist names ("Claude Monet", "Claude Lorrain") in `src/data/out/*.json`, `src/docent/sample/sample.json`, `src/kit/sample/records.json` and in `qa/QA-REPORT-round4/5/7.md`. Allowed. The "Anthropic" provider link seen on the page comes from the vendored runtime under `third_party/`, which is excepted.
+- Vendor and brand names in tracked files outside `third_party/` and `vendor/`: the only hits for Claude, a provider, vendor name or vendor name are artist names ("Claude Monet", "Claude Lorrain") in `src/data/out/*.json`, `src/docent/sample/sample.json`, `src/kit/sample/records.json` and in `qa/QA-REPORT-round4/5/7.md`. Allowed. The "a provider" provider link seen on the page comes from the vendored runtime under `third_party/`, which is excepted.
 - `third_party/agentify-website`: the runtime files match the vendored upstream copy. Only `LICENSE` and `UPSTREAM.txt` differ, and those are our own additions.
 
 ## Live URLs (GET only, no model call)
