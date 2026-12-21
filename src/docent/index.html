@@ -8,6 +8,7 @@
   <title>Open Docent · plan a lesson from three open museum collections</title>
   <meta name="description" content="Describe a lesson or museum visit. Open Docent builds a cross-museum virtual exhibition and a printable class handout from open-access (CC0) collections.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="stylesheet" href="styles.css">
   <!--og-->
@@ -40,10 +41,10 @@
             <button type="submit" id="plan-go" class="primary big">Plan an exhibition</button>
           </div>
           <ul class="chips topics" id="topics" aria-label="Or start from a topic">
-            <li><button type="button" data-topic="water" data-prompt="Water in art for 12-year-olds" aria-pressed="true">Water</button></li>
-            <li><button type="button" data-topic="animals" data-prompt="Animals in art for 12-year-olds" aria-pressed="false">Animals</button></li>
-            <li><button type="button" data-topic="night" data-prompt="Night in art for 12-year-olds" aria-pressed="false">Night</button></li>
-            <li><button type="button" data-topic="flowers" data-prompt="Flowers in art for 12-year-olds" aria-pressed="false">Flowers</button></li>
+            <li><button type="button" data-topic="water" data-prompt="Water in art for 12-year-olds" aria-pressed="true"><img class="ico" src="assets/icon-water.webp" alt="" width="20" height="20">Water</button></li>
+            <li><button type="button" data-topic="animals" data-prompt="Animals in art for 12-year-olds" aria-pressed="false"><img class="ico" src="assets/icon-animals.webp" alt="" width="20" height="20">Animals</button></li>
+            <li><button type="button" data-topic="night" data-prompt="Night in art for 12-year-olds" aria-pressed="false"><img class="ico" src="assets/icon-night.webp" alt="" width="20" height="20">Night</button></li>
+            <li><button type="button" data-topic="flowers" data-prompt="Flowers in art for 12-year-olds" aria-pressed="false"><img class="ico" src="assets/icon-flowers.webp" alt="" width="20" height="20">Flowers</button></li>
           </ul>
         </form>
         <p id="plan-note" class="plan-note" role="status"></p>
@@ -63,10 +64,10 @@
           <g class="glyph" data-node="aic" transform="translate(300 84)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
           <g class="glyph" data-node="cma" transform="translate(320 160)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
           <g class="glyph" data-node="met" transform="translate(300 236)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
-          <g class="node docent" data-state="idle" transform="translate(100 160)"><circle class="ring" r="48"/><circle class="disc" r="44"/><text class="abbr" y="-2">Docent</text><text class="sub" y="16">agent</text></g>
-          <g class="node" data-node="aic" data-state="idle" transform="translate(540 56)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">Chicago</text><text class="sub" y="16"></text><text class="ini" y="7">AIC</text></g>
-          <g class="node" data-node="cma" data-state="idle" transform="translate(540 160)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">Cleveland</text><text class="sub" y="16"></text><text class="ini" y="7">CMA</text></g>
-          <g class="node" data-node="met" data-state="idle" transform="translate(540 264)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">The Met</text><text class="sub" y="16"></text><text class="ini" y="7">MET</text></g>
+          <g class="node docent" data-state="idle" transform="translate(100 160)"><circle class="ring" r="48"/><circle class="disc" r="44"/><text class="abbr" y="-2">Docent</text><text class="sub" y="16">agent</text><text class="ini" y="8">D</text></g>
+          <g class="node" data-node="aic" data-state="idle" transform="translate(540 56)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" href="assets/emblem-aic.webp" width="30" height="30" x="-15" y="-35" alt=""/><text class="abbr" y="-2">Chicago</text><text class="sub" y="16"></text><text class="ini" y="7">AIC</text></g>
+          <g class="node" data-node="cma" data-state="idle" transform="translate(540 160)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" href="assets/emblem-cma.webp" width="30" height="30" x="-15" y="-35" alt=""/><text class="abbr" y="-2">Cleveland</text><text class="sub" y="16"></text><text class="ini" y="7">CMA</text></g>
+          <g class="node" data-node="met" data-state="idle" transform="translate(540 264)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" href="assets/emblem-met.webp" width="30" height="30" x="-15" y="-35" alt=""/><text class="abbr" y="-2">The Met</text><text class="sub" y="16"></text><text class="ini" y="7">MET</text></g>
         </svg>
         <figcaption>
           <p id="flow-status" class="flow-status" role="status" aria-live="polite">Waiting for a topic.</p>
@@ -128,7 +129,9 @@
           <button type="button" id="publish" class="primary">Publish link…</button>
         </div>
         <div id="wall-empty" class="empty">
+          <svg class="empty-art" viewBox="0 0 160 90" width="160" height="90" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="16" width="34" height="48"/><rect x="58" y="26" width="46" height="30"/><rect x="114" y="12" width="32" height="40"/><path d="M6 78h148" stroke-linecap="round"/></g><g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="20" y="22" width="22" height="36" stroke-dasharray="3 3"/></g></svg>
           <p><strong>Nothing hangs here yet.</strong> Ask the docent, pick an example above, or add works from <a href="#finder">Find works</a>. Drag cards or use the arrows to change the route.</p>
+          <p><a class="button primary" href="#plan">Plan an exhibition</a></p>
         </div>
         <ol id="wall-grid" class="wall-grid" aria-label="Works on the wall, in route order"></ol>
         <div id="published" class="published" hidden></div>
@@ -179,11 +182,11 @@
 
   <section id="shared" class="shared" hidden aria-live="polite"></section>
 
+  <div id="toast" class="toast" role="status" hidden></div>
+
   <footer class="site-foot">
     <p>Open Docent · an open agentic website for the Open Agentic Web Challenge. Data: museum open-access programmes (CC0 / public domain), via unofficial nodes. Runtime: nsdeploy (Apache-2.0).</p>
   </footer>
-
-  <div id="toast" class="toast" role="status" hidden></div>
 
   <dialog id="publish-dialog" class="assistant-review" aria-labelledby="publish-dialog-title">
     <form method="dialog">

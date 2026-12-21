@@ -16,7 +16,7 @@ const exists = (p) => access(p).then(() => true, () => false);
 
 const LOCAL = JSON.parse(await readFile(join(HERE, "origins.json"), "utf8"));
 const origins = { ...LOCAL, ...JSON.parse(await readFile(resolve(arg("--origins", join(HERE, "origins.json"))), "utf8")) };
-for (const k of ["aic", "cma", "met"]) {
+for (const k of ["aic", "cma", "met", "docent"]) {
   const u = new URL(origins[k]);
   if (u.origin !== origins[k].replace(/\/$/, "")) throw new Error(`origins.${k} must be a bare origin such as https://aic.example.org, got ${origins[k]}`);
   origins[k] = u.origin;
@@ -45,15 +45,18 @@ for (const r of records) {
 await writeFile(join(OUT, "data/collection.json"), JSON.stringify(records));
 if (await exists(join(dataDir, "img"))) await cp(join(dataDir, "img"), join(OUT, "img"), { recursive: true });
 
-// Optional art: research/assets/ -> assets/ with a manifest the page reads. No files, no change.
-const ART = join(ROOT, "research/assets");
-const art = (await exists(ART)) ? (await readdir(ART)).filter((f) => /\.(png|webp|jpe?g|svg)$/i.test(f)) : [];
-await mkdir(join(OUT, "assets"), { recursive: true });
-for (const f of art) await cp(join(ART, f), join(OUT, "assets", f));
-await writeFile(join(OUT, "assets/manifest.json"), JSON.stringify({ files: art }));
-const og = art.find((f) => /^og\./i.test(f));
+// Web-optimised art (assets-src/, tracked): copied as-is. Missing files change nothing.
+const ART = join(HERE, "assets-src");
+if (await exists(ART)) await cp(ART, join(OUT, "assets"), { recursive: true });
+const ogFile = (await exists(join(OUT, "assets/og.jpg"))) ? "og.jpg" : null;
 const page = await readFile(join(OUT, "index.html"), "utf8");
-await writeFile(join(OUT, "index.html"), page.replace("<!--og-->", og ? `<meta property="og:image" content="assets/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""));
+const ogImg = `${origins.docent}/assets/${ogFile}`;
+await writeFile(join(OUT, "index.html"), page.replace("<!--og-->", [
+  `<meta property="og:type" content="website">`, `<meta property="og:title" content="Open Docent">`,
+  `<meta property="og:description" content="Plan a lesson or museum visit across three open museum collections.">`,
+  `<meta property="og:url" content="${origins.docent}/">`,
+  ...(ogFile ? [`<meta property="og:image" content="${ogImg}">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`, `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${ogImg}">`] : [`<meta name="twitter:card" content="summary">`]),
+].join("\n  ")));
 
 // Cloudflare Pages headers, as the Collection Nodes use: CORS on the public agent files.
 const cors = ["/agent-manifest.json", "/open_docent.network.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];

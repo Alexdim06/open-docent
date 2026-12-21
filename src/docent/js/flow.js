@@ -145,22 +145,6 @@ function watchConsent() {
   }).observe(msgs, { childList: true, subtree: true });
 }
 
-/** Optional art from assets/ (manifest written by the build). Missing files change nothing. */
-async function assets() {
-  let files = [];
-  try { files = (await (await fetch(new URL("../assets/manifest.json", import.meta.url))).json()).files || []; } catch { return; }
-  const url = (base) => { const f = files.find((x) => x.replace(/\.\w+$/, "") === base); return f ? new URL("../assets/" + f, import.meta.url).href : null; };
-  const css = (k, v) => { if (v) document.documentElement.style.setProperty(k, `url("${v}")`); };
-  css("--asset-hero", url("hero")); css("--asset-grain", url("grain")); css("--asset-empty", url("empty-state"));
-  for (const n of ORDER) { const u = url(`emblem-${n}`), im = $(`.node[data-node="${n}"] .emblem`); if (u && im) im.setAttribute("href", u); }
-  for (const el of $$(".ico[data-icon]")) { const u = url(`icon-${el.dataset.icon}`); if (u) { el.style.backgroundImage = `url("${u}")`; el.classList.add("has"); } }
-  const fav = url("icon");
-  if (fav) {
-    $$('link[rel="icon"]').forEach((l) => l.replaceWith());
-    document.head.insertAdjacentHTML("beforeend", `<link rel="icon" type="image/png" href="${fav}">`);
-  }
-}
-
 function theme() {
   const btn = $("#theme-toggle");
   const cur = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -203,7 +187,6 @@ function aiDialog() {
 export function initFlow(h) {
   hooks = h;
   theme();
-  assets();
   watchConsent();
   syncMode();
   aiDialog();

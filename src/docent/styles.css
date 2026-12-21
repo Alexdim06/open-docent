@@ -232,14 +232,14 @@ body > dialog button { margin-right: 8px; }
 .plan-form button { white-space: nowrap; }
 
 /* ---- Landing: the hero is always a dark gallery (it re-declares the dark tokens above). ---- */
-body { background: var(--paper) var(--asset-grain, none); }
+body { background: var(--paper); }
 .hero { position: relative; isolation: isolate; overflow: hidden; margin: clamp(12px, 2vw, 28px) 0 0; padding: clamp(22px, 5vw, 64px);
   border-radius: 24px; color: var(--ink); display: grid; gap: clamp(20px, 3vw, 40px); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
-  var(--asset-hero, none) center / cover,
+  url("assets/hero-1600.webp") center / cover,
   radial-gradient(60% 90% at 85% 0%, rgba(232, 160, 138, .20), transparent 60%),
   radial-gradient(50% 70% at 0% 100%, rgba(127, 187, 224, .13), transparent 60%), #0f0c0a; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 12, 10, .88), rgba(15, 12, 10, .45)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 12, 10, .88), rgba(15, 12, 10, .6)); }
 .hero-copy { min-width: 0; }
 .hero h1 { font-size: var(--step-hero); letter-spacing: -.02em; text-wrap: balance; margin: 0 0 .25em; }
 .hero .lede { font-size: clamp(1.05rem, 1vw + .9rem, 1.3rem); color: var(--muted); max-width: 34em; margin: 0; }
@@ -252,8 +252,7 @@ body { background: var(--paper) var(--asset-grain, none); }
 .chips button { font-weight: 600; background: color-mix(in srgb, var(--card) 70%, transparent); border-color: var(--line); display: inline-flex; align-items: center; gap: .5em; }
 .chips button:hover:not(:disabled) { border-color: var(--accent); background: var(--card); }
 .chips button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.ico { width: 1.25em; height: 1.25em; border-radius: 50%; border: 1.5px solid currentColor; opacity: .7; background: center / contain no-repeat; flex: none; }
-.ico.has { border: 0; opacity: 1; }
+.ico { width: 1.25em; height: 1.25em; flex: none; }   /* light line icons: chips sit in the always-dark hero */
 .plan-form { display: flex; gap: 10px; margin: 10px 0 0; background: color-mix(in srgb, var(--card) 80%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
 .plan-form textarea { border: 0; resize: none; font: 1.1rem/1.4 var(--serif); padding: 8px 10px; background: transparent; }
 .plan-form textarea:focus-visible { outline: none; }
@@ -281,7 +280,8 @@ body { background: var(--paper) var(--asset-grain, none); }
 .node[data-state="done"] .disc { stroke: var(--c); stroke-width: 3; fill: color-mix(in srgb, var(--c) 22%, var(--card)); }
 .node[data-state="none"] { opacity: .55; }
 @keyframes pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
-image.emblem:not([href]) { display: none; }
+.node .abbr, .node .sub { transform: translateY(8px); }
+.node.docent .abbr, .node.docent .sub { transform: none; }
 .glyph { opacity: 0; transform-box: fill-box; transition: opacity var(--dur-2) var(--ease); pointer-events: none; }
 .glyph rect { fill: var(--consent); stroke: var(--accent); stroke-width: 1.5; }
 .glyph path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; }
@@ -317,12 +317,11 @@ image.emblem:not([href]) { display: none; }
 .flow-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
 .hero .sources { grid-column: 1 / -1; margin: 0; }
 
-#wall-empty { background: var(--asset-empty, none) center top 14px / 140px no-repeat; }
-#wall-empty:not([style]) { padding-top: 28px; }
+.empty-art { display: block; margin: 0 auto 10px; color: var(--muted); max-width: 100%; height: auto; }
 .topbar nav { align-items: center; }
 #theme-toggle { margin-left: 4px; }
 
-@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .flow-result { grid-template-columns: 1fr; } .hero::after { background: rgba(15, 12, 10, .72); } }
+@media (max-width: 900px) { .hero::before { background-image: url("assets/hero-800.webp"), radial-gradient(60% 90% at 85% 0%, rgba(232, 160, 138, .20), transparent 60%); } .hero { grid-template-columns: 1fr; } .flow-result { grid-template-columns: 1fr; } .hero::after { background: rgba(15, 12, 10, .72); } }
 @media (max-width: 640px) { .hero { border-radius: 16px; } .chips button { padding: .45em .9em; } .big { width: 100%; text-align: center; } .net-legend { font-size: .8rem; } }
 @media (prefers-reduced-motion: reduce) {
   .big, .edge, .node .ring, .glyph, .glyph path, .reveal .flow-wall li, .reveal .flow-handout { animation: none !important; }
@@ -390,4 +389,10 @@ image.emblem:not([href]) { display: none; }
   .card-actions button, button.small { padding: 0 .9em; }
   .toast { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); padding: 2px 6px 2px 14px; font-size: .9rem; }
   .toast button { min-height: 44px; min-width: 44px; }
+}
+.toast[hidden] { display: none; }
+.node.docent .ini { fill: var(--accent); font: 700 28px var(--serif); }
+@media (max-width: 640px) {
+  /* The toast docks over the top bar, never over the wall. */
+  .toast { top: 0; bottom: auto; left: 0; right: 0; transform: none; max-width: none; min-height: 56px; border-radius: 0; justify-content: space-between; box-shadow: none; }
 }
