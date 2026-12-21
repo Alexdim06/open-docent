@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Replaces the https://TODO-<aic|cma|met|docent>.pages.dev placeholders in README.md and submission/*.md.
+// Replaces the https://TODO-<aic|cma|met|docent>.example placeholders in README.md and submission/*.md.
 //   node scripts/fill_urls.mjs [prod.json] [--root dir]
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -13,7 +13,7 @@ let n = 0;
 for (const f of files) {
   const p = join(root, f);
   const s = readFileSync(p, "utf8");
-  const t = s.replace(/https:\/\/TODO-(aic|cma|met|docent)\.pages\.dev/g, (_, k) => { n++; return new URL(prod[k]).origin; });
+  const t = s.replace(/https:\/\/TODO-(aic|cma|met|docent)\.example/g, (_, k) => { n++; return new URL(prod[k]).origin; });
   if (t !== s) writeFileSync(p, t);
 }
 console.log(`fill_urls: ${n} placeholder(s) replaced.`);

@@ -1,6 +1,6 @@
 # Deploy to Cloudflare Workers static assets (4 separate Workers)
 
-The live sites run as Workers with static assets at `*.workers.dev` (`wrangler pages deploy` delegates to Workers). Each node must be its own Worker, so it has its own origin (that is what makes the browser ask for consent).
+The live sites run as Workers with static assets at `*.workers.dev` (deployed with `wrangler deploy --assets`; nothing here uses Pages or `*.pages.dev`). Each node must be its own Worker, so it has its own origin (that is what makes the browser ask for consent).
 
 ## 1. Build
 ```shell
@@ -18,7 +18,7 @@ Create one Worker per row (dashboard: Workers & Pages > Create, upload static as
 | open-docent-met | `build/met` |
 
 Origins will be `https://<project>.<account>.workers.dev`. Each folder already holds its `_headers` file (CORS `*` and `application/json` on `agent-manifest.json`, `<net>.network.json`, `links.json`, `agent-mcp.json` and `/.well-known/*.json`). No build command, no output setting.
-(CLI alternative: `npx wrangler pages deploy build/aic --project-name open-docent-aic`, same for the others.)
+(CLI alternative: `npx wrangler deploy --assets build/aic --name open-docent-aic --compatibility-date 2026-12-16`, same for the others.)
 
 ## 3. Build Docent with the real origins
 ```shell
@@ -47,9 +47,13 @@ Also check by hand:
 ## One-step version (after approval)
 ```shell
 cp scripts/prod.example.json prod.json       # edit project names and the 4 live URLs
-scripts/deploy.sh                            # dry run: temp build, local tests, prints the 4 wrangler commands
+scripts/deploy.sh                            # dry run: temp build, local tests, prints the 4 `wrangler deploy` commands
 scripts/deploy.sh --go                       # rebuilds build/ with --origins, runs npm test, runs the 4 deploys
 scripts/postdeploy.sh                        # check_site on 4 URLs + check_partner from Docent -> qa/live-check.txt
-node scripts/fill_urls.mjs                   # replaces https://TODO-<aic|cma|met|docent>.pages.dev in README.md and submission/*.md
+node scripts/fill_urls.mjs                   # replaces https://TODO-<aic|cma|met|docent>.example in README.md and submission/*.md
 ```
 The README live links sit in one block between `LIVE-URLS:START` and `LIVE-URLS:END`.
+
+## Deploy notes
+- Last deployed commit: `cc59b17`. The live version may be behind the repo until the next deploy.
+- Live conformance was last run 2026-12-21 (`qa/live-check.txt`, PASS on all 4 URLs) on that older deploy. Re-run `scripts/postdeploy.sh` after the next deploy.

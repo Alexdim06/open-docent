@@ -11,7 +11,7 @@ Model: `gemini-2.5-flash` returns 404 ("no longer available to new users"); `gem
 | Message 2 (handout), wall-clock | about 24 s to a chat answer |
 | 429 responses | 5 (free-tier rate limit), plus 3 x 503 |
 | Nodes contacted | all three (Chicago, Cleveland, Met); three consent cards, each approved |
-| Wall | 6 works, 2 per museum, each with museum page link and license (CC0 / Public Domain); on topic ("water" in the title) but literal: water jars and a water dropper rather than depictions of water |
+| Wall | 6 works, 2 per museum, each with museum page link and license (CC0 / Public Domain); on topic ("water" in the title) but literal: water jars and a water dropper rather than depictions of water (not checked image by image) |
 | Handout | Not produced as a sheet. "Handout Writer could not complete" after throttled calls; the chat gave a plain summary of the works. Message 1 also ended with "AI unavailable, showing local results" (the planner fell back to the bundled copy for the last step). |
 
 Conclusion: the flow reaches all three nodes and fills the wall within 90 s on the free tier, but the free Gemini tier throttles (429/503) a full multi-agent run, so the final steps (handout) can fall back. No code change was made: the failures were provider throttling, and the call budget did not allow a second run. A paid key or Otari credits is recommended for a reliable run.
@@ -27,7 +27,7 @@ Same setup: local proxy with a 40-call cap, fresh Playwright context, model `gem
 | Message 1 (plan), time | 45.8 s, ended with "AI unavailable, showing local results" |
 | Message 2 (handout), time | 4.1 s, same note |
 | Nodes contacted | All three consent cards shown and approved (Chicago, Cleveland, The Met). Node replies were not used: the model step after them was throttled, so I cannot say if the nodes answered usefully. |
-| Wall (from the local planner) | Water Lily Pond (Chicago), Water Village (Cleveland), Salt Water and Fresh Water (The Met), The Water Fan (Chicago), Sea View, Calm Weather (Chicago), In the Sea (Chicago). Depictions of water, no water jars; 3 museums, 6 different artists. Chicago has 4 of 6 because the others had fewer matches. |
+| Wall (from the local planner) | Water Lily Pond (Chicago), Water Village (Cleveland), Salt Water and Fresh Water (The Met), The Water Fan (Chicago), Sea View, Calm Weather (Chicago), In the Sea (Chicago). Titles are about water; picks not checked image by image; 3 museums, 6 different artists. Chicago has 4 of 6 because the others had fewer matches. |
 | Handout | Produced on the page for all 6 works, by the local builder (the writer agent could not run). One defect seen: the local fallback overwrote the brief with the theme "the wall" (the handout intro read "an exhibition on the wall"). Fixed afterwards in `site.js` (a handout message no longer re-plans); that fix was not re-run live because the call cap was used. |
 
 Conclusion: the handout is now always produced and the wall is on topic, but this run did not show the model path working end to end: the free tier throttled it from the second step on. Not shown: a successful model-written handout, or the model choosing the final picks from the node replies. Unit tests (7/7), `starter_wall_mix` (16/16), and Stage 1 conformance (`--local-site --scripted-only`, PASS) were re-run after the fix.

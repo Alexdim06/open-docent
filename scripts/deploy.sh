@@ -1,6 +1,6 @@
 #!/bin/sh
 # One-step deploy after approval. Usage: scripts/deploy.sh [prod.json] [--go]
-# Rebuilds with the prod origins, runs the local checks, prints the 4 wrangler commands.
+# Rebuilds with the prod origins, runs the local checks, prints the 4 `wrangler deploy` commands (Workers static assets, *.workers.dev).
 # Without --go: Docent is built into a temp dir, build/ is not touched, nothing is deployed.
 set -eu
 cd "$(dirname "$0")/.."
@@ -18,7 +18,7 @@ else
 fi
 npm test
 for n in aic cma met docent; do
-  CMD="npx wrangler pages deploy build/$n --project-name $(proj $n)"
+  CMD="npx wrangler deploy --assets build/$n --name $(proj $n) --compatibility-date 2026-12-16"
   if [ "$GO" = 1 ]; then echo "+ $CMD"; $CMD; else echo "$CMD"; fi
 done
 [ "$GO" = 1 ] || echo "(printed only; add --go to run)"

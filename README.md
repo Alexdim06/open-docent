@@ -128,9 +128,9 @@ The three nodes in this project are built with exactly this command.
 ## Zero-cost design
 
 - **No server.** Static hosting only (Cloudflare Workers static assets, Netlify, GitHub Pages or any web server).
-- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier, 8000 tokens a minute: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so Otari credits are the safest choice; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
+- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so a paid key or Otari credits is recommended, but Otari has not been tested here; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The default model setting is `alibaba/qwen3.8-flash` on Otari. The host pays nothing for AI.
 - **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
-- No accounts, no tracking, no API keys in any file of this repository.
+- No accounts, no tracking, no API keys in any tracked file of this repository.
 
 ## Run locally
 
@@ -191,18 +191,18 @@ Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): three real run
 
 Honest limits:
 
-- Three real-model runs exist, all on a free tier, and none completed plan plus model-written handout (throttling in Runs 1 and 2, a call cap in Run 3). The fallback is verified; a reliable full model flow is not shown. Otari credits are the safest choice.
+- Three real-model runs exist, all on a free tier, and none completed plan plus model-written handout (throttling in Runs 1 and 2, a call cap in Run 3). The fallback is verified; a reliable full model flow is not shown. Otari is recommended but not yet tested here.
 - Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
-- The four sites are live at the workers.dev URLs above, but the live version is one deploy behind this repo: newer commits are not deployed yet, and conformance was checked on local servers only, not on the live HTTPS URLs.
+- The four sites are live at the workers.dev URLs above, but the live version may be behind this repo until the next deploy. Stage 1 conformance (`check_site.mjs`) passed on all four live workers.dev URLs on 2026-12-21 (10:46Z, `qa/live-check.txt`), but that run was on an older deploy than this repo; it will be re-run after the next deploy.
 - Token cost and the 90 s limit for a full flow are not measured.
 
 ## Data sources and licenses
 
 | Museum | Data | Images |
 |---|---|---|
-| Art Institute of Chicago | Public Domain, except descriptions: CC BY 4.0 | Public domain only |
-| The Cleveland Museum of Art | CC0 | CC0 only |
-| The Metropolitan Museum of Art | CC0 | Public domain only |
+| Art Institute of Chicago | Public Domain, except descriptions: CC BY 4.0 | Per-record license only (no separate image-license field; unverified) |
+| The Cleveland Museum of Art | CC0 | Per-record license only (no separate image-license field; unverified) |
+| The Metropolitan Museum of Art | CC0 | Per-record license only (no separate image-license field; unverified) |
 
 - AIC descriptions are credited in each record: "Description: Art Institute of Chicago, CC BY 4.0". Wherever an AIC description is shown, the credit is shown.
 - Images are thumbnails (at most 600 px) of CC0 or public-domain works, each linked to the museum's own page.
@@ -241,9 +241,9 @@ build/           generated, git-ignored
 
 ## How this meets the judging criteria
 
-**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); conformance was run on local servers, not on the live URLs (which are one deploy behind the repo); the `--scripted-only` check skips the real model request.
+**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); local conformance passed on the current repo; Stage 1 passed on all four live workers.dev URLs on 2026-12-21 (10:46Z, `qa/live-check.txt`), but that run was on an older deploy than this repo; it will be re-run after the next deploy. The live sites may be behind the repo until then; the `--scripted-only` check skips the real model request.
 
-**Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (`qa/local/a11y-byok.mjs`, QA reports). Weak: no test with real teachers or screen-reader users; the a11y checks are automated only.
+**Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (automated scripts, see QA reports). Weak: no test with real teachers or screen-reader users; the a11y checks are automated only.
 
 **Potential Impact.** Teachers get a cross-museum lesson wall and a class handout in one request, from open-access works only (CC0 or public domain), with the class's private details kept out of model requests. The Collection Node Kit lets any museum or archive with an open data file publish its own node, so the pattern is reusable beyond these three museums. Weak: impact is argued, not measured; there are no users yet, and the nodes are unofficial copies, not run by the museums.
 
