@@ -170,4 +170,7 @@ test("selectWorks on real data: obviously wrong titles stay out", async () => {
     const titles = top(t); console.log(t + ": " + titles.join(" | "));
     assert.equal(titles.length, 6); assert.ok(titles.every((x) => !bad[t].test(x)), t + ": " + titles.join("; "));
   }
+  // Every top-6 work for "love" needs a real signal in its title or tags (Bacchus Consoling Ariadne carries the curated tag "love").
+  const sig = /love|lover|couple|kiss|marriage|wedding|embrace|bride|romance|heart|cupid/i;
+  for (const x of selectWorks(all, "love", 6).picked) { const r = all.find((a) => a.id === x.id); assert.ok(sig.test(r.title + " " + (r.tags || []).join(" ")), "love: weak " + r.title); }
 });
