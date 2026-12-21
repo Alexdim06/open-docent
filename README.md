@@ -173,13 +173,13 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA round 8, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md). Readiness: 70%.
+Independent QA round 9, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md). Readiness: 70%.
 
 | Check | Result |
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 7/7 pass |
+| Docent unit tests (`node --test`) | 10/10 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
@@ -187,11 +187,11 @@ Independent QA round 8, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.
 | Browser walk-through (no model) | 26/26 pass, 0 console errors |
 | Real-model test (Gemini free tier) | Partial: see below |
 
-Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): the plan worked, with 3 consent cards approved and a 6-work wall in 33 s. The handout step was throttled by 429/503 errors and did not finish.
+Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): three real runs on the Gemini free tier. Run 1: plan with 3 consent cards and a 6-work wall in 33 s; the handout was throttled (429/503) and did not finish. Run 2: 38 upstream calls, 21 of them 429; the plan ended with "AI unavailable, showing local results", so the wall and handout came from the local builder, not the model. Run 3 (10-call cap): consent cards worked, the cap ended the model turn, the local fallback built the wall and handout and kept the brief title; the model never wrote a handout. No run shows a full model-written plan plus handout.
 
 Honest limits:
 
-- Only one real-model run exists, on a free tier. A reliable full flow (plan and handout) is not shown; Otari credits are the safest choice.
+- Three real-model runs exist, all on a free tier, and none completed plan plus model-written handout (throttling in Runs 1 and 2, a call cap in Run 3). The fallback is verified; a reliable full model flow is not shown. Otari credits are the safest choice.
 - Wall selection now expands the theme (synonyms), prefers paintings, prints, drawings and photographs, and penalises utensil titles such as "water jar"; judged on the bundled data only, not by people.
 - Conformance was checked on local servers only, not on live HTTPS URLs (not deployed).
 - Token cost and the 90 s limit for a full flow are not measured.
@@ -241,7 +241,7 @@ build/           generated, git-ignored
 
 ## How this meets the judging criteria
 
-**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, 7 Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); conformance was run on local servers, not re-run against the live URLs after the latest change; the `--scripted-only` check skips the real model request.
+**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); conformance was run on local servers, not re-run against the live URLs after the latest change; the `--scripted-only` check skips the real model request.
 
 **Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (`qa/local/a11y-byok.mjs`, QA reports). Weak: no test with real teachers or screen-reader users; the a11y checks are automated only.
 

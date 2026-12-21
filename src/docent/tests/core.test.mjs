@@ -108,3 +108,66 @@ test("semantic selection: water gives depictions, not water jars, from several m
   assert.match(defaultIntro({ audience: "12-year-olds", theme: "water" }, "secondary", 6), /12-year-olds.*water/);
   assert.ok(backoffMs(0, "2", () => 0) === 2000 && backoffMs(2, null, () => 0) === 4000);
 });
+
+test("a handout request with works on the wall does not re-plan (brief kept)", async () => {
+  const { shouldReplan } = await import("../js/core.js");
+  assert.equal(shouldReplan("Write the class handout for the works on the wall", true), false);
+  assert.equal(shouldReplan("Write the class handout", false), true);
+  assert.equal(shouldReplan("Plan an exhibition on water", true), true);
+});
+
+test("hardenFetch: retry, backoff, Retry-After, try cap, cache, streams", async () => {
+  const { hardenFetch } = await import("../js/core.js");
+  const U = "https://x.test/v1/chat/completions";
+  const post = (b, h) => ({ method: "POST", body: JSON.stringify(b), headers: h });
+  const mkStore = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), m }; };
+  const run = (statuses, { storage = mkStore(), headers = {} } = {}) => {
+    const calls = [], sleeps = [];
+    const real = async () => { calls.push(1); const st = statuses[Math.min(calls.length - 1, statuses.length - 1)]; return new Response(st === 200 ? '{"ok":1}' : "err", { status: st, headers }); };
+    return { calls, sleeps, storage, f: hardenFetch(real, { storage, sleep: async (ms) => { sleeps.push(ms); }, rnd: () => 0 }) };
+  };
+  // 429 retried with exponential backoff, then success is cached
+  let t = run([429, 429, 200]);
+  assert.equal((await t.f(U, post({ m: 1 }))).status, 200);
+  assert.deepEqual([t.calls.length, t.sleeps], [3, [1000, 2000]]);
+  assert.equal((await t.f(U, post({ m: 1 }))).status, 200);
+  assert.equal(t.calls.length, 3, "second identical call came from the cache");
+  // Retry-After 2 -> 2000 ms
+  t = run([429, 200], { headers: { "Retry-After": "2" } });
+  await t.f(U, post({ m: 2 })); assert.deepEqual(t.sleeps, [2000]);
+  // cap of 3 tries; the failing reply is returned and never cached
+  t = run([503]);
+  assert.equal((await t.f(U, post({ m: 3 }))).status, 503);
+  assert.equal(t.calls.length, 3); assert.equal(t.storage.m.size, 0);
+  // 400 not retried, not cached
+  t = run([400]);
+  assert.equal((await t.f(U, post({ m: 4 }))).status, 400);
+  assert.deepEqual([t.calls.length, t.storage.m.size], [1, 0]);
+  // key ignores headers (no Authorization in it)
+  t = run([200]);
+  await t.f(U, post({ m: 5 }, { Authorization: "Bearer secret" }));
+  assert.ok([...t.storage.m.keys()].every((k) => !/secret|Bearer/.test(k + t.storage.m.get(k))));
+  // streamed request: not cached, body untouched (still unread), retried only on 429 before the first byte
+  const enc = new TextEncoder(); let pulled = 0;
+  const stream = () => new Response(new ReadableStream({ pull(c) { pulled++; c.enqueue(enc.encode("data: x\n\n")); if (pulled > 1) c.close(); } }), { status: 200 });
+  const seq = [new Response("", { status: 429 }), stream()]; const sleeps = [], storage = mkStore();
+  const f = hardenFetch(async () => seq.shift(), { storage, sleep: async (ms) => sleeps.push(ms), rnd: () => 0 });
+  const r = await f(U, post({ stream: true }));
+  assert.equal(r.status, 200); assert.equal(sleeps.length, 1); assert.equal(storage.m.size, 0);
+  assert.ok(pulled <= 1, "stream was not buffered");
+  assert.match(await r.text(), /data: x/);
+  // other URLs pass straight through
+  let n = 0; await hardenFetch(async () => { n++; return new Response("{}", { status: 429 }); }, { sleep: async () => {} })("https://x.test/other", post({}));
+  assert.equal(n, 1);
+});
+
+test("selectWorks on real data: obviously wrong titles stay out", async () => {
+  const { selectWorks } = await import("../js/core.js");
+  let all; try { const j = JSON.parse(readFileSync(new URL("../../../build/docent/data/collection.json", import.meta.url))); all = Array.isArray(j) ? j : j.records; } catch (e) { if (e.code === "ENOENT") return; throw e; }
+  const top = (t) => selectWorks(all, t, 6).picked.map((x) => x.title);
+  const bad = { water: /jar|dropper|pitcher|ewer|filter|cooler/i, animals: /\b(jar|vase|bowl)\b/i, war: /Venus|Cupid|Springtime/i, love: /Jupiter Rebuked|Game of Mythology|Battle/i };
+  for (const t of ["water", "animals", "war", "love"]) {
+    const titles = top(t); console.log(t + ": " + titles.join(" | "));
+    assert.equal(titles.length, 6); assert.ok(titles.every((x) => !bad[t].test(x)), t + ": " + titles.join("; "));
+  }
+});

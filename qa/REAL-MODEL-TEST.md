@@ -31,3 +31,18 @@ Same setup: local proxy with a 40-call cap, fresh Playwright context, model `gem
 | Handout | Produced on the page for all 6 works, by the local builder (the writer agent could not run). One defect seen: the local fallback overwrote the brief with the theme "the wall" (the handout intro read "an exhibition on the wall"). Fixed afterwards in `site.js` (a handout message no longer re-plans); that fix was not re-run live because the call cap was used. |
 
 Conclusion: the handout is now always produced and the wall is on topic, but this run did not show the model path working end to end: the free tier throttled it from the second step on. Not shown: a successful model-written handout, or the model choosing the final picks from the node replies. Unit tests (7/7), `starter_wall_mix` (16/16), and Stage 1 conformance (`--local-site --scripted-only`, PASS) were re-run after the fix.
+
+## Run 3 (check of the fallback-title fix, hard cap of 10 calls)
+
+Same setup (fresh Playwright context, local proxy, `gemini-3.5-flash-lite`), but the proxy cap was 10 upstream calls. Before the live run, the fix was checked locally at 0 calls (`qa/local/fallback-dead.mjs`: BYOK URL pointed to a dead port, so every model call failed). Result: wall of 6 works, brief title "Water in art" kept after the handout message, handout headed "Water in art", no "the wall" theme. The guard is now a function, `shouldReplan` in `core.js`, with a unit test.
+
+| Measure | Result |
+|---|---|
+| Upstream calls | 10 of 10 (the cap). 8 completed calls were logged, all 200; 0 x 429 and 0 x 503 from Gemini. Two more were counted but not logged as completed. |
+| After the cap | The proxy answered about 24 further requests with its own local 429 ("cap reached"; not Gemini throttling). |
+| Message 1 (plan) | 20.3 s. All three consent cards shown and approved. The model took the first steps (brief, planner, node requests), then the cap was hit and the turn ended with "AI unavailable, showing local results". |
+| Message 2 (handout) | The model could not run (cap spent), so the local builder made the handout. |
+| Wall | 6 works from 3 museums (Chicago, Cleveland, The Met), licence and museum link shown, from the local planner. |
+| Brief / title | "Water in art" on the wall and on the handout; intro "a small exhibition on water". The old defect (brief replaced by "the wall") did not return. |
+
+Conclusion: the fix holds on the live path and on the offline path. This run does not show a model-written handout: 10 calls are not enough for a full multi-agent run, and I did not test beyond the cap. Gemini itself did not throttle in this run.

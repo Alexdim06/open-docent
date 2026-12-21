@@ -63,7 +63,7 @@ export const SYNONYMS = {
   animals: "animal horse dog cat bird fish lion cow sheep deer bull elephant rabbit swan peacock dragon owl monkey tiger",
   portraits: "portrait self-portrait woman man girl boy lady child mother father family bust face head",
   war: "battle soldier army warrior sword armor armour knight siege weapon victory conquest",
-  love: "lovers couple kiss marriage wedding embrace bride venus romance heart",
+  love: "lovers couple kiss marriage wedding embrace bride romance heart",
   nature: "landscape tree forest mountain flower garden field river sky cloud meadow hill valley",
   myth: "mythology god goddess hero zeus apollo athena venus dragon angel saint legend",
   religion: "christ madonna saint angel buddha church temple altar crucifixion prayer bible monk",
@@ -122,13 +122,18 @@ export function selectWorks(records, theme, want = 6, moreN = 6) {
   const q = expandTheme(theme);
   const scored = records.map((r) => [themeScore(r, q) + (q.terms.length ? 0 : 1), r]).filter(([s]) => s > 0)
     .sort((a, b) => b[0] - a[0] || a[1].title.localeCompare(b[1].title));
+  // Weak matches (below STRONG, e.g. only a related word in the description) rank last and are dropped once `want` strong ones exist.
+  const STRONG = 4, strong = scored.filter(([s]) => s >= STRONG);
+  if (strong.length >= want) scored.length = 0, scored.push(...strong);
+  // Museum diversity only among reasonably relevant works (at least 1/3 of the top score).
+  const floor = scored.length ? scored[0][0] / 4 : 0;
   const picked = [], artists = new Set(), seen = new Set();
   const take = ([, r], allowSame) => {
     const a = r.artist && r.artist !== "Unknown" ? r.artist : r.id;
     if (picked.length >= want || seen.has(r.id) || (!allowSame && artists.has(a))) return;
     picked.push(r); artists.add(a); seen.add(r.id);
   };
-  for (const n of Object.keys(NODES)) { const best = scored.find(([, r]) => r.node === n && !artists.has(r.artist)); if (best) take(best, false); }
+  for (const n of Object.keys(NODES)) { const best = scored.find(([s, r]) => s >= floor && r.node === n && !artists.has(r.artist)); if (best) take(best, false); }
   for (const row of scored) take(row, false);
   for (const row of scored) take(row, true);
   const by = Object.keys(NODES).map((n) => picked.filter((r) => r.node === n));
@@ -401,6 +406,9 @@ export function withLocalFallback(stream, fallback) {
   return Object.assign(run(), { steer: (t) => stream.steer?.(t) });
 }
 
+/** A handout request with works already on the wall must not re-plan (that overwrote the brief with the theme "the wall"). */
+export function shouldReplan(text, hasWorks) { return !(/handout/i.test(text) && hasWorks); }
+
 /** Wrap a turn stream: when it ends (or fails), run `after` once, e.g. to build the handout locally. */
 export function withAfter(stream, after) {
   async function* run() {
@@ -414,4 +422,34 @@ export function backoffMs(attempt, retryAfter, rnd = Math.random) {
   const ra = Number(retryAfter);
   const base = Number.isFinite(ra) && ra > 0 ? Math.min(ra * 1000, 15000) : 1000 * 2 ** attempt;
   return Math.round(base + rnd() * 400);
+}
+
+/**
+ * Wrap a fetch for chat-completion POSTs: up to `tries` attempts on 429/503/network error (backoff, Retry-After),
+ * and a cache for non-streamed 200 replies. A streamed request (`"stream":true`) is never cached or buffered:
+ * it is retried only before the first byte (the status line), then passed through untouched.
+ */
+export function hardenFetch(real, { storage = null, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3, rnd = Math.random } = {}) {
+  const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length; };
+  return async (input, init) => {
+    const url = typeof input === "string" ? input : input?.url || String(input);
+    if (!/\/chat\/completions(\?|$)/.test(url) || init?.method !== "POST" || typeof init.body !== "string") return real(input, init);
+    let streaming = false;
+    try { streaming = JSON.parse(init.body).stream === true; } catch { /* not JSON: treat as non-streamed */ }
+    const key = "docent:llm:" + hash(url + init.body); // body only, never headers: no Authorization in the key
+    if (!streaming) {
+      try { const hit = storage?.getItem(key); if (hit) return new Response(hit, { status: 200, headers: { "Content-Type": "application/json" } }); } catch { /* no cache */ }
+    }
+    let resp;
+    for (let attempt = 0; attempt < tries; attempt++) {
+      try { resp = await real(input, init); } catch (e) { if (attempt === tries - 1 || init.signal?.aborted) throw e; resp = null; }
+      if (resp && resp.status !== 429 && resp.status !== 503) break;
+      if (attempt === tries - 1) break;
+      await sleep(backoffMs(attempt, resp?.headers.get("Retry-After"), rnd));
+    }
+    if (!streaming && resp?.status === 200) {
+      try { storage?.setItem(key, await resp.clone().text()); } catch { /* too big or full: skip */ }
+    }
+    return resp;
+  };
 }
