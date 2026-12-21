@@ -2,7 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/docent.js";
-import { withLocalFallback } from "./js/core.js";
+import { withLocalFallback, withAfter, backoffMs } from "./js/core.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -11,6 +11,38 @@ import { withLocalFallback } from "./js/core.js";
  * the same place as the page. Before each irreversible action, it shows its own
  * confirmation dialog, written for the visitor.
  */
+/**
+ * Free provider tiers answer 429/503 often. Wrap fetch for chat-completion calls only:
+ * up to 3 tries with exponential backoff + jitter (honors Retry-After), and identical
+ * successful requests are answered from sessionStorage for the rest of the session.
+ */
+function hardenProviderFetch() {
+  if (window.__docentFetch) return;
+  window.__docentFetch = true;
+  const real = window.fetch.bind(window);
+  const hash = (t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length; };
+  window.fetch = async (input, init) => {
+    const url = typeof input === "string" ? input : input?.url || String(input);
+    if (!/\/chat\/completions(\?|$)/.test(url) || init?.method !== "POST" || typeof init.body !== "string") return real(input, init);
+    const key = "docent:llm:" + hash(url + init.body);
+    try {
+      const hit = sessionStorage.getItem(key);
+      if (hit) return new Response(hit, { status: 200, headers: { "Content-Type": "text/event-stream" } });
+    } catch { /* storage unavailable: no cache */ }
+    let resp;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try { resp = await real(input, init); } catch (e) { if (attempt === 2 || init.signal?.aborted) throw e; resp = null; }
+      if (resp && resp.status !== 429 && resp.status !== 503) break;
+      if (attempt === 2) break;
+      await new Promise((r) => setTimeout(r, backoffMs(attempt, resp?.headers.get("Retry-After"))));
+    }
+    if (resp?.ok) {
+      try { sessionStorage.setItem(key, await resp.clone().text()); } catch { /* too big or full: skip */ }
+    }
+    return resp;
+  };
+}
+
 export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
@@ -39,6 +71,7 @@ export class AssistantMount {
   static async start() {
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
+    hardenProviderFetch();
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
@@ -49,7 +82,7 @@ export class AssistantMount {
       AssistantMount.engine = booted.engine;
       const streamTurn = booted.engine.streamTurn.bind(booted.engine);
       booted.engine.streamTurn = (text, opts) =>
-        withLocalFallback(streamTurn(text, opts), () => App.page.quickPlan(text));
+        withAfter(withLocalFallback(streamTurn(text, opts), () => (/handout/i.test(text) && App.page.ex.state.works.length ? null : App.page.quickPlan(text))), () => App.page.ensureHandout(text));
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

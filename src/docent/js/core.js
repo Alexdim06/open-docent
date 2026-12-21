@@ -56,6 +56,100 @@ export function search(records, { query = "", node, classification, year_from, y
   return { total: scored.length, results: scored.slice(0, n).map(([, r]) => summary(r)) };
 }
 
+// ---- Semantic selection for exhibitions ---------------------------------------------
+/** School themes -> related words. Small on purpose: it bundles with the page and needs no model. */
+export const SYNONYMS = {
+  water: "sea river lake ocean harbor harbour boat ship rain fountain wave bridge pond stream marine waterfall canal shore beach",
+  animals: "animal horse dog cat bird fish lion cow sheep deer bull elephant rabbit swan peacock dragon owl monkey tiger",
+  portraits: "portrait self-portrait woman man girl boy lady child mother father family bust face head",
+  war: "battle soldier army warrior sword armor armour knight siege weapon victory conquest",
+  love: "lovers couple kiss marriage wedding embrace bride venus romance heart",
+  nature: "landscape tree forest mountain flower garden field river sky cloud meadow hill valley",
+  myth: "mythology god goddess hero zeus apollo athena venus dragon angel saint legend",
+  religion: "christ madonna saint angel buddha church temple altar crucifixion prayer bible monk",
+  trade: "market merchant ship harbor harbour port shop money coin trade craft workers street",
+  night: "moon moonlight nocturne star stars evening dusk lantern dark candle lamp",
+  flowers: "flower lily lilies rose garden bouquet blossom iris poppy peony sunflower orchid",
+  city: "street building bridge tower town urban square cathedral view houses paris venice london",
+  music: "musician singer violin guitar piano flute concert dance lute orchestra drum instrument",
+  food: "fruit still-life bread table feast banquet fish vegetables market kitchen wine",
+  sky: "cloud sun sunset sunrise moon star storm rainbow light",
+  light: "sun sunlight sunset sunrise moonlight lamp candle shadow glow",
+  sea: "ocean wave ship boat harbor harbour shore beach marine coast sailor",
+  landscape: "mountain river tree field hill valley forest lake sky village",
+  everyday: "daily home kitchen worker farmer market street family meal child woman",
+  women: "woman girl lady mother queen goddess portrait",
+  mythology: "god goddess hero zeus apollo athena venus dragon legend",
+};
+const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot".split(" "));
+const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
+const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
+const stem = (w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
+
+/** The query's words plus related words from SYNONYMS: {terms, extra}. */
+export function expandTheme(theme) {
+  const terms = words(theme);
+  const extra = new Set();
+  for (const t of terms) for (const e of (SYNONYMS[t] || SYNONYMS[stem(t)] || "").split(" ")) if (e && !terms.includes(e)) extra.add(e);
+  return { terms, extra: [...extra] };
+}
+
+/** Score one record for a theme: exact words weigh most, related words less, flat works get a bonus, "water jar" a penalty. */
+export function themeScore(r, { terms, extra }) {
+  const title = words(r.title), tags = words((r.tags || []).join(" ")), rest = words([r.classification, r.description, r.medium].join(" "));
+  const has = (list, t) => list.some((w) => w === t || stem(w) === stem(t));
+  let score = 0;
+  for (const t of terms) score += (has(title, t) ? 4 : 0) + (has(tags, t) ? 3 : 0) + (has(rest, t) ? 1.5 : 0);
+  let rel = 0;
+  for (const e of extra) rel += (has(title, e) ? 2 : 0) + (has(tags, e) ? 1.5 : 0) + (has(rest, e) ? 0.5 : 0);
+  score += Math.min(rel, 6);
+  const asksObject = terms.some((t) => UTENSIL.has(t) || OBJECT.has(t));
+  if (!asksObject) {
+    // "water jar": the theme word only names a utensil, so the work does not depict it.
+    if (terms.some((t) => title.some((w, i) => (w === t || stem(w) === stem(t)) && UTENSIL.has(stem(title[i + 1] || ""))))) score -= 6;
+    score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
+  }
+  return score;
+}
+
+/**
+ * Choose `want` works for a theme: best scores, at least one per museum when it has a match,
+ * and at most one work per artist while other artists remain. Order alternates museums.
+ *
+ * :return: {picked, more}: summaries; `more` is the next best candidates (max `moreN`).
+ */
+export function selectWorks(records, theme, want = 6, moreN = 6) {
+  const q = expandTheme(theme);
+  const scored = records.map((r) => [themeScore(r, q) + (q.terms.length ? 0 : 1), r]).filter(([s]) => s > 0)
+    .sort((a, b) => b[0] - a[0] || a[1].title.localeCompare(b[1].title));
+  const picked = [], artists = new Set(), seen = new Set();
+  const take = ([, r], allowSame) => {
+    const a = r.artist && r.artist !== "Unknown" ? r.artist : r.id;
+    if (picked.length >= want || seen.has(r.id) || (!allowSame && artists.has(a))) return;
+    picked.push(r); artists.add(a); seen.add(r.id);
+  };
+  for (const n of Object.keys(NODES)) { const best = scored.find(([, r]) => r.node === n && !artists.has(r.artist)); if (best) take(best, false); }
+  for (const row of scored) take(row, false);
+  for (const row of scored) take(row, true);
+  const by = Object.keys(NODES).map((n) => picked.filter((r) => r.node === n));
+  const order = [];
+  for (let i = 0; order.length < picked.length; i++) for (const l of by) if (l[i]) order.push(l[i]);
+  const more = scored.filter(([, r]) => !seen.has(r.id)).slice(0, moreN).map(([, r]) => summary(r));
+  return { picked: order.map(summary), more };
+}
+
+/** Compact wall rows for a model call: id, title, artist, date, museum only. */
+export function wallRows(ex) {
+  return ex.state.works.map((w) => { const r = ex.byId.get(w.id); return { id: r.id, title: cut(r.title, 70), artist: cut(r.artist, 40), date: r.date, museum: NODES[r.node]?.short || r.node }; });
+}
+
+/** A deterministic intro for the handout, from the brief only. */
+export function defaultIntro(brief, level, count) {
+  const who = brief?.audience ? `for ${brief.audience}` : level === "primary" ? "for young visitors" : level === "adult" ? "for adult visitors" : "for your class";
+  const theme = brief?.theme || brief?.title || "art";
+  return `This handout ${who} goes with a small exhibition on ${theme}: ${count} open-access works from three museums. Look slowly at each work, talk with a partner, then answer the questions. There are no wrong answers.`;
+}
+
 const cut = (t, n) => (t ? (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t)) : undefined);
 
 /** A fresh exhibition. */
@@ -183,7 +277,6 @@ export class Exhibition {
 export function planExhibition(ex, records, { theme, audience, duration_min, title, picks } = {}) {
   theme = String(theme || "").trim();
   if (!theme) return { ok: false, reason: "Give a theme." };
-  const per = Object.keys(NODES).map((n) => search(records, { query: theme, node: n, limit: 8 }).results);
   const dur = duration_min ? Number(duration_min) : null;
   let chosen;
   if (picks) {
@@ -197,11 +290,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, tit
     chosen = picks.map((p) => ({ id: p.id, note: String(p.note || "").slice(0, 400) }));
   } else {
     const want = Math.max(3, Math.min(8, Math.round((dur || 42) / 7)));
-    chosen = [];
-    for (let i = 0; chosen.length < want && per.some((q) => q.length); i++) {
-      const next = per[i % per.length].shift();
-      if (next) chosen.push({ id: next.id, note: "" });
-    }
+    chosen = selectWorks(records, theme, want).picked.map((x) => ({ id: x.id, note: "" }));
     if (!chosen.length) return { ok: false, reason: `Nothing in the bundled collection matches "${theme}". Try other words.` };
   }
   const r = ex.change("plan", () => {
@@ -214,9 +303,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, tit
   if (!r.ok) return r;
   const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node, license: rec.license });
   const on = new Set(chosen.map((w) => w.id));
-  const more = [];
-  const rest = search(records, { query: theme, limit: 12 }).results;
-  for (const x of rest) if (!on.has(x.id) && on.size + more.length < 12 && more.length < 12 - chosen.length) more.push(row(x));
+  const more = selectWorks(records, theme, 12, 12 + chosen.length).more.filter((x) => !on.has(x.id)).slice(0, Math.max(0, 12 - chosen.length)).map(row);
   return { ok: true, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
 }
 
@@ -312,4 +399,19 @@ export function withLocalFallback(stream, fallback) {
     }
   }
   return Object.assign(run(), { steer: (t) => stream.steer?.(t) });
+}
+
+/** Wrap a turn stream: when it ends (or fails), run `after` once, e.g. to build the handout locally. */
+export function withAfter(stream, after) {
+  async function* run() {
+    try { yield* stream; } finally { try { after(); } catch (e) { console.error("after-turn step failed", e); } }
+  }
+  return Object.assign(run(), { steer: (t) => stream.steer?.(t) });
+}
+
+/** Cheap retry for a provider call: delays in ms for try 1..3 (honors Retry-After seconds, adds jitter). */
+export function backoffMs(attempt, retryAfter, rnd = Math.random) {
+  const ra = Number(retryAfter);
+  const base = Number.isFinite(ra) && ra > 0 ? Math.min(ra * 1000, 15000) : 1000 * 2 ** attempt;
+  return Math.round(base + rnd() * 400);
 }

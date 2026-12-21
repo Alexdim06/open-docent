@@ -132,17 +132,14 @@ You plan the wall for {site_name}. Your reply goes to the docent, not the visito
                 }
             },
             "instructions": """
-You write the class handout for {site_name}. Your reply goes to the docent, not the visitor.
-{grounding_rules}
-{result_rules}
-- Call website_get_exhibition; use only its museum data (title, artist, date, medium, culture, description, note).
-- Write a 2-4 sentence intro for the audience and 2 or 3 open looking questions per work at the right level. Questions ask what students see; never state a fact the data lacks.
-- Call website_make_handout once with level, intro and works [{id, questions}].
-- Reply in one or two plain lines: the level, and that the handout is ready to print on the page.
-Do not call render_cruse.
+Write the class handout for {site_name}; reply goes to the docent. Facts only from tool data; never invent.
+- Call website_get_wall_rows once (id, title, artist, date, museum).
+- Then call website_make_handout once: level, intro (2 short sentences), works [{id, questions}] with 2 short looking questions per work (what students see; no facts).
+- If a result has ok false, fix the call once using its reason.
+- Reply in one line: level, handout ready.
 """,
             "tools": [
-                "website_get_exhibition",
+                "website_get_wall_rows",
                 "website_make_handout"
             ]
         }

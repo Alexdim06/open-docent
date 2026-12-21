@@ -3,7 +3,7 @@
 // core.js functions (search, parseRequest, Exhibition.add). docent.js cannot be imported in
 // Node (it fetches the collection and touches the DOM at load), so its method body is copied here.
 import { readFileSync } from "node:fs";
-import { search, parseRequest, Exhibition, NODES } from "../src/docent/js/core.js";
+import { selectWorks, parseRequest, Exhibition } from "../src/docent/js/core.js";
 
 const recs = JSON.parse(readFileSync(new URL("../build/docent/data/collection.json", import.meta.url)));
 const records = Array.isArray(recs) ? recs : recs.records;
@@ -24,14 +24,8 @@ for (const text of prompts) {
   const p = parseRequest(text);
   const theme = p.theme || "art";
   const ex = new Exhibition(records, null);
-  const per = Object.keys(NODES).map((n) => search(records, { query: theme, node: n, limit: 8 }).results);
   const want = Math.max(3, Math.min(8, Math.round((p.duration_min || 42) / 7)));
-  let added = 0;
-  const queues = per.map((q) => [...q]);
-  for (let i = 0; added < want && queues.some((q) => q.length); i++) {
-    const next = queues[i % queues.length].shift();
-    if (next && ex.add(next.id).ok) added++;
-  }
+  for (const x of selectWorks(records, theme, want).picked) ex.add(x.id);
   const wall = ex.state.works.map((w) => ex.byId.get(w.id).node);
   const museums = new Set(wall);
   const pass = museums.size === 3;

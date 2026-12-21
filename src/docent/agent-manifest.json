@@ -80,6 +80,7 @@
     "agentTools": [
       "plan_exhibition",
       "get_exhibition",
+      "get_wall_rows",
       "set_exhibition_brief",
       "make_handout",
       "publish_exhibition"

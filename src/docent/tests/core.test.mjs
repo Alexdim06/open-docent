@@ -81,3 +81,30 @@ test("plan_exhibition fills the wall from all museums in one step, or exactly th
   assert.ok(ok.ok && ok.wall[0].license === n.license);
   assert.equal(planExhibition(ex, records, { theme: "art", picks: [{ id: n.id, license: "CC-BY-NC" }] }).ok, false);
 });
+
+test("semantic selection: water gives depictions, not water jars, from several museums and artists", async () => {
+  const { selectWorks, expandTheme, wallRows, defaultIntro, backoffMs } = await import("../js/core.js");
+  assert.ok(expandTheme("water").extra.includes("harbor"));
+  const mk = (id, node, title, classification, artist, description = "") => ({ id, node, title, classification, artist, description, tags: [], date: "1900", license: "CC0" });
+  const recs = [
+    mk("aic:1", "aic", "Hydria (Water Jar)", "ceramic", "Unknown"), mk("aic:2", "aic", "Brig on the Water", "photograph", "A"),
+    mk("cma:1", "cma", "Water Dropper", "ceramic", "Unknown"), mk("cma:2", "cma", "Harbor at Sunset", "painting", "B"),
+    mk("met:1", "met", "Water Pitcher", "ceramic", "Unknown"), mk("met:2", "met", "The Great Wave", "print", "C"), mk("met:3", "met", "Boats on a River", "print", "C"),
+  ];
+  const { picked } = selectWorks(recs, "water", 4);
+  assert.ok(["aic:2", "cma:2"].every((id) => picked.some((x) => x.id === id)) && picked.some((x) => x.id.startsWith("met:") && /Wave|Boats/.test(x.title)));
+  assert.ok(!picked.slice(0, 3).some((x) => /jar|dropper|pitcher/i.test(x.title)));
+  assert.equal(new Set(picked.map((x) => x.node)).size, 3);
+  // real collection, when built: water's top six are not utensils and span all museums
+  try {
+    const j = JSON.parse(readFileSync(new URL("../../../build/docent/data/collection.json", import.meta.url)));
+    const all = Array.isArray(j) ? j : j.records;
+    const top = selectWorks(all, "water", 6).picked;
+    assert.ok(top.every((x) => !/\b(jar|dropper|pitcher|pot|ewer|container|filter|cooler)\b/i.test(x.title)), top.map((x) => x.title).join("; "));
+    assert.ok(new Set(top.map((x) => x.node)).size === 3 && new Set(top.map((x) => x.artist)).size >= 4);
+  } catch (e) { if (e.code !== "ENOENT") throw e; }
+  const ex = new Exhibition(records); ex.add(a.id);
+  assert.deepEqual(Object.keys(wallRows(ex)[0]), ["id", "title", "artist", "date", "museum"]);
+  assert.match(defaultIntro({ audience: "12-year-olds", theme: "water" }, "secondary", 6), /12-year-olds.*water/);
+  assert.ok(backoffMs(0, "2", () => 0) === 2000 && backoffMs(2, null, () => 0) === 4000);
+});

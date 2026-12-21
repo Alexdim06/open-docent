@@ -42,6 +42,13 @@ const ACTIONS = [
     execute: () => page.getExhibition(),
   },
   {
+    name: "get_wall_rows",
+    description: "The wall as compact rows {id, title, artist, date, museum} only, for writing the handout cheaply.",
+    effect: "read",
+    inputSchema: obj({}),
+    execute: () => page.getWallRows(),
+  },
+  {
     name: "set_exhibition_brief",
     description: "Set title, audience, duration and theme, when the visitor describes their lesson or visit. Undoable.",
     effect: "write",

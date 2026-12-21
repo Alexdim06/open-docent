@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro } from "./core.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -35,6 +35,7 @@ class DocentPage {
   }
 
   getExhibition() { return this.ex.view(); }
+  getWallRows() { return { rows: wallRows(this.ex) }; }
 
   privateDetails() {
     const d = loadJson(CLASS_STORE) || {};
@@ -79,11 +80,18 @@ class DocentPage {
       const qs = (Array.isArray(w.questions) ? w.questions : []).map((q) => String(q).trim()).filter(Boolean);
       if (qs.length) questions[w.id] = qs.slice(0, 3).map((q) => q.slice(0, 220));
     }
-    const handout = { level, intro: String(intro || "").trim().slice(0, 900), questions, made_at: new Date().toISOString() };
+    const handout = { level, intro: String(intro || "").trim().slice(0, 900) || defaultIntro(this.ex.state.brief, level, this.ex.state.works.length), questions, made_at: new Date().toISOString() };
     this.handoutPrivate = priv;
     const r = this.commit(this.ex.setHandout(handout), { level, works: this.ex.state.works.length });
     if (r.ok) this.toast("Handout ready.", "#handout");
     return r;
+  }
+
+  /** After a chat turn: if the visitor asked for a handout and the writer agent left none, build it from the wall. */
+  ensureHandout(text) {
+    if (!/handout/i.test(text) || this.ex.state.handout || !this.ex.state.works.length) return null;
+    const level = /\b(primary|secondary|adult)\b/i.exec(text)?.[1].toLowerCase() || parseRequest(this.ex.state.brief.audience).level;
+    return this.makeHandout({ level });
   }
 
   // ---- irreversible ---------------------------------------------------------------
@@ -118,17 +126,13 @@ class DocentPage {
     this.setExhibitionBrief({ title, audience: p.audience, duration_min: p.duration_min, theme });
     this.finder.query = theme;
     // One search per museum, so every museum can contribute.
-    const per = Object.keys(NODES).map((n) => search(this.records, { query: theme, node: n, limit: 8 }).results);
-    const found = per.flat();
+    const want = Math.max(3, Math.min(8, Math.round((p.duration_min || 42) / 7)));
+    const { picked, more } = selectWorks(this.records, theme, want);
+    const found = [...picked, ...more];
     let added = 0;
     if (!this.ex.state.works.length) {
-      const want = Math.max(3, Math.min(8, Math.round((p.duration_min || 42) / 7)));
-      // Take turns between museums so the starter wall is cross-museum.
-      const queues = per.map((q) => [...q]);
-      for (let i = 0; added < want && queues.some((q) => q.length); i++) {
-        const next = queues[i % queues.length].shift();
-        if (next && this.ex.add(next.id).ok) added++;
-      }
+      // Best matches, at least one per museum, varied artists.
+      for (const x of picked) if (this.ex.add(x.id).ok) added++;
       this.commit({ ok: true });
     }
     this.render();
