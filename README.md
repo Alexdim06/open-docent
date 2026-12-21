@@ -6,7 +6,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933)](package.json)
 [![Conformance Stage 1](https://img.shields.io/badge/conformance-Stage%201%20PASS%20(local)-brightgreen)](#tests-and-qa)
-[![Tests](https://img.shields.io/badge/tests-34%2F34%20checks%20pass-brightgreen)](#tests-and-qa)
+[![Tests](https://img.shields.io/badge/scripted%20checks-100%25%20pass-brightgreen)](#tests-and-qa)
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
 
 <!-- LIVE-URLS:START (filled by scripts/fill_urls.mjs from prod.json) -->
@@ -173,33 +173,36 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA round 6, 2026-12-19. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md).
+Independent QA round 8, 2026-12-21. Full report: [qa/QA-REPORT.md](qa/QA-REPORT.md). Readiness: 70%.
 
 | Check | Result |
 |---|---|
+| Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
 | Docent unit tests (`node --test`) | 6/6 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
-| `build_network.mjs --check` (4 networks) | 4/4 exit 0 |
+| `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
-| **Total** | **34/34 checks pass** (3 + 6 + 1 + 4 + 16 + 4) |
+| Browser walk-through (no model) | 26/26 pass, 0 console errors |
+| Real-model test (Gemini free tier) | Partial: see below |
 
-Not verified yet, so not claimed:
+Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): the plan worked, with 3 consent cards approved and a 6-work wall in 33 s. The handout step was throttled by 429/503 errors and did not finish.
 
-- Conformance on live HTTPS URLs (not deployed).
-- A real model call (P2), BYOK with a real key, token cost, the 90 s limit.
-- The browser walk-through was done in round 1 only; round 2 re-ran scripted and Node checks.
-- Secret scan with gitleaks (only a regex scan so far).
-- Open findings from QA: two raw classification values in the snapshot (`cma:142815`, `met:452795`), the node chat input lacks an `aria-label`, and AIC license wording (page text now says "CC0 / public domain"; the data says "Public Domain").
+Honest limits:
+
+- Only one real-model run exists, on a free tier. A reliable full flow (plan and handout) is not shown; Otari credits are the safest choice.
+- The wall matched "water" literally (water jars and a dropper, not paintings of water).
+- Conformance was checked on local servers only, not on live HTTPS URLs (not deployed).
+- Token cost and the 90 s limit for a full flow are not measured.
 
 ## Data sources and licenses
 
 | Museum | Data | Images |
 |---|---|---|
-| Art Institute of Chicago | Open access (CC0 / public domain), except descriptions: CC BY 4.0 | Public domain only |
+| Art Institute of Chicago | Public Domain, except descriptions: CC BY 4.0 | Public domain only |
 | The Cleveland Museum of Art | CC0 | CC0 only |
-| The Metropolitan Museum of Art | Open access (CC0 / public domain) | Public domain only |
+| The Metropolitan Museum of Art | CC0 | Public domain only |
 
 - AIC descriptions are credited in each record: "Description: Art Institute of Chicago, CC BY 4.0". Wherever an AIC description is shown, the credit is shown.
 - Images are thumbnails (at most 600 px) of CC0 or public-domain works, each linked to the museum's own page.

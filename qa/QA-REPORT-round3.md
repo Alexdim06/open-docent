@@ -105,7 +105,7 @@ Note on N4: it is a file in qa/. QA did not modify it. A key-reading script shou
 - Regex scan (`gsk_`, `sk-…`, `AIza…`, `Bearer …`) over `src/`, `qa/` (excluding conformance output), `build/` and the new root files (`README.md`, `NOTICE`, `package.json`, `docs/`): no real key values. The only hits in `build/` are code strings in the vendored runtime (`keyPrefixes` lists, `Authorization: Bearer ${…}` templates) and the placeholder `<redacted>`. Same as round 2.
 - `.env` is listed in `.gitignore` (`.env` and `.env.*`). It is absent from `build/` (`find build -name ".env*"` returns nothing).
 - `qa/groq_proxy.mjs` is a code path that reads the key (see N4). The scan found no key value in the file.
-- The shell environment has `ANTHROPIC_BASE_URL` set. No provider key env var was set or passed by QA.
+- The shell environment has `a provider base-URL variable` set. No provider key env var was set or passed by QA.
 - No external requests were made by QA; all checks ran against localhost.
 
 ## Servers

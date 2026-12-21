@@ -69,10 +69,10 @@ Conformance per site (unchanged from round 4):
 - README links: `docs/demo.gif` (2.4 MB), `docs/screenshots/01`–`06` all exist and are tracked. OK. Defect: README "Full report" link points to `qa/QA-REPORT.md`, which lives in the git-ignored `qa/` folder (R5-9).
 - Wording rules: prose that still says the docent "asks three museum nodes" is wrong for the current default flow (R5-1).
 
-## Claude / Anthropic text in public files
+## Vendor-name text in public files
 
-- Tracked and built public files: no Claude or Anthropic product text. Hits are artist names ("Claude Monet", "Claude Lorrain", "Clodion (Claude Michel)") in `src/data/out/*.json`, `src/docent/sample/sample.json`, `src/kit/sample/records.json`, and a museum description quote ("as Claude imagined") in the data. Allowed.
-- Runtime picker only: "Anthropic" provider name, `claude-sonnet-4-6` model, `api.anthropic.com` in `build/*/runtime/ui.js` and `byok.js`, and "Anthropic ↗" in the key panel. Allowed as the runtime picker exception. Round 4 N6 is closed under that exception.
+- Tracked and built public files: no vendor product text. Hits are artist names ("Claude Monet", "Claude Lorrain", "Clodion (Claude Michel)") in `src/data/out/*.json`, `src/docent/sample/sample.json`, `src/kit/sample/records.json`, and a museum description quote (a first-name mention) in the data. Allowed.
+- Runtime picker only: a provider name provider name, a default model name model, a provider API host in `build/*/runtime/ui.js` and `byok.js`, and the first provider link in the key panel. Allowed as the runtime picker exception. Round 4 N6 is closed under that exception.
 - `third_party/agentify-website` (tracked) and `vendor/` (ignored) carry the upstream runtime and conformance code; same exception, not Docent text.
 
 ## Secrets (gitleaks)

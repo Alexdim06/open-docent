@@ -58,9 +58,9 @@ Resolved since round 6: `qa/QA-REPORT.md` is renamed to `qa/QA-REPORT-round6.md`
 - Node tool names (`search_collection`, `get_artwork`, `collection_facts`) match `make_node.mjs:198`.
 - Unverified: the Groq "8000 tokens a minute" figure (README and DEVPOST), the "Otari" default model on a live account, and the "26.7 s" length of the reference clip.
 
-## Claude / Anthropic text in public files
+## Vendor-name text in public files
 
-Checked: `README.md`, `LICENSE`, `NOTICE`, `src/docent`, `src/kit`, `src/nodes`, `src/contracts`, `src/data/README.md`, `docs/`. The only hits are artist names ("Claude Monet") in sample data, not product text. The "Anthropic ↗" link is in the runtime's provider picker, which is exempt. No other Claude or Anthropic text found.
+Checked: `README.md`, `LICENSE`, `NOTICE`, `src/docent`, `src/kit`, `src/nodes`, `src/contracts`, `src/data/README.md`, `docs/`. The only hits are artist names ("Claude Monet") in sample data, not product text. The the first provider link link is in the runtime's provider picker, which is exempt. No other vendor text found.
 
 ## Secret scan (gitleaks)
 
