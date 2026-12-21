@@ -7,7 +7,7 @@
   "origin": "http://[::1]:8093",
   "tagline": "Open-access artworks from The Metropolitan Museum of Art, free to explore and reuse — with an AI curator that answers only from the collection's records.",
   "about": "Met Open Collection is a curated selection of public-domain artworks from The Met's Open Access data, chosen to span five thousand years: ancient Egypt, Greek and Roman mythology, the Renaissance, Japanese prints, Impressionism and more.",
-  "production_origin": "https://met-open-collection.pages.dev",
+  "production_origin": "https://open-docent-met.open-docent.workers.dev",
   "suggestions": [
     "water",
     "portrait",

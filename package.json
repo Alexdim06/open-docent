@@ -6,12 +6,19 @@
   "license": "Apache-2.0",
   "author": "Aleksandar Dimitrov",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "data": "node src/data/validate.mjs",
     "data:refresh": "npm --prefix src/data run data",
     "build": "node src/kit/build_all.mjs && node src/docent/build.mjs",
     "serve": "sh -c \"trap 'kill 0' EXIT INT TERM; node src/kit/serve_all.mjs & node third_party/agentify-website/scripts/serve_site.mjs build/docent --port 8090 --open-as localhost & wait\"",
-    "test": "node src/kit/selftest.mjs build/aic && node src/kit/selftest.mjs build/cma && node src/kit/selftest.mjs build/met && node --test \"src/docent/tests/*.test.mjs\""
+    "test": "node src/kit/selftest.mjs build/aic && node src/kit/selftest.mjs build/cma && node src/kit/selftest.mjs build/met && node --test \"src/docent/tests/*.test.mjs\"",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

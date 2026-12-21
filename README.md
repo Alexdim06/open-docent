@@ -10,9 +10,9 @@
 [![Open Agentic Web Challenge](https://img.shields.io/badge/Open%20Agentic%20Web-Challenge%202026--27-informational)](https://cognizant-agenticweb.devpost.com/)
 
 <!-- LIVE-URLS:START (filled by scripts/fill_urls.mjs from prod.json) -->
-**Live demo:** [https://TODO-docent.pages.dev](https://TODO-docent.pages.dev)
+**Live demo:** [https://open-docent.open-docent.workers.dev](https://open-docent.open-docent.workers.dev)
 
-Collection Nodes: [Chicago](https://TODO-aic.pages.dev) | [Cleveland](https://TODO-cma.pages.dev) | [The Met](https://TODO-met.pages.dev)
+Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [Cleveland](https://open-docent-cma.open-docent.workers.dev) | [The Met](https://open-docent-met.open-docent.workers.dev)
 <!-- LIVE-URLS:END -->
 
 ![Open Docent without an AI key: plan, wall, handout, publish confirmation](docs/demo.gif)

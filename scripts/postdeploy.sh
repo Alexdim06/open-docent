@@ -13,7 +13,7 @@ OUT=${LIVE_OUT:-qa/live-check.txt}; D=$(u docent); FAIL=0
     echo "== check_site $(u $n)/"; node $V/check_site.mjs "$(u $n)/" || FAIL=1
   done
   for n in aic cma met; do
-    echo "== check_partner $n from $D"; node $S/check_partner.mjs "$(u $n)/${n}_collection.network.json" --origin "$D" || FAIL=1
+    echo "== check_partner $n from $D"; node $S/check_partner.mjs "$(u $n)/${n}_collection" --origin "$D" || FAIL=1
   done
   [ $FAIL = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 } > "$OUT" 2>&1

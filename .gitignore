@@ -18,3 +18,8 @@ qa/*
 !qa/KNOWN-ISSUES.md
 !qa/starter_wall_mix.mjs
 submission/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
