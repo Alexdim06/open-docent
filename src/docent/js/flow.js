@@ -36,26 +36,52 @@ function counts() {
   return c;
 }
 
-/** Wall thumbnails and the handout preview, from the page's real state. */
+const shown = new Set();
+
+/** Up to 5 works, spread across the museums (one each first), kept in route order. */
+function pick(works) {
+  const out = [], seen = new Set();
+  for (const w of works) { const n = w.id.split(":")[0]; if (!seen.has(n)) { seen.add(n); out.push(w); } }
+  for (const w of works) if (out.length < 5 && !out.includes(w)) out.push(w);
+  return out.slice(0, 5).sort((x, y) => works.indexOf(x) - works.indexOf(y));
+}
+
+/** FLIP: each new work flies from its museum node to its slot on the wall (transform and opacity only). */
+function fly(lis) {
+  if (reduced()) return;
+  const net = $("#net");
+  lis.forEach((li, i) => {
+    const disc = $(`.node[data-node="${li.dataset.node}"] .disc`, net);
+    const a = disc?.getBoundingClientRect(), b = li.getBoundingClientRect();
+    if (!a || !a.width || !b.width) return;
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+    li.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(${a.width / b.width})`, opacity: 0 },
+      { opacity: 1, offset: 0.2 },
+      { transform: "none", opacity: 1 },
+    ], { duration: 760, delay: i * 80, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+  });
+}
+
+/** The big wall and the handout card, from the page's real state. */
 function renderResult() {
   const s = App.page.ex.state, box = $("#flow-result");
   box.hidden = !s.works.length;
-  if (!s.works.length) return;
-  $("#flow-wall").innerHTML = s.works.slice(0, 8).map((w, i) => {
+  if (!s.works.length) { shown.clear(); return; }
+  const ws = pick(s.works);
+  $("#flow-wall").innerHTML = ws.map((w) => {
     const r = App.page.record(w.id);
     const alt = `${r.title}, ${r.artist && r.artist !== "Unknown" ? `by ${r.artist}, ` : ""}${r.date}`;
-    return `<li class="fw-${esc(r.node)}" style="--i:${i}"><img src="${esc(r.image)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></li>`;
+    return `<li class="fw-${esc(r.node)}" data-id="${esc(w.id)}" data-node="${esc(r.node)}"><img src="${esc(r.image)}" alt="${esc(alt)}" decoding="async" onerror="this.parentNode.classList.add('noimg');this.parentNode.textContent=this.alt"></li>`;
   }).join("");
+  const fresh = $$("#flow-wall li").filter((li) => !shown.has(li.dataset.id));
+  shown.clear();
+  ws.forEach((w) => shown.add(w.id));
+  fly(fresh);
   const h = s.handout, b = s.brief;
   $("#fh-title").textContent = b.title || "Untitled exhibition";
   $("#fh-brief").textContent = [b.audience, b.duration_min ? `${b.duration_min} minutes` : ""].filter(Boolean).join(" · ");
   $("#fh-intro").textContent = h ? h.intro : "Make a handout from the wall below.";
-  const qs = $("#fh-qs");
-  qs.replaceChildren();
-  if (h) s.works.slice(0, 2).forEach((w, i) => {
-    const q = (h.questions[w.id] || defaultQuestions(App.page.record(w.id), h.level, i))[0];
-    if (q) { const li = document.createElement("li"); li.textContent = `${i + 1}. ${q}`; qs.append(li); }
-  });
 }
 
 /** Light the nodes from the wall as it is. */
@@ -75,8 +101,9 @@ export async function runFlow(text) {
       hooks.sendAI(text);
       return;
     }
-    status("Local mode: the docent is reading the bundled copy of each museum. No key, no model call.");
+    status("Reading the bundled copy of each museum. No key, no model call.");
     $("#flow-result").hidden = true;
+    shown.clear();
     ORDER.forEach((n) => setNode(n, "searching"));
     await sleep(500);
     const p = parseRequest(text);
@@ -85,13 +112,14 @@ export async function runFlow(text) {
     if (!res.ok) { ORDER.forEach((n) => setNode(n, "none")); status(res.reason); return; }
     App.page.makeHandout({ level: p.level });
     const c = counts();
-    for (const n of ORDER) { await sleep(380); setNode(n, c[n] ? "done" : "none", c[n]); }
+    for (const n of ORDER) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
     status(`${App.page.ex.state.works.length} works from ${ORDER.filter((n) => c[n]).length} museums are on the wall, with a handout (local mode). Undo is on the wall.`);
     renderResult();
     const box = $("#flow-result");
     box.classList.remove("reveal");
     void box.offsetWidth;
     box.classList.add("reveal");
+    if ($("#flow-wall").getBoundingClientRect().bottom > innerHeight) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     $("#plan-note").textContent = "";
   } finally { busy = false; $("#plan-go").disabled = false; }
 }
@@ -149,9 +177,24 @@ function theme() {
 
 /** The honest mode label. */
 export function syncMode() {
-  $("#mode-label").textContent = hooks.aiOn()
-    ? "AI mode: your key, your model. You approve a card before each museum is asked."
-    : "Local mode: bundled copy of the data, no key, no model call.";
+  const on = hooks.aiOn();
+  $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "Local mode: no key, no AI";
+  $("#ai-open").textContent = on ? "AI settings" : "Connect AI (optional)";
+}
+
+/** The key settings sit in a collapsed panel; the button opens it and "Done" closes it and returns focus. */
+function aiDialog() {
+  const d = $("#ai-dialog"), opener = $("#ai-open");
+  opener.addEventListener("click", () => {
+    d.open = true;
+    const st = $(".ns-settings", d);
+    if (st) st.open = true;
+    d.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+    ($("input", d) || $("summary", d)).focus({ preventScroll: true });
+  });
+  $("#ai-close").addEventListener("click", () => { d.open = false; syncMode(); opener.focus(); });
+  // Saving a key connects the runtime a moment later; re-read the mode then.
+  d.addEventListener("click", (e) => { if (e.target.closest("#ns-apply, #ns-delete-profile")) [600, 2500].forEach((ms) => setTimeout(syncMode, ms)); });
 }
 
 /** @param {{aiOn: () => boolean, sendAI: (text: string) => void}} h  AI-path hooks from site.js. */
@@ -161,12 +204,13 @@ export function initFlow(h) {
   assets();
   watchConsent();
   syncMode();
+  aiDialog();
   document.addEventListener("docent:render", () => { if (!busy) { syncNodes(); renderResult(); } });
-  $("#plan-go").addEventListener("click", () => runFlow($(`#topics [data-topic="${topic}"]`).dataset.prompt));
   $("#topics").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-topic]");
     if (!b) return;
     topic = b.dataset.topic;
+    $("#plan-input").value = b.dataset.prompt;
     $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     runFlow(b.dataset.prompt);
   });

@@ -31,30 +31,26 @@
   <main id="main">
     <section class="hero" id="plan" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">One lesson · three open collections · one wall</p>
         <h1 id="hero-title">Plan an exhibition in thirty seconds.</h1>
-        <p class="lede">Pick a topic. Open Docent asks three open museum collections, hangs a wall of real works and writes a handout you can print.</p>
-        <div class="hero-cta">
-          <button type="button" id="plan-go" class="primary big">Plan an exhibition</button>
-          <p id="mode-label" class="mode-label">Local mode: bundled copy of the data, no key, no model call.</p>
-        </div>
-        <ul class="chips topics" id="topics" aria-label="Choose a topic">
-          <li><button type="button" data-topic="water" data-prompt="Plan a 45-minute lesson on water in art for 12-year-olds" aria-pressed="true"><span class="ico" data-icon="water" aria-hidden="true"></span>Water</button></li>
-          <li><button type="button" data-topic="animals" data-prompt="Plan a 45-minute lesson on animals in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="animals" aria-hidden="true"></span>Animals</button></li>
-          <li><button type="button" data-topic="war" data-prompt="Plan a 45-minute lesson on war in art for 14-year-olds" aria-pressed="false"><span class="ico" data-icon="war" aria-hidden="true"></span>War</button></li>
-          <li><button type="button" data-topic="love" data-prompt="Plan a 45-minute lesson on love in art for 14-year-olds" aria-pressed="false"><span class="ico" data-icon="love" aria-hidden="true"></span>Love</button></li>
-          <li><button type="button" data-topic="night" data-prompt="Plan a 45-minute lesson on night in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="night" aria-hidden="true"></span>Night</button></li>
-          <li><button type="button" data-topic="flowers" data-prompt="Plan a 45-minute lesson on flowers in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="flowers" aria-hidden="true"></span>Flowers</button></li>
-        </ul>
-        <details class="own">
-          <summary>Or describe your own class</summary>
-          <form id="plan-form" class="plan-form">
+        <p class="lede">Pick a topic. Get a wall of real works from three open museums, and a handout you can print.</p>
+        <form id="plan-form" class="plan-form" aria-label="Plan an exhibition">
+          <div class="plan-row">
             <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
-            <textarea id="plan-input" rows="2" maxlength="400" placeholder="Plan a 45-minute lesson on water in art for 12-year-olds"></textarea>
-            <button type="submit" class="primary">Plan it</button>
-          </form>
-        </details>
+            <textarea id="plan-input" rows="1" maxlength="400" placeholder="Water in art for 12-year-olds"></textarea>
+            <button type="submit" id="plan-go" class="primary big">Plan an exhibition</button>
+          </div>
+          <ul class="chips topics" id="topics" aria-label="Or start from a topic">
+            <li><button type="button" data-topic="water" data-prompt="Water in art for 12-year-olds" aria-pressed="true">Water</button></li>
+            <li><button type="button" data-topic="animals" data-prompt="Animals in art for 12-year-olds" aria-pressed="false">Animals</button></li>
+            <li><button type="button" data-topic="night" data-prompt="Night in art for 12-year-olds" aria-pressed="false">Night</button></li>
+            <li><button type="button" data-topic="flowers" data-prompt="Flowers in art for 12-year-olds" aria-pressed="false">Flowers</button></li>
+          </ul>
+        </form>
         <p id="plan-note" class="plan-note" role="status"></p>
+        <div class="mode-row">
+          <span id="mode-label" class="mode-label">Local mode: no key, no AI</span>
+          <button type="button" id="ai-open" class="ghost">Connect AI (optional)</button>
+        </div>
       </div>
 
       <figure class="net" id="net">
@@ -85,27 +81,19 @@
       <div id="flow-result" class="flow-result" hidden>
         <ol id="flow-wall" class="flow-wall" aria-label="The exhibition so far"></ol>
         <div class="flow-handout">
-          <p class="ho-kicker">Handout preview</p>
           <h2 id="fh-title"></h2>
           <p id="fh-brief" class="ho-brief"></p>
           <p id="fh-intro"></p>
-          <ul id="fh-qs"></ul>
-          <p class="flow-links"><a class="button" href="#handout">Open the handout</a> <a class="button ghost" href="#wall">Edit the wall</a></p>
+          <p class="flow-links"><a class="button primary" href="#handout">Open the handout</a> <a class="button" href="#wall">Edit the wall</a></p>
         </div>
       </div>
-      <p class="sources">
-        <span class="badge badge-aic">Chicago</span>
-        <span class="badge badge-cma">Cleveland</span>
-        <span class="badge badge-met">The Met</span>
-        <span>Unofficial nodes built on each museum's open-access data. Every work is CC0 or public domain, with its source.</span>
-      </p>
+      <p class="sources">Chicago, Cleveland and The Met. Open access (CC0), each work linked to its museum.</p>
     </section>
 
     <div class="workspace">
       <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the docent</h2>
         <p>It plans the route, asks each museum node after you approve it, and writes the handout from the museums' own data.</p>
-        <p class="assistant-note">Your messages and this page's exhibition go to the AI provider you choose in ⚙ AI model settings. Your class details never do. Publishing asks you first.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still build the exhibition by hand.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -113,7 +101,12 @@
             <div data-ns-slot="chat"></div>
             <div data-ns-slot="agents"></div>
           </div>
-          <div data-ns-slot="settings"></div>
+          <details id="ai-dialog" class="ai-dialog">
+            <summary id="ai-title">Connect AI (optional)</summary>
+            <p>Your messages and this page's exhibition go to the AI provider you choose. Your class details never do. Without a key everything works locally.</p>
+            <div data-ns-slot="settings"></div>
+            <button type="button" id="ai-close">Done</button>
+          </details>
         </div>
       </section>
 

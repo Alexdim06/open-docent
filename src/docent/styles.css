@@ -241,7 +241,6 @@ body { background: var(--paper) var(--asset-grain, none); }
   radial-gradient(50% 70% at 0% 100%, rgba(127, 187, 224, .13), transparent 60%), #0f0c0a; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 12, 10, .88), rgba(15, 12, 10, .45)); }
 .hero-copy { min-width: 0; }
-.hero .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 700; color: var(--accent); margin: 0 0 14px; }
 .hero h1 { font-size: var(--step-hero); letter-spacing: -.02em; text-wrap: balance; margin: 0 0 .25em; }
 .hero .lede { font-size: clamp(1.05rem, 1vw + .9rem, 1.3rem); color: var(--muted); max-width: 34em; margin: 0; }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 26px 0 18px; }
@@ -255,8 +254,6 @@ body { background: var(--paper) var(--asset-grain, none); }
 .chips button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .ico { width: 1.25em; height: 1.25em; border-radius: 50%; border: 1.5px solid currentColor; opacity: .7; background: center / contain no-repeat; flex: none; }
 .ico.has { border: 0; opacity: 1; }
-.own { margin-top: 16px; color: var(--muted); }
-.own summary { cursor: pointer; font-size: .9rem; font-weight: 600; }
 .plan-form { display: flex; gap: 10px; margin: 10px 0 0; background: color-mix(in srgb, var(--card) 80%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
 .plan-form textarea { border: 0; resize: none; font: 1.1rem/1.4 var(--serif); padding: 8px 10px; background: transparent; }
 .plan-form textarea:focus-visible { outline: none; }
@@ -330,4 +327,55 @@ image.emblem:not([href]) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .big, .edge, .node .ring, .glyph, .glyph path, .reveal .flow-wall li, .reveal .flow-handout { animation: none !important; }
   .glyph path { stroke-dashoffset: 0; }
+}
+
+/* ---- Landing v2: one action, big works, optional AI behind a button. Min 14px text; 12px only for labels. ---- */
+.hero { align-items: start; }
+.plan-form { display: grid; gap: 14px; margin: 26px 0 0; padding: 0; background: none; border: 0; }
+.plan-row { display: flex; gap: 8px; padding: 8px; border: 1px solid var(--field-line); border-radius: 16px; background: color-mix(in srgb, var(--card) 85%, transparent); }
+.plan-row:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.plan-row textarea { flex: 1; min-width: 0; min-height: 48px; border: 0; resize: none; font: 1.1rem/1.4 var(--serif); padding: 10px 12px; background: transparent; color: var(--ink); field-sizing: content; max-height: 6em; }
+.plan-row textarea:focus-visible { outline: none; }
+.plan-row .big { animation: none; white-space: nowrap; min-height: 48px; padding: 0 1.4em; font-size: 1.05rem; }
+.chips button { min-height: 44px; font-size: .95rem; }
+.plan-note { font-size: 1rem; }
+.mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.mode-label { font-size: .9rem; padding: .35em .9em; }
+.mode-row .ghost { min-height: 44px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; background: none; font-size: .95rem; }
+.net-legend { font-size: .9rem; } .flow-status { font-size: 1rem; min-height: 2.8em; }
+.hero .sources { display: block; font-size: .9rem; }
+.node .sub { font-size: 13px; } .node text { font-size: 14px; }
+.flow-wall { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 0; background: none; border: 0; gap: clamp(10px, 1.6vw, 20px); position: relative; z-index: 1; }
+.flow-wall li { aspect-ratio: 4 / 5; box-shadow: 0 16px 34px rgba(0, 0, 0, .55); will-change: transform; }
+.flow-wall img { padding: 8px; }
+.flow-wall li.noimg { font-size: .9rem; }
+.reveal .flow-wall li { animation: none; }
+.flow-result { grid-template-columns: 1fr; }
+.flow-handout { transform: none; display: grid; gap: 4px 24px; grid-template-columns: 1fr auto; align-items: center; }
+.flow-handout h2, .flow-handout p { margin: 0; } .flow-handout #fh-intro { grid-column: 1; }
+.flow-handout .flow-links { grid-column: 2; grid-row: 1 / span 3; }
+.flow-handout .button { min-height: 44px; display: inline-flex; align-items: center; }
+.flow-handout .button.primary { background: #1d1a16; color: #fffdf9; }
+.ai-dialog { max-width: 560px; width: calc(100% - 32px); max-height: 85vh; overflow: auto; background: var(--card); color: var(--ink); border: 1px solid var(--field-line); border-radius: 14px; padding: 22px; font: 16px/1.5 var(--sans); }
+.ai-dialog { max-width: none; margin-top: 12px; }
+.ai-dialog > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+#agent-app .ai-dialog .ns-settings, #agent-app .ai-dialog .ns-settings-body input, #agent-app .ai-dialog .ns-settings-body select, #agent-app .ai-dialog .ns-settings-body button, #agent-app .ai-dialog .ns-hint { font-size: 14px; }
+#agent-app .ai-dialog .ns-settings-body button, #agent-app .ai-dialog .ns-settings-body input, #agent-app .ai-dialog .ns-settings-body select { min-height: 44px; }
+.ai-dialog > button { margin-top: 12px; min-height: 44px; padding: 0 1.4em; }
+.assistant-note, #assistant-status { font-size: .95rem; }
+@media (max-width: 900px) { .hero { align-items: stretch; } .flow-handout { grid-template-columns: 1fr; } .flow-handout .flow-links { grid-column: 1; grid-row: auto; } }
+@media (max-width: 640px) {
+  .topbar nav a { display: none; } .topbar nav #theme-toggle { min-height: 44px; }
+  .hero { padding: 18px 16px 20px; gap: 14px; }
+  .hero h1 { font-size: 2rem; } .hero .lede { font-size: 1rem; }
+  .plan-form { margin-top: 16px; } .plan-row { flex-direction: column; } .plan-row .big { width: 100%; }
+  .plan-row textarea { min-height: 44px; }
+  .node text, .node .sub { display: none; } .net svg { max-height: 150px; }
+  .flow-wall { grid-template-columns: repeat(2, 1fr); } .flow-wall li:nth-child(n+5) { display: none; }
+  .hero .sources { display: none; }
+}
+@media (max-width: 640px) {
+  .topbar { flex-direction: row; align-items: center; flex-wrap: nowrap; } .topbar nav { flex-wrap: nowrap; }
+  .chips { gap: 6px; } .chips button { padding: .4em .8em; }
+  .mode-row { margin-top: 8px; } .plan-note { margin-top: 8px; min-height: 0; }
 }
