@@ -1,85 +1,96 @@
-# QA report, round 7
+# QA report, round 8
 
-Date: 2026-12-19 · QA (independent; did not write the code). Scope: scripted checks on all four origins, the browser walk-through (no model), a dry-run Docent build with production origins into a scratch folder, doc and link check, secret scan (gitleaks on the tree and on history). No real model calls, no pushes, no deploys, no accounts. `.env` was not printed. The four servers were started for this round and stopped at the end (ports 8090–8093 are closed). `build/` was not overwritten. The previous report is kept as `qa/QA-REPORT-round6.md`.
+Date: 2026-12-21 · QA (independent; did not write the code). Scope: scripted checks, build checks, the four local servers, the browser walk-through (no model), the existing real-model result (read only), doc and claim check, secret scan (gitleaks on git history and the working tree, plus a value grep against `.env`). No real model calls, no pushes, no deploys, no accounts. `.env` was not printed. The four servers were started with `npm run serve` for this round and stopped at the end (ports 8090–8093 closed). `build/` was not rebuilt. The previous report is kept as `qa/QA-REPORT-round7.md`.
 
-## Readiness: 53%
+## Readiness: 70%
 
-Average of three parts, each scored 0 to 1, same method as round 6:
+Average of three parts, each scored 0 to 1:
 
-- Scripted and build checks: 0.9. Everything passes except one walk-through check (see defects D1).
-- Real-model flow: 0.0. Not run in this round (no real model calls allowed). Carried over from round 6, where the plan did not complete.
-- Docs and links: 0.7. Description length in DEVPOST is out of spec (D2), and a few README and submission claims are unclear or inconsistent (D3–D6).
+- Scripted and build checks: 1.0. Every command passes, and the walk-through that failed in round 7 (D1) passes 26/26 in this run.
+- Real-model flow: 0.5 (partial). One real run exists (`qa/REAL-MODEL-TEST.md`, Gemini free tier). Planning works: all three nodes contacted, three consent cards approved, a 6-work wall in 33 s, under the 90 s target. The handout failed after 429/503 throttling. The wall matched "water" literally (water jars and a dropper, not paintings of water). This is not zero, and it is not full: the final step of the flow did not complete on the free tier. No new real call was made in this round.
+- Docs and links: 0.6. Numbers in the README and DEVPOST match the runs (1004 = 340 + 324 + 340; conformance 26/1 and 25/1 per site). The README QA section is stale, the AIC license wording still disagrees with the data, and some placeholders remain (D2–D5).
 
-(0.9 + 0.0 + 0.7) / 3 = 53%. Round 6 was 60%.
+(1.0 + 0.5 + 0.6) / 3 = 70%. Round 7 was 53%.
 
-## Scripted checks
+## Scripted and build checks
 
 | Command | Result |
 |---|---|
-| `node --test "src/docent/tests/*.test.mjs"` | 6/6 pass, exit 0 |
+| `node --test "src/docent/tests/*.test.mjs"` | 6/6 pass |
 | `node src/kit/selftest.mjs build/{aic,cma,met}` | 3/3 OK (340 / 324 / 340 records) |
-| `node src/data/validate.mjs` | OK (aic 340, cma 324, met 340, all 1004) |
+| `node src/data/validate.mjs` (`npm run data`) | OK (aic 340, cma 324, met 340, all 1004) |
 | `node qa/starter_wall_mix.mjs` | 16/16 starter walls use all 3 museums |
-| `build_network.mjs … --check` (aic, cma, met, docent) | 4/4 exit 0 |
-| Conformance `check_site.mjs <url> --local-site --scripted-only` | 4/4 PASS: Docent 26 PASS, 1 WARN; each node 25 PASS, 1 WARN (WARN is HTTP on localhost) |
-| `qa/local/walk.mjs shots` | 1 FAIL of 26 checks (D1), 0 console errors |
+| `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (aic, cma, met, docent) | 4/4 exit 0 |
+| `npm run serve` | 4 origins returned HTTP 200: localhost:8090, localhost:8091, 127.0.0.1:8092, [::1]:8093 |
+| `check_site.mjs <url> --local-site --scripted-only` (all 4) | 4/4 PASS. Docent 26 PASS, 1 WARN; each node 25 PASS, 1 WARN (WARN is HTTP on localhost) |
+| `qa/local/walk.mjs shots` | ALL PASS, 26 checks, 0 console errors |
 
-Note: `build_network.mjs --check` writes its bridge files into `build/` (the script's own behaviour; `build/` was not otherwise touched).
+Notes:
 
-## Build outputs and deploy steps
+- `build_network.mjs --check` without `--manifest` exits 1 with "no manifest to find the website action". The check needs the manifest argument. The command is not written out in the README, so this is easy to hit.
+- `build_network.mjs --check` writes its bridge files into `build/` (as in round 7). `build/` was not otherwise touched.
 
-- `_headers` in `build/aic`, `build/cma`, `build/met`, `build/docent`: each has `Access-Control-Allow-Origin: *` and `Content-Type: application/json; charset=utf-8` on `agent-manifest.json`, the `.network.json`, `links.json`, `agent-mcp.json` and `/.well-known/*.json`. The sandbox-worker CSP and the security headers are also present.
-- Dry run of `node src/docent/build.mjs --origins <temp prod.json> --out <scratchpad>` with `https://open-docent-{aic,cma,met}.pages.dev`: exit 0, 1004 works, all three partner URLs swapped in the network, `link_labels`, `allowed_peers` and manifest. No `localhost`, `127.0.0.1` or `[::1]` left in the output. `build/` was not touched.
-- `docs/DEPLOY.md` matches `package.json` (`npm run build` builds the nodes and Docent, `npm run serve` ports 8090–8093) and `src/docent/prod.example.json` (keys aic, cma, met; placeholder REPLACE-* origins, which the build accepts as bare origins). The steps are consistent.
+## Real-model result (read only)
 
-## Walk-through (qa/local/walk.mjs)
+Source: `qa/REAL-MODEL-TEST.md`. Not re-run in this round.
 
-PASS: landing title, empty-wall message, publish dialog and Escape, starter wall of 6 works from all 3 museums, reorder and undo, handout visible and print enabled, skip link first in tab order, landmarks, image alt text, no horizontal overflow on mobile (375 px).
+- Plan (message 1): 33 s, three consent cards, 6 works, 2 per museum, license and link on each work.
+- Handout (message 2): not produced. "Handout Writer could not complete" after throttled calls. The chat gave a plain summary instead.
+- Calls: about 31 upstream calls in the run (5 x 429, 3 x 503), under the cap of 40.
+- Matching: literal. Works with "water" in the title, not works that depict water.
 
-FAIL: "all controls have names" lists two buttons, `ns-save-profile` ("Save setup") and `ns-delete-profile` ("Delete setup"), inside the collapsed AI model settings. The check uses `innerText`, which is empty for elements in a closed `<details>`, so this is probably a check artifact. Not confirmed by hand (D1).
+## Secret scan
+
+- `gitleaks git` (full history): 0 findings.
+- `gitleaks dir` (working tree): 5 findings, all in ignored or untracked paths. 3 are `.env` lines (`.env` is in `.gitignore` and not tracked). 2 are in `vendor/agentic-web/tests/…` (`vendor/` is in `.gitignore` and not tracked). Round 7 counted 4 here; the count is now 5 (3 in `.env`).
+- Values from `.env` (3 keys, length 8 or more): 0 occurrences in tracked files and 0 in the full `git log --all -p` history. Only counts were checked; no value was printed.
+- `git ls-files` contains no `.env`, `vendor/` or `build/` paths.
+
+## Claims checked (README and DEVPOST)
+
+- Numbers match: 1004 = 340 + 324 + 340 in the data, the selftest, the README and DEVPOST. Conformance 26 PASS / 1 WARN (Docent) and 25 PASS / 1 WARN (each node) match this run.
+- Real-model text matches `qa/REAL-MODEL-TEST.md`: DEVPOST line 25 (33 s, 3 museums, 6 works, 429/503 stopped the handout) and README line 131 (free Gemini hit 429/503, handout not finished). Both state the limit honestly.
+- Gaps in the same claims: neither the README nor DEVPOST says that the wall matched "water" literally. Both describe the wall as if it were topical.
 
 ## Defects
 
-- D1. Walk check "all controls have names" fails on the two setup buttons. Probably a false positive from the closed `<details>`, but it has not been verified by hand. Action: open the AI settings and check the accessible names.
-- D2. `submission/DEVPOST.md` description is about 515 words by `wc -w`. The header says "about 440 words", and the CHECKLIST asks for 300–450. Action: cut the description to 450 words or fewer and fix the header.
-- D3. README test table: "Total 34/34 checks pass" does not add up from the listed rows (6 + 3 + 1 + 4 + 1 + 4 conformance = 19 items). Action: state the real count or drop the total.
-- D4. README data table says AIC is "CC0, except descriptions", but `src/data/out/aic.json` has all 340 records labelled "Public Domain" (CMA and The Met are all CC0). The license wording in the README and the catalog row should follow the data.
-- D5. `submission/SCREENSHOTS.md` asks for shot 05 as a node detail view; `docs/screenshots/05-collection-node.png` shows the node home (as its own notes say). Action: retake, or update the list.
-- D6. `submission/CATALOG-ROW.md` rows start with `|TODO https://…` (broken table syntax) and the Agent URL link includes the literal `TODO`. Placeholder work, but the rows are not ready to paste.
-- D7 (open from round 6, not fixed): the two classification values in the snapshot (`cma:142815`, `met:452795`) are still in the data files. Not checked against the source in this round.
-
-Resolved since round 6: `qa/QA-REPORT.md` is renamed to `qa/QA-REPORT-round6.md`; this file is now the round 7 report, so the README link works.
-
-## Claims checked
-
-- Numbers: 1004 = 340 (aic) + 324 (cma) + 340 (met) in the data, the selftest and the README. Conformance counts in the README (Docent 26 PASS / 1 WARN; nodes 25 / 1) match this round's run.
-- Flow: the consent card shows the first 140 characters of the request (`ui.js:978`) and has an "Always allow" button (`ui.js:981`), both in the runtime. The publish confirmation reads "Publish the link" / "Keep editing" (`site.js:29-30`). Buttons "Plan it", "Publish link…", "Make handout", "Print or save as PDF" match `index.html`. Handout credits list the museums (`docent.js:255`).
-- Default model `alibaba/qwen3.8-flash` (`make_node.mjs:120`) matches the README.
-- Node tool names (`search_collection`, `get_artwork`, `collection_facts`) match `make_node.mjs:198`.
-- Unverified: the Groq "8000 tokens a minute" figure (README and DEVPOST), the "Otari" default model on a live account, and the "26.7 s" length of the reference clip.
-
-## Claude / Anthropic text in public files
-
-Checked: `README.md`, `LICENSE`, `NOTICE`, `src/docent`, `src/kit`, `src/nodes`, `src/contracts`, `src/data/README.md`, `docs/`. The only hits are artist names ("Claude Monet") in sample data, not product text. The "Anthropic ↗" link is in the runtime's provider picker, which is exempt. No other Claude or Anthropic text found.
-
-## Secret scan (gitleaks)
-
-- Working tree (`gitleaks dir`): 4 findings, all outside the repository's tracked files. Two are `.env` lines (ignored by `.gitignore`, not tracked). Two are in `vendor/agentic-web/tests/…` (ignored; `vendor/` is not part of the repo). `git ls-files` shows no `.env` or `vendor/` files.
-- History (`gitleaks git`, 9 commits): no leaks found.
-- `.gitignore` covers `.env`, `.env.*` (except `.env.example`), `build/`, `qa/local/`, `submission/`, `STATUS.md`, `RULES.md`, `PLAN.md`, `research/`, and `vendor/`.
+- D1 (round 7, "all controls have names" in the walk): not reproduced. The walk passes 26/26 in this run. I did not change the walk script or the app code, so I did not verify the cause of the change. Closed for this round.
+- D2. README data table (line 200) says AIC is "Open access (CC0 / public domain), except descriptions: CC BY 4.0". `src/data/out/aic.json` has all 340 records labelled "Public Domain", and there is no CC BY label in the data. Fix the README text and the catalog row to match the data, or add the CC BY label to the data if it is true. Still open from round 7 (D4).
+- D3. README "Tests and QA" section is stale and mixes units:
+  - It cites round 6 and the link points to the report; it should cite round 8.
+  - "Total 34/34 checks pass" adds 16 starter walls and 3 selftests to conformance and unit counts. The conformance row is 4 sites, not the 52 checks it holds. Use one unit and state it.
+  - "The browser walk-through was done in round 1 only" and "Secret scan with gitleaks (only a regex scan so far)" are no longer true (round 7 and round 8 ran both).
+  - "A real model call (P2), BYOK with a real key, … the 90 s limit" is listed as not verified, but `qa/REAL-MODEL-TEST.md` has a real run (plan 33 s). Update the line to say what was run, and what was not (handout, repeat runs, paid key).
+- D4. `submission/DEVPOST.md` description heading says "418 words". The section counts 451 words by `awk` (cut at the next `##`). The CHECKLIST asks for 300–450. Fix the count or the text (cut about 5 words).
+- D5. Placeholders before submission (expected, but not ready to paste):
+  - README line 13: live demo link is `https://TODO-docent.pages.dev`.
+  - `submission/CATALOG-ROW.md`: 5 TODO markers.
+  - `submission/DEVPOST.md`: 12 TODO markers, including the Otari account and feedback.
+  - `submission/VIDEO-SCRIPT.md`: 1 TODO.
+- D6. The wall match limit (literal, not topical) is not stated in the README or DEVPOST (see the claims section above). Add one line to the honest-limits paragraph.
+- D7 (round 7 D7, carried). The two classification values in the snapshot (`cma:142815`, `met:452795`) are still in the data. Not checked against the source in this round.
+- D8 (carried). Round 7 D5 (`submission/SCREENSHOTS.md` shot 05 is the node home, not a node detail view) and D6 (`submission/CATALOG-ROW.md` broken table rows) were not re-checked in this round. D6 is still visible as TODO-prefixed rows.
 
 ## Definition of Done (PLAN.md), item by item
 
-- Stage 1 conformance PASS on the 4 live URLs: not done (no live URLs). Localhost only: PASS.
-- Public repo at github.com/Alexdim06, CV quality, push only after approval: not done (nothing pushed).
-- Premium README: GIF at the top (`docs/demo.gif`) yes, badges yes, live demo link not yet ("coming soon"), Mermaid architecture and sequence diagrams yes, "How it works" yes, local run yes, stack yes, tests and QA yes, license yes.
-- Author Aleksandar Dimitrov in README, LICENSE and DEVPOST: yes in README and DEVPOST; LICENSE not reviewed line by line this round.
-- Pre-push secret scan and `.gitignore` check: done, see above.
+- Stage 1: conformance PASS on the 4 live URLs. Not done: nothing is deployed (deploy needs manager approval). Localhost `--scripted-only` PASS on all 4.
+- Stage 1: QA round at 95% or more against RULES.md. Not met: 70%.
+- Public repo at github.com/Alexdim06, push only after approval. Not done: no push in this round.
+- Premium README:
+  - Done: demo GIF at the top (`docs/demo.gif`), badges, Mermaid architecture, "How it works", local run, stack, license.
+  - Not done: live demo link (still TODO, D5). Test and QA section is stale (D3).
+- Author Aleksandar Dimitrov in README, LICENSE and DEVPOST: done (LICENSE line 189 "Copyright 2026 Aleksandar Dimitrov"; README and DEVPOST).
+- Pre-push secret scan and `.gitignore` check: done this round. gitleaks git 0 findings; dir 5 findings, all ignored or untracked (D-secrets above). `.gitignore` covers `.env`, `build/`, `vendor/`, `qa/local/`.
+- Every build passes `build_network.mjs --check` and conformance: done (4/4 and 4/4 local).
 
 ## Unverified
 
-- A real model call (P2), BYOK with a real key, the 90 s limit, the end-to-end plan on a free model.
-- Conformance on live HTTPS URLs (not deployed); the `check_partner.mjs` step against live URLs.
-- Hand check of D1 (the two setup buttons' accessible names) and the Groq rate figure.
-- Live video and screenshots (only the local reference clip and local screenshots exist).
-- The D7 classification values against the source records.
+- Live HTTPS conformance (no deploy).
+- Real model handout and repeat runs (no real calls allowed in this round).
+- The Groq "8000 tokens a minute" figure and the Otari default model on a live account (carried from round 7).
+
+## Top 3 improvements by score impact
+
+1. Handout reliability on the free tier (real-model dimension, 0.5 to about 0.8, about +10 points). Retry 429/503 with backoff and a small call cap, and make the handout fall back to a local sheet instead of a chat summary. Then re-run one real test (needs a manager decision on the call budget).
+2. Docs fix (docs dimension, 0.6 to about 0.9, about +10 points). Update the README QA section to round 8 numbers, use one unit for the test total, correct the AIC license line (D2), state the literal wall-match limit (D6) in README and DEVPOST, and cut the DEVPOST description to 450 words or fewer (D4). This takes under an hour and needs no model calls.
+3. Live deploy and live conformance (DoD Stage 1, not in the score formula, but a hard gate). Deploy the 4 origins and run `check_site.mjs` on the live HTTPS URLs. Needs manager approval, then the README live link and the catalog rows can be filled in (D5).
