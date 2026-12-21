@@ -87,9 +87,9 @@ class DocentPage {
     return r;
   }
 
-  /** After a chat turn: if the visitor asked for a handout and the writer agent left none, build it from the wall. */
+  /** After any chat turn: if the wall has works and no handout exists, build it locally so the Handout section always shows. */
   ensureHandout(text) {
-    if (!/handout/i.test(text) || this.ex.state.handout || !this.ex.state.works.length) return null;
+    if (this.ex.state.handout || !this.ex.state.works.length) return null;
     const level = /\b(primary|secondary|adult)\b/i.exec(text)?.[1].toLowerCase() || parseRequest(this.ex.state.brief.audience).level;
     return this.makeHandout({ level });
   }

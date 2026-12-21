@@ -59,8 +59,11 @@ export class AssistantMount {
       });
       AssistantMount.engine = booted.engine;
       const streamTurn = booted.engine.streamTurn.bind(booted.engine);
-      booted.engine.streamTurn = (text, opts) =>
-        withAfter(withLocalFallback(streamTurn(text, opts), () => (shouldReplan(text, App.page.ex.state.works.length > 0) ? App.page.quickPlan(text) : null)), () => App.page.ensureHandout(text));
+      booted.engine.streamTurn = (text, opts) => {
+        const brief0 = JSON.stringify(App.page.ex.state.brief);
+        const needLocal = () => !App.page.ex.state.works.length || JSON.stringify(App.page.ex.state.brief) !== brief0;
+        return withAfter(withLocalFallback(streamTurn(text, opts), () => (shouldReplan(text, App.page.ex.state.works.length > 0) ? App.page.quickPlan(text) : null), needLocal), () => App.page.ensureHandout(text));
+      };
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

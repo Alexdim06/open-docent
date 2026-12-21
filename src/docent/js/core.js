@@ -389,6 +389,7 @@ export function parseRequest(text) {
 
 // ---- AI provider fallback ---------------------------------------------------------
 export const AI_DOWN_NOTE = "AI unavailable, showing local results";
+export const TIMEOUT_NOTE = "AI timed out, showing local results";
 
 /** True for a provider that cannot be reached: network error, HTTP 4xx/5xx or 429. */
 export function isProviderFailure(e) {
@@ -397,12 +398,14 @@ export function isProviderFailure(e) {
 }
 
 /** Wrap a turn stream: on a provider failure run `fallback` (local search) and end with the short note. */
-export function withLocalFallback(stream, fallback) {
+export function withLocalFallback(stream, fallback, needLocal = () => false) {
   async function* run() {
     try { yield* stream; } catch (e) {
-      if (!isProviderFailure(e)) throw e;
+      const timeout = e?.name === "TimeoutError";
+      // Other errors (incl. the 90 s message limit) fall back only while the wall is still unusable.
+      if (!isProviderFailure(e) && !needLocal()) throw e;
       fallback();
-      throw new Error(AI_DOWN_NOTE);
+      throw new Error(timeout ? TIMEOUT_NOTE : AI_DOWN_NOTE);
     }
   }
   return Object.assign(run(), { steer: (t) => stream.steer?.(t) });

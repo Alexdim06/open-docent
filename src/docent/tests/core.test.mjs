@@ -177,3 +177,31 @@ test("selectWorks on real data: obviously wrong titles stay out", async () => {
   const sig = /love|lover|couple|kiss|marriage|wedding|embrace|bride|romance|heart|cupid/i;
   for (const x of selectWorks(all, "love", 6).picked) { const r = all.find((a) => a.id === x.id); assert.ok(sig.test(r.title + " " + (r.tags || []).join(" ") + " " + (r.description || "")), "love: weak " + r.title); }
 });
+
+test("90 s timeout or any error with an empty wall runs the local plan", async () => {
+  const { withLocalFallback, TIMEOUT_NOTE } = await import("../js/core.js");
+  let now = 0; // injected clock: the stream runs past the 90 s deadline, then aborts
+  async function* slow() { now += 90_001; throw new DOMException("out of time", "TimeoutError"); }
+  let ran = 0, wall = 0;
+  await assert.rejects(async () => { for await (const _ of withLocalFallback(slow(), () => ran++, () => wall === 0)); }, { message: TIMEOUT_NOTE });
+  assert.ok(now > 90_000); assert.equal(ran, 1);
+  wall = 3; // wall filled, brief unchanged: the timeout is rethrown, no re-plan
+  await assert.rejects(async () => { for await (const _ of withLocalFallback(slow(), () => ran++, () => wall === 0)); }, { name: "TimeoutError" });
+  assert.equal(ran, 1);
+  async function* boom() { throw new Error("boom"); }
+  await assert.rejects(async () => { for await (const _ of withLocalFallback(boom(), () => ran++, () => true)); }, { message: "AI unavailable, showing local results" });
+  assert.equal(ran, 2);
+});
+
+test("ensureHandout builds the handout after any reply when the wall has works", async () => {
+  // docent.js fetches data at import, so load the method from source.
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../js/docent.js", import.meta.url), "utf8");
+  const body = /ensureHandout\(text\) (\{[\s\S]*?\n  \})/.exec(src)[1];
+  const parseRequest = () => ({ level: "adult" });
+  const ensure = new Function("parseRequest", `return function ensureHandout(text) ${body}`)(parseRequest);
+  const fake = { ex: { state: { handout: null, works: [{ id: "a" }], brief: { audience: "adults" } } }, made: 0, makeHandout() { this.made++; return { ok: true }; } };
+  ensure.call(fake, "What is this painting?");
+  assert.equal(fake.made, 1);
+  fake.ex.state.handout = {}; ensure.call(fake, "x"); assert.equal(fake.made, 1);
+});
