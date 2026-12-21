@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("open-docent:theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Open Docent · plan a lesson from three open museum collections</title>
   <meta name="description" content="Describe a lesson or museum visit. Open Docent builds a cross-museum virtual exhibition and a printable class handout from open-access (CC0) collections.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="stylesheet" href="styles.css">
+  <!--og-->
   <script type="module" src="js/docent.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -21,26 +24,75 @@
       <a href="#finder">Find works</a>
       <a href="#handout">Handout</a>
       <a href="#about">About the data</a>
+      <button type="button" id="theme-toggle" class="ghost small" aria-label="Switch theme">Theme</button>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="plan" aria-labelledby="hero-title">
-      <p class="eyebrow">One lesson · three open collections · one wall</p>
-      <h1 id="hero-title">What are you teaching?</h1>
-      <p class="lede">Describe your class and theme. The docent asks three open museum collections, hangs a virtual exhibition and writes a handout you can print.</p>
-      <form id="plan-form" class="plan-form">
-        <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
-        <textarea id="plan-input" rows="2" maxlength="400" placeholder="Plan a 45-minute lesson on water in art for 12-year-olds"></textarea>
-        <button type="submit" class="primary">Plan it</button>
-      </form>
-      <ul class="chips" aria-label="Examples">
-        <li><button type="button" data-prompt="Plan a 45-minute lesson on water in art for 12-year-olds">Water in art · age 12</button></li>
-        <li><button type="button" data-prompt="Plan a 30-minute lesson on animals in art for 8-year-olds">Animals · age 8</button></li>
-        <li><button type="button" data-prompt="Plan a 60-minute visit about portraits for adults">Portraits · adults</button></li>
-        <li><button type="button" data-prompt="Plan a 40-minute lesson on music in art for 15-year-olds">Music · age 15</button></li>
-      </ul>
-      <p id="plan-note" class="plan-note" role="status"></p>
+      <div class="hero-copy">
+        <p class="eyebrow">One lesson · three open collections · one wall</p>
+        <h1 id="hero-title">Plan an exhibition in thirty seconds.</h1>
+        <p class="lede">Pick a topic. Open Docent asks three open museum collections, hangs a wall of real works and writes a handout you can print.</p>
+        <div class="hero-cta">
+          <button type="button" id="plan-go" class="primary big">Plan an exhibition</button>
+          <p id="mode-label" class="mode-label">Local mode: bundled copy of the data, no key, no model call.</p>
+        </div>
+        <ul class="chips topics" id="topics" aria-label="Choose a topic">
+          <li><button type="button" data-topic="water" data-prompt="Plan a 45-minute lesson on water in art for 12-year-olds" aria-pressed="true"><span class="ico" data-icon="water" aria-hidden="true"></span>Water</button></li>
+          <li><button type="button" data-topic="animals" data-prompt="Plan a 45-minute lesson on animals in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="animals" aria-hidden="true"></span>Animals</button></li>
+          <li><button type="button" data-topic="war" data-prompt="Plan a 45-minute lesson on war in art for 14-year-olds" aria-pressed="false"><span class="ico" data-icon="war" aria-hidden="true"></span>War</button></li>
+          <li><button type="button" data-topic="love" data-prompt="Plan a 45-minute lesson on love in art for 14-year-olds" aria-pressed="false"><span class="ico" data-icon="love" aria-hidden="true"></span>Love</button></li>
+          <li><button type="button" data-topic="night" data-prompt="Plan a 45-minute lesson on night in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="night" aria-hidden="true"></span>Night</button></li>
+          <li><button type="button" data-topic="flowers" data-prompt="Plan a 45-minute lesson on flowers in art for 12-year-olds" aria-pressed="false"><span class="ico" data-icon="flowers" aria-hidden="true"></span>Flowers</button></li>
+        </ul>
+        <details class="own">
+          <summary>Or describe your own class</summary>
+          <form id="plan-form" class="plan-form">
+            <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
+            <textarea id="plan-input" rows="2" maxlength="400" placeholder="Plan a 45-minute lesson on water in art for 12-year-olds"></textarea>
+            <button type="submit" class="primary">Plan it</button>
+          </form>
+        </details>
+        <p id="plan-note" class="plan-note" role="status"></p>
+      </div>
+
+      <figure class="net" id="net">
+        <svg viewBox="0 0 640 320" role="img" aria-labelledby="net-title net-desc" focusable="false">
+          <title id="net-title">Agent network</title>
+          <desc id="net-desc">The Docent agent connected to the Chicago, Cleveland and Met collection nodes. Each node lights up when it has contributed works.</desc>
+          <path class="edge" data-node="aic" d="M148 160 C 270 160, 300 56, 492 56"/>
+          <path class="edge" data-node="cma" d="M148 160 L 492 160"/>
+          <path class="edge" data-node="met" d="M148 160 C 270 160, 300 264, 492 264"/>
+          <g class="glyph" data-node="aic" transform="translate(300 84)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
+          <g class="glyph" data-node="cma" transform="translate(320 160)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
+          <g class="glyph" data-node="met" transform="translate(300 236)"><rect x="-22" y="-14" width="44" height="28" rx="5"/><path d="M-9 0l6 6 11-12"/></g>
+          <g class="node docent" data-state="idle" transform="translate(100 160)"><circle class="ring" r="48"/><circle class="disc" r="44"/><text class="abbr" y="-2">Docent</text><text class="sub" y="16">agent</text></g>
+          <g class="node" data-node="aic" data-state="idle" transform="translate(540 56)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">Chicago</text><text class="sub" y="16"></text></g>
+          <g class="node" data-node="cma" data-state="idle" transform="translate(540 160)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">Cleveland</text><text class="sub" y="16"></text></g>
+          <g class="node" data-node="met" data-state="idle" transform="translate(540 264)"><circle class="ring" r="44"/><circle class="disc" r="40"/><image class="emblem" width="64" height="64" x="-32" y="-32" hidden="" /><text class="abbr" y="-2">The Met</text><text class="sub" y="16"></text></g>
+        </svg>
+        <figcaption>
+          <p id="flow-status" class="flow-status" role="status" aria-live="polite">Waiting for a topic.</p>
+          <ul class="net-legend" aria-label="Museum nodes">
+            <li data-node="aic"><span class="dot"></span>Chicago <span class="st">idle</span></li>
+            <li data-node="cma"><span class="dot"></span>Cleveland <span class="st">idle</span></li>
+            <li data-node="met"><span class="dot"></span>The Met <span class="st">idle</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <div id="flow-result" class="flow-result" hidden>
+        <ol id="flow-wall" class="flow-wall" aria-label="The exhibition so far"></ol>
+        <div class="flow-handout">
+          <p class="ho-kicker">Handout preview</p>
+          <h2 id="fh-title"></h2>
+          <p id="fh-brief" class="ho-brief"></p>
+          <p id="fh-intro"></p>
+          <ul id="fh-qs"></ul>
+          <p class="flow-links"><a class="button" href="#handout">Open the handout</a> <a class="button ghost" href="#wall">Edit the wall</a></p>
+        </div>
+      </div>
       <p class="sources">
         <span class="badge badge-aic">Chicago</span>
         <span class="badge badge-cma">Cleveland</span>

@@ -2,7 +2,7 @@
 //   node src/docent/build.mjs [--origins prod.json] [--out build/docent]
 // --origins: JSON {aic, cma, met} with each Collection Node's origin (default: origins.json,
 // the local-dev origins). The partner URLs in the network and manifest are swapped for them.
-import { cp, mkdir, readFile, rm, writeFile, access } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile, access } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -44,6 +44,16 @@ for (const r of records) {
 }
 await writeFile(join(OUT, "data/collection.json"), JSON.stringify(records));
 if (await exists(join(dataDir, "img"))) await cp(join(dataDir, "img"), join(OUT, "img"), { recursive: true });
+
+// Optional art: research/assets/ -> assets/ with a manifest the page reads. No files, no change.
+const ART = join(ROOT, "research/assets");
+const art = (await exists(ART)) ? (await readdir(ART)).filter((f) => /\.(png|webp|jpe?g|svg)$/i.test(f)) : [];
+await mkdir(join(OUT, "assets"), { recursive: true });
+for (const f of art) await cp(join(ART, f), join(OUT, "assets", f));
+await writeFile(join(OUT, "assets/manifest.json"), JSON.stringify({ files: art }));
+const og = art.find((f) => /^og\./i.test(f));
+const page = await readFile(join(OUT, "index.html"), "utf8");
+await writeFile(join(OUT, "index.html"), page.replace("<!--og-->", og ? `<meta property="og:image" content="assets/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ""));
 
 // Cloudflare Pages headers, as the Collection Nodes use: CORS on the public agent files.
 const cors = ["/agent-manifest.json", "/open_docent.network.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];

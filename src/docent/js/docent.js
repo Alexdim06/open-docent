@@ -164,6 +164,7 @@ class DocentPage {
     this.renderWall();
     this.renderFinder();
     this.renderHandout();
+    document.dispatchEvent(new CustomEvent("docent:render"));
     if (focusId && document.activeElement?.id !== focusId) document.getElementById(focusId)?.focus();
   }
 

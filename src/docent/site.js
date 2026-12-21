@@ -2,6 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/docent.js";
+import { initFlow, runFlow } from "./js/flow.js";
 import { withLocalFallback, withAfter, shouldReplan, hardenFetch } from "./js/core.js";
 
 /**
@@ -330,47 +331,30 @@ AssistantMount.syncPrivateDetails = function syncPrivateDetails() {
   }
 };
 
-/** The landing prompt: to the docent when a key is set, otherwise the no-key quick plan. */
-AssistantMount.plan = function plan(text) {
-  const note = document.querySelector("#plan-note");
-  const engine = AssistantMount.engine;
+/** The landing prompt to the docent (AI path): fill the chat, send, and show the chat. */
+AssistantMount.sendAI = function sendAI(text) {
   const input = document.querySelector("#ns-input");
-  if (engine && !AssistantMount.needsKey(engine) && input) {
-    input.value = text;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    document.querySelector("#ns-send")?.click();
-    note.textContent = "Sent to the docent. Watch the wall fill as it works.";
-    document.querySelector("#assistant").scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-  const r = App.page.quickPlan(text);
-  note.textContent = r.added
-    ? `No AI key yet, so I searched the bundled collections for “${r.theme}” and put ${r.added} works on the wall. Edit them, or add a key in ⚙ AI model settings to let the docent plan with the museum nodes.`
-    : `No AI key yet. I searched the bundled collections for “${r.theme}”: ${r.found} matches below. Add works to the wall, or add a key in ⚙ AI model settings.`;
-  const handoutLevel = document.querySelector("#handout-level");
-  if (handoutLevel) handoutLevel.value = r.level;
-  document.querySelector(r.added ? "#wall" : "#finder").scrollIntoView({ behavior: "smooth", block: "start" });
+  input.value = text;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  document.querySelector("#ns-send")?.click();
+  document.querySelector("#assistant").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 };
+AssistantMount.aiOn = () => !!(AssistantMount.engine && !AssistantMount.needsKey(AssistantMount.engine) && document.querySelector("#ns-input"));
 
 if (typeof document !== "undefined") {
   const form = document.querySelector("#plan-form");
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = form.querySelector("textarea").value.trim() || form.querySelector("textarea").placeholder;
-    AssistantMount.plan(text);
+    runFlow(text);
   });
   form?.querySelector("textarea").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
-  });
-  document.querySelector(".chips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("button[data-prompt]");
-    if (!chip) return;
-    form.querySelector("textarea").value = chip.dataset.prompt;
-    form.requestSubmit();
   });
 }
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
   await AssistantMount.start();
+  initFlow({ aiOn: AssistantMount.aiOn, sendAI: AssistantMount.sendAI });
 }
