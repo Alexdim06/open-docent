@@ -192,7 +192,9 @@ function aiDialog() {
     d.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
     ($("input", d) || $("summary", d)).focus({ preventScroll: true });
   });
-  $("#ai-close").addEventListener("click", () => { d.open = false; syncMode(); opener.focus(); });
+  const close = () => { d.open = false; syncMode(); opener.focus(); };
+  $("#ai-close").addEventListener("click", close);
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { e.stopPropagation(); close(); } });
   // Saving a key connects the runtime a moment later; re-read the mode then.
   d.addEventListener("click", (e) => { if (e.target.closest("#ns-apply, #ns-delete-profile")) [600, 2500].forEach((ms) => setTimeout(syncMode, ms)); });
 }

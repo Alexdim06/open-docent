@@ -344,7 +344,7 @@ image.emblem:not([href]) { display: none; }
 .mode-row .ghost { min-height: 44px; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; background: none; font-size: .95rem; }
 .net-legend { font-size: .9rem; } .flow-status { font-size: 1rem; min-height: 2.8em; }
 .hero .sources { display: block; font-size: .9rem; }
-.node .sub { font-size: 13px; } .node text { font-size: 14px; }
+.node .ini { display: none; } .node .sub { font-size: 13px; } .node text { font-size: 14px; }
 .flow-wall { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 0; background: none; border: 0; gap: clamp(10px, 1.6vw, 20px); position: relative; z-index: 1; }
 .flow-wall li { aspect-ratio: 4 / 5; box-shadow: 0 16px 34px rgba(0, 0, 0, .55); will-change: transform; }
 .flow-wall img { padding: 8px; }
@@ -370,7 +370,7 @@ image.emblem:not([href]) { display: none; }
   .hero h1 { font-size: 2rem; } .hero .lede { font-size: 1rem; }
   .plan-form { margin-top: 16px; } .plan-row { flex-direction: column; } .plan-row .big { width: 100%; }
   .plan-row textarea { min-height: 44px; }
-  .node text, .node .sub { display: none; } .net svg { max-height: 150px; }
+  .node text:not(.ini), .node .sub { display: none; } .node .ini { display: block; fill: var(--c); font: 700 22px var(--sans); } .net svg { max-height: 150px; }
   .flow-wall { grid-template-columns: repeat(2, 1fr); } .flow-wall li:nth-child(n+5) { display: none; }
   .hero .sources { display: none; }
 }
@@ -378,4 +378,16 @@ image.emblem:not([href]) { display: none; }
   .topbar { flex-direction: row; align-items: center; flex-wrap: nowrap; } .topbar nav { flex-wrap: nowrap; }
   .chips { gap: 6px; } .chips button { padding: .4em .8em; }
   .mode-row { margin-top: 8px; } .plan-note { margin-top: 8px; min-height: 0; }
+}
+
+/* ---- Mobile tap targets (44px) and the toast ---- */
+.toast { display: flex; align-items: center; gap: 10px; }
+.toast button { background: transparent; color: var(--paper); border-color: currentColor; min-height: 32px; padding: 0 .7em; }
+@media (max-width: 640px) {
+  button, .button, input:not([type="checkbox"]):not([type="radio"]), select, summary { min-height: 44px; }
+  .brand, .src, .site-foot a, .about a, summary, .toast a, .toast button { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand, .src { padding: 0 4px; }
+  .card-actions button, button.small { padding: 0 .9em; }
+  .toast { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); padding: 2px 6px 2px 14px; font-size: .9rem; }
+  .toast button { min-height: 44px; min-width: 44px; }
 }

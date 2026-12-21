@@ -269,10 +269,12 @@ class DocentPage {
 
   toast(text, href) {
     const t = $("#toast");
-    t.innerHTML = href ? `${esc(text)} <a href="${esc(href)}">Show</a>` : esc(text);
+    t.setAttribute("aria-live", "polite");
+    t.innerHTML = (href ? `${esc(text)} <a href="${esc(href)}">Show</a>` : esc(text)) + ` <button type="button" aria-label="Dismiss">\u00d7</button>`;
+    t.querySelector("button").onclick = () => { t.hidden = true; };
     t.hidden = false;
     clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
+    this.toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
   }
 
   // ---- shared view ---------------------------------------------------------------
