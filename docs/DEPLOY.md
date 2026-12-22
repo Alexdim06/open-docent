@@ -55,5 +55,5 @@ node scripts/fill_urls.mjs                   # replaces https://TODO-<aic|cma|me
 The README live links sit in one block between `LIVE-URLS:START` and `LIVE-URLS:END`.
 
 ## Deploy notes
-- Last deployed commit: `cc59b17`. The live version may be behind the repo until the next deploy.
-- Live conformance was last run 2026-12-21 (`qa/live-check.txt`, PASS on all 4 URLs) on that older deploy. Re-run `scripts/postdeploy.sh` after the next deploy.
+- Last deployed code: `2564b5c`.
+- Live conformance was last run 2026-12-22 (PASS on all 4 URLs). Re-run `scripts/postdeploy.sh` after each deploy.
