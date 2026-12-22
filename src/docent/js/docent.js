@@ -64,6 +64,17 @@ class DocentPage {
     if (r.ok) this.finder.query = args.theme;
     return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more } : r;
   }
+  /** One undoable step: the museum goes, the wall fills up again and the handout is made again for the new wall. */
+  leaveOutMuseum({ museum, out = true }) {
+    const h = this.ex.state.handout, before = new Set(this.ex.state.works.map((w) => w.id));
+    const r = this.ex.leaveOut(this.records, museum, out);
+    if (r.ok && h && !this.ex.state.handout && this.ex.state.works.length) {
+      const works = this.ex.state.works.filter((w) => h.questions[w.id]).map((w) => ({ id: w.id, questions: h.questions[w.id] }));
+      this.makeHandout({ level: h.level, works }, this.handoutPrivate || undefined);
+      this.ex.history.pop();
+    }
+    return this.commit(r, { left_out: this.ex.state.left_out, added: this.ex.state.works.filter((w) => !before.has(w.id)).map((w) => w.id) });
+  }
   undo() { return this.commit(this.ex.undo()); }
 
   /**
@@ -80,7 +91,7 @@ class DocentPage {
       const qs = (Array.isArray(w.questions) ? w.questions : []).map((q) => String(q).trim()).filter(Boolean);
       if (qs.length) questions[w.id] = qs.slice(0, 3).map((q) => q.slice(0, 220));
     }
-    const handout = { level, intro: String(intro || "").trim().slice(0, 900) || defaultIntro(this.ex.state.brief, level, this.ex.state.works.length), questions, made_at: new Date().toISOString() };
+    const handout = { level, intro: String(intro || "").trim().slice(0, 900) || defaultIntro(this.ex.state.brief, level, this.ex.state.works.length, new Set(this.ex.state.works.map((w) => this.record(w.id).node)).size), questions, made_at: new Date().toISOString() };
     this.handoutPrivate = priv;
     const r = this.commit(this.ex.setHandout(handout), { level, works: this.ex.state.works.length });
     if (r.ok) this.toast("Handout ready.", "#handout");
@@ -127,7 +138,7 @@ class DocentPage {
     this.finder.query = theme;
     // One search per museum, so every museum can contribute.
     const want = wantedWorks(p.count, p.duration_min);
-    const { picked, more } = selectWorks(this.records, theme, want);
+    const { picked, more } = selectWorks(this.ex.allowed(this.records), theme, want);
     const found = [...picked, ...more];
     let added = 0;
     if (!this.ex.state.works.length) {

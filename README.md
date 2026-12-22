@@ -31,6 +31,16 @@ Also: [home](docs/screenshots/01-home-docent.png), [a Collection Node](docs/scre
 
 Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
 
+## The teacher decides who is asked
+
+Press **Leave out** next to a museum. Its works leave the wall, the best matches from the other museums take their places, and every other work keeps its position and its note. The handout is made again. One Undo brings everything back.
+
+![Leaving out Chicago: four works are replaced, two stay in place](docs/screenshots/09-leave-out.png)
+
+The rule lives in the page, not in the prompt: a plan that contains a work from a museum you left out is refused, whether you or an agent made it ([test](src/docent/tests/core.test.mjs)). This is why the museums are separate sites and not one database: each can be asked, declined or replaced on its own.
+
+Judging? [JUDGES.md](JUDGES.md) is a two-minute path with the proof for each claim.
+
 ## Checked, not promised
 
 A lesson wall is only useful if a teacher can trust every picture on it. So we measured it ([qa/evidence.mjs](qa/evidence.mjs), last run 2026-12-22):
@@ -201,7 +211,7 @@ Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) fo
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 14/14 pass |
+| Docent unit tests (`node --test`) | 15/15 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |

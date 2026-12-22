@@ -61,6 +61,13 @@ const ACTIONS = [
     execute: (a) => page.setExhibitionBrief(a),
   },
   {
+    name: "leave_out_museum",
+    description: "Leave a museum out when the visitor does not want it (out true), or allow it again (out false). Its works leave the wall and the best matches from the other museums take their places. Undoable.",
+    effect: "write",
+    inputSchema: obj({ museum: { type: "string", enum: ["aic", "cma", "met"] }, out: { type: "boolean" } }, ["museum", "out"]),
+    execute: (a) => page.leaveOutMuseum(a),
+  },
+  {
     name: "add_to_exhibition",
     description: "Add one work to the end of the wall, when the visitor asks for an exhibition or work. Optional note from its museum data. Only bundled ids work. Undoable.",
     effect: "write",

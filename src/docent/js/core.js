@@ -151,17 +151,17 @@ export function wallRows(ex) {
 }
 
 /** A deterministic intro for the handout, from the brief only. */
-export function defaultIntro(brief, level, count) {
+export function defaultIntro(brief, level, count, museums = 3) {
   const who = brief?.audience ? `for ${brief.audience}` : level === "primary" ? "for young visitors" : level === "adult" ? "for adult visitors" : "for your class";
   const theme = brief?.theme || brief?.title || "art";
-  return `This handout ${who} goes with a small exhibition on ${theme}: ${count} open-access works from three museums. Look slowly at each work, talk with a partner, then answer the questions. There are no wrong answers.`;
+  return `This handout ${who} goes with a small exhibition on ${theme}: ${count} open-access work${count === 1 ? "" : "s"} from ${NUM[museums]} museum${museums === 1 ? "" : "s"}. Look slowly at each work, talk with a partner, then answer the questions. There are no wrong answers.`;
 }
 
 const cut = (t, n) => (t ? (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t)) : undefined);
 
 /** A fresh exhibition. */
 export function emptyExhibition() {
-  return { brief: { title: "", audience: "", duration_min: null, theme: "" }, works: [], handout: null, published: [], version: 0 };
+  return { brief: { title: "", audience: "", duration_min: null, theme: "" }, works: [], handout: null, published: [], left_out: [], version: 0 };
 }
 
 /**
@@ -198,9 +198,37 @@ export class Exhibition {
     return { ok: true, undone: last.label };
   }
 
+  /** The records the teacher still allows: every plan and swap reads these. */
+  allowed(records) {
+    return records.filter((r) => !this.state.left_out.includes(r.node));
+  }
+
+  /**
+   * Leave a museum out (or allow it again). Its works come off the wall and the best matches
+   * from the other museums take their places; every other work keeps its place and its note.
+   */
+  leaveOut(records, node, out = true) {
+    return this.change(out ? "leave out" : "ask again", () => {
+      const s = this.state;
+      if (!NODES[node]) return `museum must be one of ${Object.keys(NODES).join(", ")}.`;
+      if (s.left_out.includes(node) === out) return `${NODES[node].short} is already ${out ? "left out" : "asked"}.`;
+      if (!out) { s.left_out = s.left_out.filter((n) => n !== node); return; }
+      if (s.left_out.length === Object.keys(NODES).length - 1) return "Keep at least one museum.";
+      s.left_out = [...s.left_out, node];
+      const gone = (w) => this.byId.get(w.id).node === node;
+      const kept = new Set(s.works.filter((w) => !gone(w)).map((w) => w.id));
+      const missing = s.works.length - kept.size;
+      if (!missing) return;
+      const next = s.brief.theme ? selectWorks(this.allowed(records).filter((r) => !kept.has(r.id)), s.brief.theme, missing).picked : [];
+      s.works = s.works.map((w) => (gone(w) ? next.length && { id: next.shift().id, note: "" } : w)).filter(Boolean);
+      s.handout = null;
+    });
+  }
+
   add(id, note) {
     return this.change("add", () => {
       if (!this.byId.has(id)) return `No work with id "${id}" in the bundled collection. Use an id from a search result.`;
+      if (this.state.left_out.includes(this.byId.get(id).node)) return `The teacher left out ${NODES[this.byId.get(id).node].short}. Allow it again first.`;
       if (this.state.works.some((w) => w.id === id)) return "That work is already on the wall.";
       if (this.state.works.length >= MAX_WORKS) return `The wall holds at most ${MAX_WORKS} works. Remove one first.`;
       this.state.works.push({ id, note: String(note || "").slice(0, 400) });
@@ -265,7 +293,7 @@ export class Exhibition {
   view() {
     const s = this.state;
     return {
-      brief: s.brief, version: s.version,
+      brief: s.brief, version: s.version, left_out: s.left_out.length ? s.left_out : undefined,
       works: s.works.map((w, i) => {
         const r = this.byId.get(w.id);
         return { n: i + 1, id: r.id, title: r.title, artist: r.artist, date: r.date, museum: NODES[r.node]?.short || r.node, medium: r.medium ?? undefined, culture: r.culture ?? undefined, desc: cut(r.description, 160), note: w.note || undefined, url: r.source_url };
@@ -285,11 +313,14 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   theme = String(theme || "").trim();
   if (!theme) return { ok: false, reason: "Give a theme." };
   const dur = duration_min ? Number(duration_min) : null;
+  records = ex.allowed(records);
   let chosen;
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
     const bad = picks.find((p) => !ex.byId.has(p?.id));
     if (bad) return { ok: false, reason: `No work with id "${bad?.id}". Use ids from the museum nodes' replies or plan_exhibition results.` };
+    const barred = picks.find((p) => ex.state.left_out.includes(ex.byId.get(p.id).node));
+    if (barred) return { ok: false, reason: `The teacher left out ${NODES[ex.byId.get(barred.id).node].short}, so "${barred.id}" cannot go on the wall.` };
     // A node's id is accepted only if the work's license (and museum, when given) agree with the open record.
     const off = picks.find((p) => { const r = ex.byId.get(p.id); return (p.license && p.license !== r.license) || (p.museum && !NODES[r.node].museum.toLowerCase().includes(String(p.museum).toLowerCase().replace(/^the /, "")) && NODES[r.node].short.toLowerCase() !== String(p.museum).toLowerCase()); });
     if (off) return { ok: false, reason: `"${off.id}": museum or license does not match the open record. Copy them from the node's reply.` };

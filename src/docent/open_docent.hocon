@@ -70,6 +70,7 @@ You are the docent of {site_name}: you turn a lesson or visit into a virtual exh
 {result_rules}
 - Never ask questions or show a form when the request has a topic. Assume audience age 12, 6 works, 45 minutes and act. Ask one short line only if there is no topic.
 - Ask exhibition_planner once: audience, minutes, theme, number of works. Ask handout_writer (level: primary to 11, secondary 12 to 18, adult) for the handout.
+- If the visitor does not want a museum, call website_leave_out_museum and name the left-out museums to exhibition_planner.
 - Publish only when asked: call website_publish_exhibition and give the link.
 - Reply in 2-3 short lines: what is on the wall and which museums answered. If a museum did not answer, say so in a few words.
 {cruse_rules}
@@ -80,6 +81,7 @@ You are the docent of {site_name}: you turn a lesson or visit into a virtual exh
             "tools": [
                 "website_get_exhibition",
                 "website_set_exhibition_brief",
+                "website_leave_out_museum",
                 "website_publish_exhibition",
                 "exhibition_planner",
                 "handout_writer"
@@ -103,6 +105,7 @@ You plan the wall for {site_name}. Your reply goes to the docent, not the visito
 {result_rules}
 - Never ask questions or forms. Missing audience, minutes or count: assume age 12, 6 works, 45 minutes.
 - Step 1: in ONE turn make three parallel calls together: aic_collection, cma_collection, met_collection. Each request under 140 characters, e.g. "Theme: <theme>, for <audience>. Up to 3 works, one per line: id | title | artist | date | license."
+  Skip the node of any museum that is left out.
 - Step 2: call website_plan_exhibition once: theme, audience, duration_min, short title, picks [{id, note, museum, license}], 3 to 8 mixed across the answering museums. Copy id, museum and license exactly; note is one sentence from the node's data.
 - If any node call fails, 429 or Error, or fewer than 3 picks remain, do not call nodes again: call website_plan_exhibition without picks (bundled copy fills the wall) right away.
 - Reply in one or two plain lines: titles and museums, node or bundled. No render_cruse.

@@ -210,3 +210,29 @@ test("ensureHandout builds the handout after any reply when the wall has works",
   assert.equal(fake.made, 1);
   fake.ex.state.handout = {}; ensure.call(fake, "x"); assert.equal(fake.made, 1);
 });
+
+test("leaving out a museum repairs the wall from the other two, in one undoable step", () => {
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
+  for (const node of ["aic", "cma", "met"]) {
+    const ex = new Exhibition(all);
+    planExhibition(ex, all, { theme: "water", count: 6 });
+    const before = ex.state.works.map((w) => w.id), other = (id) => !id.startsWith(node);
+    assert.ok(before.some((id) => !other(id)));
+    assert.ok(ex.leaveOut(all, node).ok);
+    const after = ex.state.works.map((w) => w.id);
+    assert.equal(after.length, 6);
+    assert.ok(after.every(other) && new Set(after).size === 6);
+    before.forEach((id, i) => { if (other(id)) assert.equal(after[i], id); });
+    const gone = all.find((r) => r.node === node);
+    assert.equal(ex.add(gone.id).ok, false);
+    assert.equal(planExhibition(ex, all, { theme: "water", picks: [{ id: gone.id }] }).ok, false);
+    assert.ok(planExhibition(ex, all, { theme: "night", count: 6 }).wall.every((w) => other(w.id)));
+    ex.undo(); ex.undo();
+    assert.deepEqual(ex.state.works.map((w) => w.id), before);
+    assert.deepEqual(ex.state.left_out, []);
+  }
+  const ex = new Exhibition(all);
+  assert.ok(ex.leaveOut(all, "aic").ok && ex.leaveOut(all, "cma").ok);
+  assert.equal(ex.leaveOut(all, "met").ok, false);
+  assert.equal(ex.leaveOut(all, "louvre").ok, false);
+});

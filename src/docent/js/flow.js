@@ -12,7 +12,7 @@ const ORDER = ["aic", "cma", "met"];
 const NAME = { aic: "Chicago", cma: "Cleveland", met: "The Met" };
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms));
-const STATE_TEXT = { idle: "idle", asking: "waiting for your approval", searching: "searching", none: "nothing matched" };
+const STATE_TEXT = { idle: "idle", asking: "waiting for your approval", searching: "searching", none: "nothing matched", left: "left out" };
 
 let hooks = { aiOn: () => false, sendAI: () => {} };
 let busy = false;
@@ -26,8 +26,12 @@ function setNode(node, state, count = 0) {
   const li = $(`.net-legend [data-node="${node}"]`);
   li.dataset.state = state;
   $(".st", li).textContent = state === "done" ? works : STATE_TEXT[state];
+  const btn = $("button", li);
+  btn.textContent = state === "left" ? "Ask again" : "Leave out";
+  btn.setAttribute("aria-label", `${btn.textContent}: ${NAME[node]}`);
 }
-const resetNodes = () => ORDER.forEach((n) => setNode(n, "idle"));
+const left = () => App.page.ex.state.left_out;
+const resetNodes = () => ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : "idle"));
 const status = (t) => { $("#flow-status").textContent = t; };
 
 function counts() {
@@ -87,7 +91,8 @@ function renderResult() {
 /** Light the nodes from the wall as it is. */
 function syncNodes() {
   const c = counts();
-  if (Object.values(c).some(Boolean)) ORDER.forEach((n) => setNode(n, c[n] ? "done" : "none", c[n]));
+  const any = Object.values(c).some(Boolean);
+  ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : c[n] ? "done" : any ? "none" : "idle", c[n]));
 }
 
 export async function runFlow(text) {
@@ -98,21 +103,22 @@ export async function runFlow(text) {
     resetNodes();
     if (hooks.aiOn()) {
       status("Sent to the docent. Each museum node asks for your approval first; watch the nodes as you answer.");
-      hooks.sendAI(text);
+      hooks.sendAI(left().length ? `${text} (left out by the teacher, do not ask: ${left().map((n) => NAME[n]).join(", ")})` : text);
       return;
     }
     status("Reading the bundled copy of each museum. No key, no model call.");
     $("#flow-result").hidden = true;
     shown.clear();
-    ORDER.forEach((n) => setNode(n, "searching"));
+    const asked = ORDER.filter((n) => !left().includes(n));
+    asked.forEach((n) => setNode(n, "searching"));
     await sleep(500);
     const p = parseRequest(text);
     const theme = p.theme || "art";
     const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count: p.count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` });
-    if (!res.ok) { ORDER.forEach((n) => setNode(n, "none")); status(res.reason); return; }
+    if (!res.ok) { asked.forEach((n) => setNode(n, "none")); status(res.reason); return; }
     App.page.makeHandout({ level: p.level });
     const c = counts();
-    for (const n of ORDER) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
+    for (const n of asked) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
     status(`${App.page.ex.state.works.length} works from ${ORDER.filter((n) => c[n]).length} museums are on the wall, with a handout (local mode). Undo is on the wall.`);
     renderResult();
     const box = $("#flow-result");
@@ -214,6 +220,15 @@ export function initFlow(h) {
     $("#plan-input").value = b.dataset.prompt;
     $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     runFlow(b.dataset.prompt);
+  });
+  $(".net-legend").addEventListener("click", (e) => {
+    const node = e.target.closest("button")?.closest("li").dataset.node;
+    if (!node || busy) return;
+    const out = !left().includes(node), r = App.page.leaveOutMuseum({ museum: node, out });
+    if (!r.ok) status(r.reason);
+    else if (!out) status(`${NAME[node]} can be asked again. Undo or plan again to bring its works back.`);
+    else if (r.added.length) status(`${NAME[node]} is left out. ${r.added.length} new work${r.added.length === 1 ? "" : "s"} from the other museums took over; the rest of the wall did not move.`);
+    else status(`${NAME[node]} is left out. No plan will use it until you ask it again.`);
   });
   syncNodes();
   renderResult();
