@@ -236,3 +236,23 @@ test("leaving out a museum repairs the wall from the other two, in one undoable 
   assert.equal(ex.leaveOut(all, "met").ok, false);
   assert.equal(ex.leaveOut(all, "louvre").ok, false);
 });
+
+test("a false claim loses only its own place on the wall and is reported with both versions", () => {
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
+  const ex = new Exhibition(all), of = (n) => search(all, { query: "water", node: n, limit: 2 }).results;
+  const [a, a2] = of("aic"), [c] = of("cma"), [m] = of("met");
+  const r = planExhibition(ex, all, { theme: "water", picks: [{ id: a.id, museum: "aic", license: "Public Domain" }, { id: a2.id, license: "CC0" }, { id: c.id, museum: "Louvre" }, { id: "met:0" }, { id: m.id, museum: "The Metropolitan Museum of Art", license: "CC0 ([image](x))" }] });
+  assert.ok(r.ok);
+  assert.deepEqual(r.refused.map((x) => [x.id, x.what, x.record]), [[a2.id, "licence", "Public Domain"], [c.id, "museum", "Cleveland Museum of Art"], ["met:0", "id", "no such work"]]);
+  const ids = ex.state.works.map((w) => w.id);
+  assert.equal(ids[0], a.id); assert.equal(ids[4], m.id); assert.equal(new Set(ids).size, 5);
+  assert.ok(![a2.id, c.id, "met:0"].some((id) => ids.includes(id)));
+});
+
+test("a theme with two ideas prefers works that show both", async () => {
+  const { selectWorks } = await import("../js/core.js");
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
+  const { picked } = selectWorks(all, "portraits of women", 6);
+  assert.equal(picked.length, 6);
+  assert.ok(!picked.some((x) => /^Portrait of a Man/i.test(x.title)), picked.map((x) => x.title).join("; "));
+});

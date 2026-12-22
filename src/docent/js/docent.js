@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro, wantedWorks } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro, wantedWorks, refusalText } from "./core.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -61,8 +61,18 @@ class DocentPage {
   setExhibitionBrief(brief) { return this.commit(this.ex.setBrief(brief)); }
   planExhibition(args) {
     const r = planExhibition(this.ex, this.records, args);
+    this.refused = r.refused || [];
+    if (!r.ok) this.renderRefused();
     if (r.ok) this.finder.query = args.theme;
-    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more } : r;
+    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more, refused: r.refused } : r;
+  }
+  /** Three claims an unreliable agent could make: a made-up work, a wrong licence, a wrong museum. Same check as for a real agent. */
+  tryToFool() {
+    const by = (node, n = 0) => search(this.records, { query: "water", node, limit: 6 }).results[n];
+    const [a, b, c, d] = [by("aic"), by("cma"), by("met"), by("cma", 1)];
+    this.planExhibition({ theme: "water", audience: "12-year-olds", duration_min: 45, title: "Water in art", picks: [
+      { id: a.id }, { id: "met:0000000", license: "CC0" }, { id: b.id, license: "All rights reserved" }, { id: c.id }, { id: d.id, museum: "Louvre" }] });
+    $("#refused").scrollIntoView({ block: "center" });
   }
   /** One undoable step: the museum goes, the wall fills up again and the handout is made again for the new wall. */
   leaveOutMuseum({ museum, out = true }) {
@@ -75,7 +85,7 @@ class DocentPage {
     }
     return this.commit(r, { left_out: this.ex.state.left_out, added: this.ex.state.works.filter((w) => !before.has(w.id)).map((w) => w.id) });
   }
-  undo() { return this.commit(this.ex.undo()); }
+  undo() { this.refused = []; return this.commit(this.ex.undo()); }
 
   /**
    * Make the handout from the works on the wall. Questions the agent wrote are used as
@@ -173,6 +183,7 @@ class DocentPage {
     const focusId = document.activeElement?.id;
     this.renderBrief();
     this.renderWall();
+    this.renderRefused();
     this.renderFinder();
     this.renderHandout();
     document.dispatchEvent(new CustomEvent("docent:render"));
@@ -185,6 +196,12 @@ class DocentPage {
       const el = $(`#brief-${k}`);
       if (el && document.activeElement !== el) el.value = v ?? "";
     }
+  }
+
+  /** The page's own check, shown to the teacher: what the agent claimed and what the open record says. */
+  renderRefused() {
+    const list = this.refused || [], n = list.length;
+    $("#refused").innerHTML = n ? `<p><strong>${n} ${n > 1 ? "works" : "work"} refused.</strong> The agent's claim did not match the museum's open record${this.ex.state.works.length ? ", so another open work hangs there instead" : ""}.</p><ul>${list.map((x) => `<li>${esc(refusalText(x))}</li>`).join("")}</ul>` : "";
   }
 
   renderWall() {
@@ -358,6 +375,7 @@ class DocentPage {
     wall.addEventListener("dragend", () => { this.dragId = null; wall.querySelectorAll(".dragging").forEach((n) => n.classList.remove("dragging")); });
 
     $("#undo").addEventListener("click", () => this.undo());
+    $("#fool").addEventListener("click", () => this.tryToFool());
     $("#published").addEventListener("click", async (e) => {
       const b = e.target.closest("[data-copy]");
       if (!b) return;

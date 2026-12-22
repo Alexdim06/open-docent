@@ -60,3 +60,22 @@ Setup: fresh Playwright context with video; local proxy `qa/local/gemini_proxy.m
 | Model-written handout | Model-written chat text yes; model-written handout sheet no. |
 
 Conclusion: with a paced free-tier key there was no 429 and the model ran all steps, but pacing made message 1 exceed the 90 s limit, so no wall and no sheet. This run does not show a full plan-wall-handout pass on Gemini free. A faster provider (Otari) or a longer per-message limit is needed; Otari has not been tested here.
+
+
+## Runs 5 to 9 (2026-12-22): the first complete runs with a real model
+
+Setup as in Run 4, `gemini-3.5-flash-lite` on the free tier, at least 1.5 s between calls. A trace of every call showed two causes for the earlier failures:
+
+1. Each museum's curator asked its researcher, which read works one by one: 5 or 6 model calls per museum, about 34 in all, against a free limit of roughly 15 a minute. A short list now takes one search and one answer.
+2. The nodes' search rows did not carry the licence, so the model wrote "CC0" for a Chicago work whose record says "Public Domain". The page refused the whole plan, three times. Rows now carry the licence, and a false claim costs only that one work, which is shown to the teacher.
+
+| Request | Plan | Result |
+|---|---|---|
+| Water in art, 12-year-olds | 14.4 s, 10 model calls | 6 works the model chose, 3 museums; handout with model-written questions 9.2 s later |
+| Animals, 9-year-olds, 4 works | 20.4 s | 4 works, 3 museums |
+| Leave Chicago out (same session) | 3.1 s | Chicago gone |
+| Portraits of women, high school | 27.6 s | 6 works, 3 museums, all of women |
+| Boats and the sea, 5 works, 30 minutes | 18.5 s | 5 works, 3 museums |
+| Leave Chicago out (same session) | 2.1 s | 5 works, 2 museums, reply says so |
+
+An earlier try at "Portraits of women", started seconds after another run, hit the per-minute limit (429) and used the local wall. That is the expected behaviour: two full plans within a minute can still exceed a free key. Otari is still not tested here.

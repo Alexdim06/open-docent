@@ -30,7 +30,7 @@ const ACTIONS = [
       audience: { type: "string", maxLength: 120 },
       duration_min: { type: "integer", minimum: 5, maximum: 480 },
       title: { type: "string", maxLength: 120 },
-      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 }, museum: { type: "string", maxLength: 60 }, license: { type: "string", maxLength: 20 } }, ["id"]) },
+      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 }, museum: { type: "string", maxLength: 60 }, license: { type: "string", maxLength: 120 } }, ["id"]) },
     }, ["theme"]),
     execute: (a) => page.planExhibition(a),
   },

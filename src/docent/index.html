@@ -129,6 +129,7 @@
           <button type="button" id="walk" class="walk-open" disabled>Walk it in 3D</button>
           <button type="button" id="publish" class="primary">Publish link…</button>
         </div>
+        <div id="refused" class="refused" role="status"></div>
         <div id="wall-empty" class="empty">
           <svg class="empty-art" viewBox="0 0 160 90" width="160" height="90" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="16" width="34" height="48"/><rect x="58" y="26" width="46" height="30"/><rect x="114" y="12" width="32" height="40"/><path d="M6 78h148" stroke-linecap="round"/></g><g fill="none" stroke="var(--accent)" stroke-width="2"><rect x="20" y="22" width="22" height="36" stroke-dasharray="3 3"/></g></svg>
           <p><strong>Nothing hangs here yet.</strong> Ask the docent, pick an example above, or add works from <a href="#finder">Find works</a>. Drag cards or use the arrows to change the route.</p>
@@ -178,6 +179,7 @@
       <h2 id="about-heading">About the data</h2>
       <p>Open Docent reads three <strong>unofficial</strong> Collection Nodes. Each one is a separate agent website holding a snapshot of a museum's open-access data: the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art. Only open access (CC0 / public domain) objects are included. The nodes are not run, reviewed or endorsed by the museums; every work links to its page on the museum's own website, which is the authority.</p>
       <p>Without a key, everything here works from a bundled copy of the same data. With your own key (Otari, OpenRouter, Gemini, Groq or a local Ollama), the docent runs in your browser and asks each node only after you approve the card that names it.</p>
+      <p>An agent can be wrong, so the page compares every work it proposes with the open record: the id, the museum and the licence. A work that does not match never reaches the wall. <button type="button" id="fool" class="ghost small">Try to fool it</button> sends three false claims through the same check. Undo brings your wall back.</p>
     </section>
   </main>
 

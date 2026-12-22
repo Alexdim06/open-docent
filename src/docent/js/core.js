@@ -84,18 +84,22 @@ export const SYNONYMS = {
 const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot pendant brooch amulet lamp ring".split(" "));
 const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
 const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
-const stem = (w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
+const IRREGULAR = { women: "woman", men: "man", children: "child" };
+const stem = (w) => IRREGULAR[w] || (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
 
 /** The query's words plus related words from SYNONYMS: {terms, extra}. */
 export function expandTheme(theme) {
   const terms = words(theme);
   const extra = new Set();
+  const related = (t) => (SYNONYMS[t] || SYNONYMS[stem(t)] || "").split(" ").filter(Boolean);
   for (const t of terms) for (const e of (SYNONYMS[t] || SYNONYMS[stem(t)] || "").split(" ")) if (e && !terms.includes(e)) extra.add(e);
-  return { terms, extra: [...extra] };
+  // Per term: the words that show it. A word that is itself another term does not count ("portrait" says nothing about "women").
+  const groups = terms.map((t) => [t, ...related(t).filter((e) => !terms.some((o) => o !== t && stem(o) === stem(e)))]);
+  return { terms, extra: [...extra], groups };
 }
 
 /** Score one record for a theme: exact words weigh most, related words less, flat works get a bonus, "water jar" a penalty. */
-export function themeScore(r, { terms, extra }) {
+export function themeScore(r, { terms, extra, groups = [] }) {
   const title = words(r.title), tags = words((r.tags || []).join(" ")), rest = words([r.classification, r.description, r.medium].join(" "));
   const has = (list, t) => list.some((w) => w === t || stem(w) === stem(t));
   let score = 0;
@@ -111,6 +115,8 @@ export function themeScore(r, { terms, extra }) {
     if (terms.some((t) => has(title, t)) && !terms.some((t) => has(tags, t) || has(rest, t))) score -= 3;
     if (score > 0) score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
   }
+  // "portraits of women": a work that shows only one of the ideas ranks below works that show them all.
+  if (score > 0 && groups.length > 1) score *= groups.filter((g) => g.some((t) => has(title, t) || has(tags, t) || has(rest, t))).length / groups.length;
   return score;
 }
 
@@ -304,6 +310,21 @@ export class Exhibition {
   }
 }
 
+const plain = (v) => String(v).replace(/\s*[([].*$/, "").replace(/^the /i, "").trim().toLowerCase();
+
+/** What an agent claims about a work is compared with the open record. Null when it agrees, else {id, title, what, said, record}. */
+export function checkPick(ex, p) {
+  const r = ex.byId.get(p?.id);
+  if (!r) return { id: String(p?.id), what: "id", said: String(p?.id), record: "no such work" };
+  const no = (what, said, record) => ({ id: r.id, title: r.title, what, said: String(said).slice(0, 60), record });
+  const { short, museum } = NODES[r.node];
+  if (ex.state.left_out.includes(r.node)) return no("museum", short, "left out by the teacher");
+  if (p.license && plain(p.license) !== plain(r.license)) return no("licence", p.license, r.license);
+  if (p.museum && ![r.node, plain(short)].includes(plain(p.museum)) && !(plain(p.museum).length > 3 && museum.toLowerCase().includes(plain(p.museum)))) return no("museum", p.museum, museum);
+  return null;
+}
+export const refusalText = (x) => x.what === "id" ? `No work with id "${x.id}".` : x.record === "left out by the teacher" ? `"${x.title}": ${x.said} was left out by the teacher.` : `"${x.title}": the agent said ${x.what} "${x.said}", the open record says "${x.record}".`;
+
 /**
  * One deterministic planning step for the agent: search all three museums, fill the wall
  * (turns between museums, or exactly `picks` = [{id, note}] in the model's order) and return a
@@ -314,18 +335,16 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   if (!theme) return { ok: false, reason: "Give a theme." };
   const dur = duration_min ? Number(duration_min) : null;
   records = ex.allowed(records);
-  let chosen;
+  let chosen, refused = [];
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
-    const bad = picks.find((p) => !ex.byId.has(p?.id));
-    if (bad) return { ok: false, reason: `No work with id "${bad?.id}". Use ids from the museum nodes' replies or plan_exhibition results.` };
-    const barred = picks.find((p) => ex.state.left_out.includes(ex.byId.get(p.id).node));
-    if (barred) return { ok: false, reason: `The teacher left out ${NODES[ex.byId.get(barred.id).node].short}, so "${barred.id}" cannot go on the wall.` };
-    // A node's id is accepted only if the work's license (and museum, when given) agree with the open record.
-    const off = picks.find((p) => { const r = ex.byId.get(p.id); return (p.license && p.license !== r.license) || (p.museum && !NODES[r.node].museum.toLowerCase().includes(String(p.museum).toLowerCase().replace(/^the /, "")) && NODES[r.node].short.toLowerCase() !== String(p.museum).toLowerCase()); });
-    if (off) return { ok: false, reason: `"${off.id}": museum or license does not match the open record. Copy them from the node's reply.` };
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
-    chosen = picks.map((p) => ({ id: p.id, note: String(p.note || "").slice(0, 400) }));
+    refused = picks.map((p) => checkPick(ex, p)).filter(Boolean);
+    const no = new Set(refused.map((x) => x.id));
+    if (no.size === picks.length) return { ok: false, reason: refused.map(refusalText).join(" "), refused };
+    // The other works keep their places; the best open match for the theme takes the place of a refused one.
+    const spare = selectWorks(records.filter((r) => !picks.some((p) => p.id === r.id)), theme, no.size).picked;
+    chosen = picks.map((p) => no.has(p.id) ? { id: spare.shift()?.id, note: "" } : { id: p.id, note: String(p.note || "").slice(0, 400) }).filter((w) => w.id);
   } else {
     const want = wantedWorks(count, dur);
     chosen = selectWorks(records, theme, want).picked.map((x) => ({ id: x.id, note: "" }));
@@ -342,7 +361,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node, license: rec.license });
   const on = new Set(chosen.map((w) => w.id));
   const more = selectWorks(records, theme, 12, 12 + chosen.length).more.filter((x) => !on.has(x.id)).slice(0, Math.max(0, 12 - chosen.length)).map(row);
-  return { ok: true, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
+  return { ok: true, refused: refused.length ? refused : undefined, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
 }
 
 /** The share link's hash: the brief, the ids in order and their notes. */

@@ -41,6 +41,14 @@ The rule lives in the page, not in the prompt: a plan that contains a work from 
 
 Judging? [JUDGES.md](JUDGES.md) is a two-minute path with the proof for each claim.
 
+## An agent can be wrong
+
+During our own test a model called a Chicago work "CC0" although its record says "Public Domain". The page compares the id, museum and licence of every work an agent proposes with the open record. A false claim loses its place, the next best open work hangs there instead, and the teacher sees both versions.
+
+![Three false claims are refused and shown with what the open record says](docs/screenshots/10-refused.png)
+
+Try it without a key: **Try to fool it**, under "About the data".
+
 ## Checked, not promised
 
 A lesson wall is only useful if a teacher can trust every picture on it. So we measured it ([qa/evidence.mjs](qa/evidence.mjs), last run 2026-12-22):
@@ -159,7 +167,7 @@ The three nodes in this project are built with exactly this command.
 ## Zero-cost design
 
 - **No server.** Static hosting only (Cloudflare Workers static assets, Netlify, GitHub Pages or any web server).
-- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (free tier), Groq (free tier: it may throttle a full plan; a real test on the Gemini free tier also hit 429/503 and did not finish the handout sheet, so a paid key or Otari credits is recommended, but Otari has not been tested here; see qa/REAL-MODEL-TEST.md), OpenRouter or a local model. The site's default router and model are the organizers' Otari default (`alibaba/qwen3.8-flash`, set in `src/docent/open_docent.hocon`). Visitors bring their own key and choose the provider in "Connect AI" (Otari, Gemini free, Groq free, OpenRouter); no key is shipped with the site, and the no-key local mode always works. Gemini and Groq are options, not defaults. The host pays nothing for AI.
+- **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (its free tier completed full plans, see qa/REAL-MODEL-TEST.md), Groq (free tier; its per-minute token limit is too small for a full plan), OpenRouter or a local model. The site's default router and model are the organizers' Otari default (`alibaba/qwen3.8-flash`, set in `src/docent/open_docent.hocon`). Visitors bring their own key and choose the provider in "Connect AI" (Otari, Gemini free, Groq free, OpenRouter); no key is shipped with the site, and the no-key local mode always works. Gemini and Groq are options, not defaults. The host pays nothing for AI.
 - **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
 - No accounts, no tracking, no API keys in any tracked file of this repository.
 
@@ -205,26 +213,26 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) for the current findings and readiness. Stable facts: the scripted and build checks pass; the real-model run is partial (see below).
+Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) for the current findings and readiness. Stable facts: the scripted and build checks pass; complete runs with a real model on a free key are recorded below.
 
 | Check | Result |
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 15/15 pass |
+| Docent unit tests (`node --test`) | 17/17 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
 | Browser walk-through (no model) | 14/14 pass, 0 console errors |
-| Real-model test (Gemini free tier) | Partial: see below |
+| Real-model test (Gemini free tier) | Complete plan in 14 to 28 s, handout in 9 s: see below |
 
-Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): three real runs on the Gemini free tier. Run 1: plan with 3 consent cards and a 6-work wall in 33 s; the handout was throttled (429/503) and did not finish. Run 2: 38 upstream calls, 21 of them 429; the plan ended with "AI unavailable, showing local results", so the wall and handout came from the local builder, not the model. Run 3 (10-call cap): consent cards worked, the cap ended the model turn, the local fallback built the wall and handout and kept the brief title; the model never wrote a handout. No run shows a full model-written plan plus handout.
+Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): on 2026-12-22, on a free Gemini key, the docent asked all three museums and hung the works the model chose in 14 to 28 s (four topics); one model-written handout took 9 s more. Earlier runs failed on the free limit; the report says why and what changed.
 
 Honest limits:
 
 - Not yet tried by real teachers or screen-reader users. The nodes are unofficial copies, not run by the museums. Accessibility checks are automated only.
-- Three real-model runs exist, all on a free tier, and none completed plan plus model-written handout (throttling in Runs 1 and 2, a call cap in Run 3). The fallback is verified; a reliable full model flow is not shown. Otari is recommended but not yet tested here.
+- Two full plans within a minute can exceed a free key; the page then fills the wall from the bundled copy and says so. Otari is not tested here.
 - Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
 - The four sites are live at the workers.dev URLs above. Stage 1 conformance (`check_site.mjs`) passed on all four live URLs on 2026-12-22 (14:56Z), on the current build.
 - Token cost and the 90 s limit for a full flow are not measured.

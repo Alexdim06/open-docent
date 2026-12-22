@@ -106,6 +106,7 @@ export function summary(record) {
     artist: record.artist,
     date: record.date,
     classification: record.classification ?? null,
+    license: record.license,
     image_url: imageUrl(record),
     source_url: record.source_url,
   };
