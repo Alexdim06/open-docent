@@ -225,17 +225,17 @@ Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) fo
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
 | Browser walk-through (no model) | 14/14 pass, 0 console errors |
-| Real-model test (Gemini free tier) | Complete plan in 14 to 28 s, handout in 9 s: see below |
+| Real-model test (Gemini free tier) | Complete plan in 14 to 32 s, handout in 9 s: see below |
 
-Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): on 2026-12-22, on a free Gemini key, the docent asked all three museums and hung the works the model chose in 14 to 28 s (four topics); one model-written handout took 9 s more. Earlier runs failed on the free limit; the report says why and what changed.
+Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): on 2026-12-22, on a free Gemini key, the docent asked all three museums and hung the works the model chose in 14 to 32 s (five topics); one model-written handout took 9 s more. Earlier runs failed on the free limit; the report says why and what changed.
 
 Honest limits:
 
 - Not yet tried by real teachers or screen-reader users. The nodes are unofficial copies, not run by the museums. Accessibility checks are automated only.
 - Two full plans within a minute can exceed a free key; the page then fills the wall from the bundled copy and says so. Otari is not tested here.
 - Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
-- The four sites are live at the workers.dev URLs above. Stage 1 conformance (`check_site.mjs`) passed on all four live URLs on 2026-12-22 (14:56Z), on the current build.
-- Token cost and the 90 s limit for a full flow are not measured.
+- The four sites are live at the workers.dev URLs above. Stage 1 conformance (`check_site.mjs`) passed on all four live URLs on 2026-12-22 (20:50Z), on the current build.
+- One full flow (plan and handout) took 46 s on the live site, under the 90 s limit. Token cost is not measured.
 
 ## Data sources and licenses
 
@@ -282,7 +282,7 @@ build/           generated, git-ignored
 
 ## How this meets the judging criteria
 
-**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); local conformance passed on the current repo; Stage 1 passed on all four live workers.dev URLs on 2026-12-22 (14:56Z), on the current build; the `--scripted-only` check skips the real model request.
+**Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Real model: full runs complete on a free Gemini key (plan and handout in 46 s on the live site, 19 model requests); that run is on the page as "Watch a recorded run", next to its raw log in `qa/recorded-run.json`. Stage 1 passed on all four live workers.dev URLs on 2026-12-22 (20:50Z); the `--scripted-only` check skips the real model request.
 
 **Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (automated scripts, see QA reports).
 

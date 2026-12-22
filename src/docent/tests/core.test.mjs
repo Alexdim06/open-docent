@@ -256,3 +256,15 @@ test("a theme with two ideas prefers works that show both", async () => {
   assert.equal(picked.length, 6);
   assert.ok(!picked.some((x) => /^Portrait of a Man/i.test(x.title)), picked.map((x) => x.title).join("; "));
 });
+
+test("the recorded run is the raw recording, and its picks still pass the page's check", async () => {
+  const { default: run } = await import("../js/recorded.js");
+  const raw = JSON.parse(readFileSync(new URL("../../../qa/recorded-run.json", import.meta.url), "utf8"));
+  assert.equal(run.requests, raw.ev.filter((e) => e.kind === "model").length);
+  assert.ok(raw.ev.every((e) => e.kind !== "model" || e.status === 200));
+  const records = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url), "utf8"));
+  const ex = new Exhibition(records), r = planExhibition(ex, records, run.plan);
+  assert.deepEqual(r.refused ?? [], []);
+  assert.deepEqual(ex.state.works.map((w) => w.id), raw.final.wall.works.map((w) => w.id));
+  assert.deepEqual(run.handout.works.map((w) => w.id), ex.state.works.map((w) => w.id));
+});

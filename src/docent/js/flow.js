@@ -99,6 +99,7 @@ export async function runFlow(text) {
   if (busy) return;
   busy = true;
   $("#plan-go").disabled = true;
+  $("#run").hidden = true;
   try {
     resetNodes();
     if (hooks.aiOn()) {
@@ -128,6 +129,47 @@ export async function runFlow(text) {
     if ($("#flow-wall").getBoundingClientRect().bottom > innerHeight) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     $("#plan-note").textContent = "";
   } finally { busy = false; $("#plan-go").disabled = false; }
+}
+
+/** Replays one real run (qa/recorded-run.json) for a visitor without a key. The page checks the recorded picks again, like live ones. */
+async function watchRun() {
+  if (busy) return;
+  busy = true;
+  $("#plan-go").disabled = $("#watch-run").disabled = true;
+  let skip = false;
+  const log = $("#run-log"), skipBtn = $("#run-skip");
+  try {
+    const run = (await import("./recorded.js")).default;
+    left().forEach((n) => App.page.leaveOutMuseum({ museum: n, out: false }));
+    resetNodes();
+    $("#flow-result").hidden = true;
+    shown.clear();
+    log.innerHTML = "";
+    $("#run-note").textContent = `Recorded on this site on ${run.date} with ${run.model} on a free key: ${run.requests} model requests in ${run.seconds} seconds. A test script clicked the approvals. Long waits are shortened here.`;
+    $("#run").hidden = skipBtn.hidden = false;
+    skipBtn.onclick = () => { skip = true; };
+    status("Replaying a recorded run. No model call is made now.");
+    $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+    let before = 0;
+    for (const s of run.steps) {
+      // The wait is cut into short naps so that Skip works at once.
+      for (let ms = Math.min(1300, Math.max(450, (s.t - before) * 1000)); ms > 0 && !skip; ms -= 100) await sleep(100);
+      before = s.t;
+      log.insertAdjacentHTML("beforeend", `<li data-who="${esc(s.node || "")}"><span class="run-t">${s.t.toFixed(1)} s</span> <strong>${esc(s.who)}</strong> ${esc(s.text)}</li>`);
+      log.scrollTop = log.scrollHeight;
+      if (s.act === "plan") App.page.planExhibition(run.plan);
+      if (s.act === "handout") App.page.makeHandout(run.handout);
+      const c = counts();
+      if (s.act === "plan") ORDER.forEach((n) => setNode(n, c[n] ? "done" : "none", c[n]));
+      else if (s.state && s.state !== "replied") setNode(s.node, s.state);
+    }
+    skipBtn.hidden = true;
+    status(`The recorded picks passed the page's check again: ${App.page.ex.state.works.length} works and the model's own questions are on the page. Undo is on the wall.`);
+    renderResult();
+  } catch (error) {
+    console.error("Recorded run failed", error);
+    status("The recording could not load. Planning still works.");
+  } finally { busy = false; $("#plan-go").disabled = $("#watch-run").disabled = false; }
 }
 
 /** Real consent cards from the runtime: a card with open buttons = that node waits for approval. */
@@ -213,6 +255,7 @@ export function initFlow(h) {
   aiDialog();
   document.addEventListener("docent:render", () => { if (!busy) { syncNodes(); renderResult(); } });
   $$(".walk-open").forEach((b) => b.addEventListener("click", walk));
+  $("#watch-run").addEventListener("click", watchRun);
   $("#topics").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-topic]");
     if (!b) return;

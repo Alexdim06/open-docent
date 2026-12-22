@@ -50,6 +50,7 @@
         <p id="plan-note" class="plan-note" role="status"></p>
         <div class="mode-row">
           <span id="mode-label" class="mode-label">Local mode: no key, no AI</span>
+          <button type="button" id="watch-run" class="ghost">Watch a recorded run</button>
           <button type="button" id="ai-open" class="ghost">Connect AI (optional)</button>
         </div>
       </div>
@@ -78,6 +79,12 @@
           </ul>
         </figcaption>
       </figure>
+
+      <section id="run" class="run" aria-labelledby="run-title" hidden>
+        <div class="run-head"><h2 id="run-title">A recorded run, not live</h2><button type="button" id="run-skip" class="ghost small">Skip to the end</button></div>
+        <p id="run-note" class="muted"></p>
+        <ol id="run-log" class="run-log" tabindex="0" aria-label="Steps of the recorded run"></ol>
+      </section>
 
       <div id="flow-result" class="flow-result" hidden>
         <ol id="flow-wall" class="flow-wall" aria-label="The exhibition so far"></ol>

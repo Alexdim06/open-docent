@@ -16,6 +16,8 @@ qa/*
 !qa/QA-REPORT.md
 !qa/REAL-MODEL-TEST.md
 !qa/real-run-shots/
+!qa/recorded-run.json
+!qa/make_recording.mjs
 !qa/KNOWN-ISSUES.md
 !qa/starter_wall_mix.mjs
 !qa/evidence.mjs

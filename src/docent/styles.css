@@ -413,3 +413,11 @@ body > dialog.walk3d button:hover:not(:disabled) { background: #f6ead8; color: #
 .walk3d .w3-cap > * { display: block; }
 .walk3d .w3-cap strong { font: 600 1.15rem/1.3 var(--serif); }
 .walk3d .w3-cap a { display: inline; color: #f3b49f; }
+
+/* The replay of one recorded run. */
+.run { grid-column: 1 / -1; margin-top: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.run-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; } .run h2 { font-size: 1.15rem; margin: 0; } .run #run-note { margin: 4px 0 10px; font-size: .9rem; }
+.run-log { list-style: none; margin: 0; padding: 0; max-height: 15.5em; overflow-y: auto; font-size: .95rem; }
+.run-log li { padding: 5px 0 5px 10px; border-left: 3px solid var(--line); } .run-log li[data-who="aic"] { border-color: var(--aic-t); } .run-log li[data-who="cma"] { border-color: var(--cma-t); } .run-log li[data-who="met"] { border-color: var(--met-t); }
+.run-t { display: inline-block; min-width: 4em; color: var(--muted); font-variant-numeric: tabular-nums; }
+#run-skip[hidden] { display: none; }

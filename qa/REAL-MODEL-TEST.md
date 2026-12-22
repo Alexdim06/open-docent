@@ -77,5 +77,6 @@ Setup as in Run 4, `gemini-3.5-flash-lite` on the free tier, at least 1.5 s betw
 | Portraits of women, high school | 27.6 s | 6 works, 3 museums, all of women |
 | Boats and the sea, 5 works, 30 minutes | 18.5 s | 5 works, 3 museums |
 | Leave Chicago out (same session) | 2.1 s | 5 works, 2 museums, reply says so |
+| Night in art, 45 minutes, on the live site, no pause between calls | 31.5 s, plan and handout 45.6 s, 19 model calls | 6 works, 3 museums, 12 questions; [raw log](recorded-run.json), replayed on the page |
 
 An earlier try at "Portraits of women", started seconds after another run, hit the per-minute limit (429) and used the local wall. That is the expected behaviour: two full plans within a minute can still exceed a free key. Otari is still not tested here.
