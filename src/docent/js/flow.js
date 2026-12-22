@@ -108,7 +108,7 @@ export async function runFlow(text) {
     await sleep(500);
     const p = parseRequest(text);
     const theme = p.theme || "art";
-    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` });
+    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count: p.count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` });
     if (!res.ok) { ORDER.forEach((n) => setNode(n, "none")); status(res.reason); return; }
     App.page.makeHandout({ level: p.level });
     const c = counts();

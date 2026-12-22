@@ -281,7 +281,7 @@ export class Exhibition {
  * (turns between museums, or exactly `picks` = [{id, note}] in the model's order) and return a
  * compact view: the wall plus a few more candidates, 12 works at most.
  */
-export function planExhibition(ex, records, { theme, audience, duration_min, title, picks } = {}) {
+export function planExhibition(ex, records, { theme, audience, duration_min, count, title, picks } = {}) {
   theme = String(theme || "").trim();
   if (!theme) return { ok: false, reason: "Give a theme." };
   const dur = duration_min ? Number(duration_min) : null;
@@ -296,7 +296,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, tit
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
     chosen = picks.map((p) => ({ id: p.id, note: String(p.note || "").slice(0, 400) }));
   } else {
-    const want = Math.max(3, Math.min(8, Math.round((dur || 42) / 7)));
+    const want = wantedWorks(count, dur);
     chosen = selectWorks(records, theme, want).picked.map((x) => ({ id: x.id, note: "" }));
     if (!chosen.length) return { ok: false, reason: `Nothing in the bundled collection matches "${theme}". Try other words.` };
   }
@@ -367,14 +367,25 @@ export function defaultQuestions(record, level, index = 0) {
   return [fill(list[index % list.length]), fill(list[(index + 1) % list.length])];
 }
 
-/** Read audience, duration and theme from a plain request, for the no-key quick plan. */
+/** How many works to hang: the number asked for (1 to MAX_WORKS), else about one per 7 minutes, 3 to 8. */
+export function wantedWorks(count, duration_min) {
+  return count ? Math.min(MAX_WORKS, count) : Math.max(3, Math.min(8, Math.round((duration_min || 42) / 7)));
+}
+
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const COUNT = new RegExp(`\\b(\\d{1,2}|${NUM.slice(1).join("|")})\\s+(?:[a-z]+\\s+)?(?:works?|artworks?|pieces?|paintings?|pictures?|images?|objects?)\\b(?:\\s+of\\s+art\\b)?`, "i");
+
+/** Read audience, duration, number of works and theme from a plain request, for the no-key quick plan. */
 export function parseRequest(text) {
   const t = String(text || "");
-  const minutes = /(\d{1,3})\s*-?\s*(?:minute|min)\b/i.exec(t);
+  const minutes = /(?:\b(?:in|for|within)\s+)?(\d{1,3})\s*-?\s*(?:minutes?|mins?)\b/i.exec(t);
   // Age words: "12-year-olds", "age 9", "grade 4" (age = grade + 5), "year 5" (UK, age = year + 4).
   const AGE = [[/(\d{1,2})\s*-?\s*(?:year|yr)s?\s*-?\s*olds?/i, (n) => [n, `${n}-year-olds`]], [/\bage[sd]?\s*(\d{1,2})\b/i, (n) => [n, `${n}-year-olds`]],
     [/\bgrade\s*(\d{1,2})\b/i, (n) => [n + 5, `grade ${n}`]], [/\byear\s*(\d{1,2})\b/i, (n) => [n + 4, `year ${n}`]]];
+  const asked = COUNT.exec(t);
+  const count = asked ? Number(asked[1]) || NUM.indexOf(asked[1].toLowerCase()) || null : null;
   let ageYears = null, audience = "", rest = t;
+  for (const m of [minutes, asked]) if (m) rest = rest.replace(m[0], " ");
   for (const [re, f] of AGE) {
     const m = re.exec(rest);
     if (m) { if (ageYears === null) [ageYears, audience] = f(Number(m[1])); rest = rest.replace(m[0], " "); }
@@ -384,7 +395,7 @@ export function parseRequest(text) {
   const on = /\b(?:on|about|of)\s+(.+?)(?:\s+(?:in art|for|with)\b|[.,]|$)/i.exec(rest);
   const theme = on ? on[1].trim() : words(rest).slice(0, 3).join(" ");
   if (!audience && adult) audience = "adults";
-  return { duration_min: minutes ? Number(minutes[1]) : null, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : "secondary" };
+  return { duration_min: minutes ? Number(minutes[1]) : null, count, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : "secondary" };
 }
 
 // ---- AI provider fallback ---------------------------------------------------------

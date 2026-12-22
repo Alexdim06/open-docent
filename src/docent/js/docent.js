@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro, wantedWorks } from "./core.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -126,7 +126,7 @@ class DocentPage {
     this.setExhibitionBrief({ title, audience: p.audience, duration_min: p.duration_min, theme });
     this.finder.query = theme;
     // One search per museum, so every museum can contribute.
-    const want = Math.max(3, Math.min(8, Math.round((p.duration_min || 42) / 7)));
+    const want = wantedWorks(p.count, p.duration_min);
     const { picked, more } = selectWorks(this.records, theme, want);
     const found = [...picked, ...more];
     let added = 0;
