@@ -239,7 +239,7 @@ body { background: var(--paper); }
   url("assets/hero-1600.webp") center / cover,
   radial-gradient(60% 90% at 85% 0%, rgba(232, 160, 138, .20), transparent 60%),
   radial-gradient(50% 70% at 0% 100%, rgba(127, 187, 224, .13), transparent 60%), #0f0c0a; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 12, 10, .88), rgba(15, 12, 10, .6)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(15, 12, 10, .9), rgba(15, 12, 10, .74) 48%, rgba(15, 12, 10, .4)); }
 .hero-copy { min-width: 0; }
 .hero h1 { font-size: var(--step-hero); letter-spacing: -.02em; text-wrap: balance; margin: 0 0 .25em; }
 .hero .lede { font-size: clamp(1.05rem, 1vw + .9rem, 1.3rem); color: var(--muted); max-width: 34em; margin: 0; }
@@ -345,8 +345,8 @@ body { background: var(--paper); }
 .hero .sources { display: block; font-size: .9rem; }
 .node .ini { display: none; } .node .sub { font-size: 13px; } .node text { font-size: 14px; }
 .flow-wall { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 0; background: none; border: 0; gap: clamp(10px, 1.6vw, 20px); position: relative; z-index: 1; }
-.flow-wall li { aspect-ratio: 4 / 5; will-change: transform; }
-.flow-wall img { padding: 8px; }
+.flow-wall li { aspect-ratio: 4 / 5; min-width: 0; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); will-change: transform; }
+.flow-wall img { padding: 8px; min-width: 0; min-height: 0; object-position: center bottom; }
 .flow-wall li.noimg { font-size: .9rem; }
 .reveal .flow-wall li { animation: none; }
 .flow-result { grid-template-columns: 1fr; }
@@ -370,7 +370,7 @@ body { background: var(--paper); }
   .plan-form { margin-top: 16px; } .plan-row { flex-direction: column; } .plan-row .big { width: 100%; }
   .plan-row textarea { min-height: 44px; }
   .node text:not(.ini), .node .sub { display: none; } .node .ini { display: block; fill: var(--c); font: 700 22px var(--sans); } .net svg { max-height: 150px; }
-  .flow-wall { grid-template-columns: repeat(2, 1fr); } .flow-wall li:nth-child(n+5) { display: none; }
+  .flow-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-wall li:nth-child(n+5) { display: none; }
   .hero .sources { display: none; }
 }
 @media (max-width: 640px) {
@@ -396,3 +396,18 @@ body { background: var(--paper); }
   /* The toast docks over the top bar, never over the wall. */
   .toast { top: 0; bottom: auto; left: 0; right: 0; transform: none; max-width: none; min-height: 56px; border-radius: 0; justify-content: space-between; box-shadow: none; }
 }
+
+/* ---- 3D walk-through (js/gallery3d.js) ---- */
+body > dialog.walk3d { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #1c110e; color: #f6ead8; overflow: hidden; }
+.walk3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.walk3d canvas:active { cursor: grabbing; }
+.walk3d .w3-load { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font: 600 1.3rem var(--serif); pointer-events: none; }
+body > dialog.walk3d button { margin: 0; min-height: 48px; border: 1px solid rgba(246, 234, 216, .5); background: rgba(20, 12, 9, .82); color: #f6ead8; }
+body > dialog.walk3d button:hover:not(:disabled) { background: #f6ead8; color: #1c110e; }
+.walk3d .w3-close { position: absolute; top: 20px; right: 20px; }
+.walk3d .w3-bar { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(680px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; background: rgba(20, 12, 9, .82); }
+.walk3d .w3-bar button { flex: none; width: 52px; padding: 0; font-size: 1.3rem; }
+.walk3d .w3-cap { flex: 1; min-width: 0; text-align: center; font-size: .95rem; line-height: 1.4; }
+.walk3d .w3-cap > * { display: block; }
+.walk3d .w3-cap strong { font: 600 1.15rem/1.3 var(--serif); }
+.walk3d .w3-cap a { display: inline; color: #f3b49f; }

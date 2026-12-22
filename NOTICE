@@ -16,5 +16,9 @@ Third-party material
    Exception: Art Institute of Chicago descriptions are licensed CC BY 4.0
    (credit "Description: Art Institute of Chicago, CC BY 4.0" is kept in each record).
 
+3. three.js (bundled into js/gallery3d.js for the 3D walk-through)
+   Source: https://github.com/mrdoob/three.js. Copyright 2010-2026 three.js authors.
+   MIT License; the notice is kept in the bundled file.
+
 Open Docent and the Collection Nodes are unofficial projects. They are not
 affiliated with or endorsed by the museums or by Cognizant. No museum logos are used.

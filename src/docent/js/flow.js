@@ -183,6 +183,21 @@ function aiDialog() {
   d.addEventListener("click", (e) => { if (e.target.closest("#ns-apply, #ns-delete-profile")) [600, 2500].forEach((ms) => setTimeout(syncMode, ms)); });
 }
 
+/** The 3D hall is fetched only when asked for. */
+async function walk(e) {
+  const btn = e.currentTarget, s = App.page.ex.state;
+  if (!s.works.length || btn.ariaBusy === "true") return;
+  btn.ariaBusy = "true";
+  try {
+    const { openGallery } = await import("./gallery3d.js");
+    await openGallery({ records: s.works.map((w) => App.page.record(w.id)), title: s.brief.title || "Untitled exhibition" });
+  } catch (error) {
+    console.error("3D walk-through failed", error);
+    document.querySelector("dialog.walk3d")?.close();
+    status("The 3D hall could not load. The wall below has the same works.");
+  } finally { btn.ariaBusy = "false"; }
+}
+
 /** @param {{aiOn: () => boolean, sendAI: (text: string) => void}} h  AI-path hooks from site.js. */
 export function initFlow(h) {
   hooks = h;
@@ -191,6 +206,7 @@ export function initFlow(h) {
   syncMode();
   aiDialog();
   document.addEventListener("docent:render", () => { if (!busy) { syncNodes(); renderResult(); } });
+  $$(".walk-open").forEach((b) => b.addEventListener("click", walk));
   $("#topics").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-topic]");
     if (!b) return;

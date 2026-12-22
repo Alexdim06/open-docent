@@ -181,6 +181,7 @@ class DocentPage {
     const grid = $("#wall-grid");
     $("#wall-count").textContent = s.works.length ? `${s.works.length} work${s.works.length > 1 ? "s" : ""} from ${new Set(s.works.map((w) => w.id.split(":")[0])).size} museum${new Set(s.works.map((w) => w.id.split(":")[0])).size > 1 ? "s" : ""}` : "Empty wall";
     $("#wall-empty").hidden = s.works.length > 0;
+    $("#walk").disabled = !s.works.length;
     const last = this.ex.history[this.ex.history.length - 1];
     const undo = $("#undo");
     undo.disabled = !last;

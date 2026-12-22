@@ -21,6 +21,12 @@ Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [
 |---|---|---|
 | ![Consent card](docs/screenshots/02-consent-card.png) | ![Wall](docs/screenshots/03-exhibition-wall.png) | ![Handout](docs/screenshots/04-handout-a4.png) |
 
+**Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions.
+
+| The hall | One work at real size |
+|---|---|
+| ![3D hall with the planned exhibition](docs/screenshots/07-walk-3d.png) | ![Monet's Water Lily Pond at 89.8 x 101 cm](docs/screenshots/08-walk-3d-work.png) |
+
 Also: [home](docs/screenshots/01-home-docent.png), [a Collection Node](docs/screenshots/05-collection-node.png), [publish confirmation](docs/screenshots/06-publish-confirm.png).
 
 Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
@@ -40,6 +46,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Describe a request in plain language ("Plan a 45-minute lesson on water in art for 12-year-olds"). The docent asks three museum sites and hangs the chosen works on an exhibition wall.
 - Every work shows its museum, license (CC0 or public domain) and a link to the museum's own page.
 - Reorder (drag or arrow buttons), remove, add and annotate works. Undo on every write.
+- Walk the exhibition in 3D. Paintings, prints, drawings, photographs and textiles whose record has matching dimensions hang at real size; everything else is labelled "Photograph, not to scale". The hall and its vases are invented. Arrow keys, touch and reduced motion are supported.
 - A printable A4 class handout at three levels (primary, secondary, adult).
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
@@ -134,7 +141,7 @@ The three nodes in this project are built with exactly this command.
 
 ## Run locally
 
-Requires Node.js 22 or newer. No `npm install` is needed: there are no dependencies. The data snapshot is already in `src/data/out/`.
+Requires Node.js 22 or newer. Run `npm install` once: three.js and esbuild are used to build the 3D hall. The data snapshot is already in `src/data/out/`.
 
 ```shell
 npm run data     # validate the bundled snapshot (1004 records)
@@ -166,7 +173,8 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tech stack
 
-- Plain HTML, CSS and JavaScript (ES modules). No framework, no bundler, no runtime npm dependencies.
+- Plain HTML, CSS and JavaScript (ES modules). No framework. The page itself is not bundled.
+- three.js (MIT) for the 3D hall only: esbuild bundles it into one file (about 600 KB before compression) that loads on the first click.
 - Node.js 22+ for data, build and test scripts (`node:test`).
 - agentify-website runtime (Apache-2.0) from the Open Agentic Web reference implementation; agent networks in HOCON.
 - Mermaid for the diagrams in this document.
@@ -179,7 +187,7 @@ Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) fo
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 10/10 pass |
+| Docent unit tests (`node --test`) | 14/14 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |

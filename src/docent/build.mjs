@@ -6,6 +6,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile, access } from "node:fs/pro
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { build as bundle } from "esbuild";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -27,6 +28,8 @@ await mkdir(join(OUT, "data"), { recursive: true });
 for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "links.json"]) {
   await cp(join(HERE, f), join(OUT, f), { recursive: true });
 }
+// The 3D walk-through and three.js as one lazy file; the page itself stays unbundled.
+await bundle({ entryPoints: [join(HERE, "js/gallery3d.js")], outfile: join(OUT, "js/gallery3d.js"), allowOverwrite: true, bundle: true, minify: true, format: "esm", legalComments: "inline", logLevel: "warning" });
 // The skill's runtime, unchanged (Apache-2.0, LICENSE.txt included).
 await cp(join(SKILL, "runtime"), join(OUT, "runtime"), { recursive: true });
 
