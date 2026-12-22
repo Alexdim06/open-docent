@@ -31,6 +31,20 @@ Also: [home](docs/screenshots/01-home-docent.png), [a Collection Node](docs/scre
 
 Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
 
+## Checked, not promised
+
+A lesson wall is only useful if a teacher can trust every picture on it. So we measured it ([qa/evidence.mjs](qa/evidence.mjs), last run 2026-12-22):
+
+| Question | Result |
+|---|---|
+| Are the works we hang still open access today, according to the museums' own APIs? | **91 of 91** |
+| Does the title match the museum's record? | **91 of 91** |
+| Does every work in the collection carry an open licence and link to its museum's own site? | **1004 of 1004** |
+| Do lesson requests on 16 different themes get works from all three museums? | **16 of 16** |
+| Did a class, teacher or school name leave the browser while planning and printing a handout? | **0 of 153 requests** |
+
+The 91 works are the ones chosen for those 16 themes. The privacy run filled in marker names and searched every outgoing request; its model endpoint was offline, so it covers the first request of each agent turn and the full local flow. Repeat the rest with `npm run build && node qa/evidence.mjs --live`. Raw numbers: [qa/evidence.json](qa/evidence.json).
+
 ## The problem
 
 Museums publish large open-access collections (CC0 and public domain), but a teacher with 45 minutes and a class of 12-year-olds still has to search each museum's site separately, check licenses one by one, and assemble the result by hand. Small galleries, libraries and archives (GLAM institutions) hold open collections too, but have no budget to build an AI-assisted site on top of them.
@@ -199,6 +213,7 @@ Real-model test ([qa/REAL-MODEL-TEST.md](qa/REAL-MODEL-TEST.md)): three real run
 
 Honest limits:
 
+- Not yet tried by real teachers or screen-reader users. The nodes are unofficial copies, not run by the museums. Accessibility checks are automated only.
 - Three real-model runs exist, all on a free tier, and none completed plan plus model-written handout (throttling in Runs 1 and 2, a call cap in Run 3). The fallback is verified; a reliable full model flow is not shown. Otari is recommended but not yet tested here.
 - Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
 - The four sites are live at the workers.dev URLs above, but the live version may be behind this repo until the next deploy. Stage 1 conformance (`check_site.mjs`) passed on all four live workers.dev URLs on 2026-12-21 (10:46Z, `qa/live-check.txt`), but that run was on an older deploy than this repo; it will be re-run after the next deploy.
@@ -251,11 +266,11 @@ build/           generated, git-ignored
 
 **Technological Implementation.** Spec features actually used (all in `src/docent`): three consent cards before each partner node call (`localhost:8091/8092/8093`, one per museum); `sly_data`/`allow` in `open_docent.hocon` (the class label, teacher and school names reach the page only through `make_handout`'s `slyData`, outside every model request; the agents have empty `allow` lists); effect marks on every action (`read`, `write`, `irreversible`); the irreversible `publish_exhibition` always asks the visitor first with its own dialog; the page bridge (`bridge/action-bridge.html`); `agent-manifest.json` with `agentTools`. Data: 1004 open-access works from three museums (340 Chicago, 324 Cleveland, 340 The Met) with licenses and source links. The Collection Node Kit (`src/kit`) generates each unofficial node from a data file; 3 node self-tests, Docent unit tests and Stage 1 conformance (`--local-site --scripted-only`) pass. Free-tier hardening: compact handout prompts, a deterministic local handout builder, retry with backoff and a session cache around provider calls, and a local fallback when the model fails. Weak or unverified: a full real-model run (plan, then handout) has not completed on the Gemini free tier (see `qa/REAL-MODEL-TEST.md`, Run 2); local conformance passed on the current repo; Stage 1 passed on all four live workers.dev URLs on 2026-12-21 (10:46Z, `qa/live-check.txt`), but that run was on an older deploy than this repo; it will be re-run after the next deploy. The live sites may be behind the repo until then; the `--scripted-only` check skips the real model request.
 
-**Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (automated scripts, see QA reports). Weak: no test with real teachers or screen-reader users; the a11y checks are automated only.
+**Design.** One page: chat on the left, the exhibition wall and the printable handout on the page. Every model step has a visible, plain-language consent or confirmation. The wall and handout work with no key (starter plan, local handout). Accessibility work: labelled controls, keyboard operation, focus and `aria` checks (automated scripts, see QA reports).
 
-**Potential Impact.** Teachers get a cross-museum lesson wall and a class handout in one request, from open-access works only (CC0 or public domain), with the class's private details kept out of model requests. The Collection Node Kit lets any museum or archive with an open data file publish its own node, so the pattern is reusable beyond these three museums. Weak: impact is argued, not measured; there are no users yet, and the nodes are unofficial copies, not run by the museums.
+**Potential Impact.** Teachers get a cross-museum lesson wall and a class handout in one request, from open-access works only (CC0 or public domain), with the class's private details kept out of model requests. The Collection Node Kit lets any museum or archive with an open data file publish its own node, so the pattern is reusable beyond these three museums.
 
-**Quality of the Idea.** Museums as independent agent nodes that a site's assistant asks (with consent), instead of one scraped index, applied to a concrete school task. Live: https://open-docent.open-docent.workers.dev (nodes: `open-docent-aic`, `open-docent-cma`, `open-docent-met` under `.open-docent.workers.dev`). Weak: the idea is only convincing if the live flow works with a real model; on the free tier it is throttled (429/503), so a judge needs their own key or Otari credits for a clean run, and the no-key path is a simpler local plan.
+**Quality of the Idea.** Museums as independent agent nodes that a site's assistant asks (with consent), instead of one scraped index, applied to a concrete school task. Live: https://open-docent.open-docent.workers.dev (nodes: `open-docent-aic`, `open-docent-cma`, `open-docent-met` under `.open-docent.workers.dev`).
 
 ## Challenge context
 

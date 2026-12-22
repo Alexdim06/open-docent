@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-22",
+  "records": 1004,
+  "open_licence": 1004,
+  "source_on_museum_site": 1004,
+  "image_bundled": 1004,
+  "walls": 16,
+  "walls_with_3_museums": 16,
+  "works_hung": 91,
+  "live": {
+    "asked": 91,
+    "answered": 91,
+    "still_open_access": 91,
+    "same_title": 91,
+    "problems": []
+  }
+}

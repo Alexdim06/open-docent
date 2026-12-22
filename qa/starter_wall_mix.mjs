@@ -4,18 +4,10 @@
 // Node (it fetches the collection and touches the DOM at load), so its method body is copied here.
 import { readFileSync } from "node:fs";
 import { selectWorks, parseRequest, Exhibition } from "../src/docent/js/core.js";
+import { prompts } from "./themes.mjs";
 
 const recs = JSON.parse(readFileSync(new URL("../build/docent/data/collection.json", import.meta.url)));
 const records = Array.isArray(recs) ? recs : recs.records;
-
-const prompts = [
-  "Plan a 45-minute lesson on water in art for 12-year-olds",
-  "Plan a 30-minute lesson on animals in art for 8-year-olds",
-  "Plan a 60-minute visit about portraits for adults",
-  "Plan a 40-minute lesson on music in art for 15-year-olds",
-  ...["light", "city", "war", "mythology", "everyday life", "landscape", "the sea", "women artists", "japan", "ancient egypt", "renaissance", "impressionism"]
-    .map((t) => `Plan a 45-minute lesson on ${t} for 10-year-olds`),
-];
 
 const REQUIRED = 16;
 let ok = 0;

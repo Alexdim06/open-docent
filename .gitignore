@@ -18,6 +18,9 @@ qa/*
 !qa/real-run-shots/
 !qa/KNOWN-ISSUES.md
 !qa/starter_wall_mix.mjs
+!qa/evidence.mjs
+!qa/evidence.json
+!qa/themes.mjs
 submission/
 
 # wrangler files

@@ -369,7 +369,7 @@ body { background: var(--paper); }
   .hero h1 { font-size: 2rem; } .hero .lede { font-size: 1rem; }
   .plan-form { margin-top: 16px; } .plan-row { flex-direction: column; } .plan-row .big { width: 100%; }
   .plan-row textarea { min-height: 44px; }
-  .node text:not(.ini), .node .sub { display: none; } .node .ini { display: block; fill: var(--c); font: 700 22px var(--sans); } .net svg { max-height: 150px; }
+  .node text:not(.ini), .node .sub { display: none; } .node .emblem { display: none; } .node .ini { display: block; fill: var(--c); font: 700 22px var(--sans); } .net svg { max-height: 150px; }
   .flow-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-wall li:nth-child(n+5) { display: none; }
   .hero .sources { display: none; }
 }
