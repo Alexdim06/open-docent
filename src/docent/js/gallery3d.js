@@ -261,7 +261,7 @@ export async function openGallery({ records, title }) {
   $(".w3-load").remove();
 
   const camera = new T.PerspectiveCamera(50, 1, 0.05, 80);
-  let at = -1, from = null, to = null, t0 = 0, yaw = 0, pitch = 0, drag = null;
+  let at = -1, from = null, to = null, t0 = 0, yaw = 0, pitch = 0, drag = null, still = false;
   const pos = new T.Vector3(), look = new T.Vector3();
   const view = (i) => {
     if (i < 0) return { p: new T.Vector3(0, HALL.eye + 0.1, camera.aspect < 0.8 ? 1.9 : 1.4), l: new T.Vector3(0, 1.95, -8) };
@@ -273,7 +273,7 @@ export async function openGallery({ records, title }) {
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const go = (i) => {
     at = Math.max(-1, Math.min(stops.length - 1, i));
-    from = { p: pos.clone(), l: look.clone() }; to = view(at); t0 = performance.now(); yaw = pitch = 0;
+    from = { p: pos.clone(), l: look.clone() }; to = view(at); t0 = performance.now(); yaw = pitch = 0; still = false;
     $(".w3-prev").disabled = at < 0;
     $(".w3-next").disabled = at === stops.length - 1;
     const s = stops[at];
@@ -287,7 +287,7 @@ export async function openGallery({ records, title }) {
     camera.aspect = w / h;
     camera.fov = w < h ? 62 : 50;
     camera.updateProjectionMatrix();
-    to = view(at); from = to;
+    to = view(at); from = to; still = false;
   };
   observer = new ResizeObserver(size);
   observer.observe(dialog);
@@ -303,6 +303,7 @@ export async function openGallery({ records, title }) {
   canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
     if (!drag) return;
+    still = false;
     yaw = drag.yaw + (e.clientX - drag.x) * 0.003;
     pitch = Math.max(-0.7, Math.min(0.7, drag.pitch + (e.clientY - drag.y) * 0.003));
   });
@@ -312,6 +313,7 @@ export async function openGallery({ records, title }) {
   const dir = new T.Vector3(), up = new T.Vector3(0, 1, 0), right = new T.Vector3();
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
+    if (still) return; // nothing moved: no GPU work
     const k = reduced() ? 1 : ease(Math.min(1, Math.max(0, (now - t0) / 1700)));
     pos.lerpVectors(from.p, to.p, k); look.lerpVectors(from.l, to.l, k);
     dir.subVectors(look, pos).applyAxisAngle(up, yaw);
@@ -320,6 +322,7 @@ export async function openGallery({ records, title }) {
     camera.position.copy(pos);
     camera.lookAt(dir.add(pos));
     renderer.render(scene, camera);
+    still = k === 1;
   };
   raf = requestAnimationFrame(tick);
 }

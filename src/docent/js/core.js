@@ -373,7 +373,7 @@ export function wantedWorks(count, duration_min) {
 }
 
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-const COUNT = new RegExp(`\\b(\\d{1,2}|${NUM.slice(1).join("|")})\\s+(?:[a-z]+\\s+)?(?:works?|artworks?|pieces?|paintings?|pictures?|images?|objects?)\\b(?:\\s+of\\s+art\\b)?`, "i");
+const COUNT = new RegExp(`\\b(\\d{1,2}|${NUM.slice(1).join("|")})\\s+(?:([a-z]+)\\s+)?(?:works?|artworks?|pieces?|paintings?|pictures?|images?|objects?)\\b(?:\\s+of\\s+art\\b)?`, "i");
 
 /** Read audience, duration, number of works and theme from a plain request, for the no-key quick plan. */
 export function parseRequest(text) {
@@ -385,7 +385,8 @@ export function parseRequest(text) {
   const asked = COUNT.exec(t);
   const count = asked ? Number(asked[1]) || NUM.indexOf(asked[1].toLowerCase()) || null : null;
   let ageYears = null, audience = "", rest = t;
-  for (const m of [minutes, asked]) if (m) rest = rest.replace(m[0], " ");
+  if (minutes) rest = rest.replace(minutes[0], " ");
+  if (asked) rest = rest.replace(asked[0], ` ${asked[2] || ""} `); // "3 water paintings": keep "water"
   for (const [re, f] of AGE) {
     const m = re.exec(rest);
     if (m) { if (ageYears === null) [ageYears, audience] = f(Number(m[1])); rest = rest.replace(m[0], " "); }

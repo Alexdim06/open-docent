@@ -234,6 +234,7 @@ class DocentPage {
     sheet.hidden = !h;
     $("#print").disabled = !h;
     if (!h) { sheet.innerHTML = ""; return; }
+    if (LEVELS.includes(h.level)) $("#handout-level").value = h.level; // making it again keeps the level
     const priv = this.handoutPrivate || this.privateDetails();
     const b = s.brief;
     const museums = [...new Set(s.works.map((w) => NODES[w.id.split(":")[0]]?.museum))].filter(Boolean);

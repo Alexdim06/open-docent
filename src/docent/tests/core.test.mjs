@@ -46,7 +46,7 @@ test("request parsing and prompts", () => {
     { duration_min: 45, count: null, audience: "12-year-olds", theme: "water", level: "secondary" });
   for (const [t, count, theme, min] of [
     ["water, 3 works, 15 minutes", 3, "water", 15], ["Show me three paintings about the sea in 20 min", 3, "the sea", 20], ["15 minutes on animals with 5 works of art", 5, "animals", 15],
-    ["portraits", null, "portraits", null], ["40 works about love", 40, "love", null], ["Plan 2 pieces on winter for adults", 2, "winter", null],
+    ["3 water paintings for age 9", 3, "water", null], ["portraits", null, "portraits", null], ["40 works about love", 40, "love", null], ["Plan 2 pieces on winter for adults", 2, "winter", null],
   ]) { const p = parseRequest(t); assert.deepEqual([p.count, p.theme, p.duration_min], [count, theme, min], t); }
   assert.equal(parseRequest("animals for 8-year-olds").level, "primary");
   assert.equal(defaultQuestions(a, "primary").length, 2);
