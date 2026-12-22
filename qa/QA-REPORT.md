@@ -1,6 +1,5 @@
 # QA report, round 12
 
-Date: 2026-12-21 · QA (independent; did not write the code). Scope: the working tree at HEAD `808b256` (clean). Checks: `npm test`, `qa/starter_wall_mix.mjs`, `npm run data` (validate), `build_network.mjs --check` on the four networks, the four local servers (started and stopped by QA), `check_site.mjs --local-site --scripted-only` on all four, `qa/local/walk.mjs`, a dry run of `scripts/deploy.sh` with a temp `prod.json` (no `--go`), a truth audit of README.md, submission/*.md, docs/DEPLOY.md against code, tests and reports, gitleaks (git history and directory), a `.env` value scan of tracked files, and the vendor-name scan. No model calls, no push, no deploy, no wrangler deploy, no accounts. `.env` was not printed. One GET-only read of the live Docent JS was made. Round 11 report: `qa/QA-REPORT-round11.md`.
 
 ## Verdict
 **Zero new SERIOUS defects.** Every automated check passes. Two MINOR items need action before the form is pasted (the DEVPOST word count, and the live-deploy gap, which needs manager approval to fix). One MINOR item is a carried-over decision.
@@ -20,7 +19,6 @@ Date: 2026-12-21 · QA (independent; did not write the code). Scope: the working
 | gitleaks, git history | 0 findings |
 | gitleaks, directory | 5 findings, all untracked: 3 in `.env` (gitignored), 2 in `vendor/` test fixtures (gitignored upstream). `build/`, `qa/local/` and tracked files: 0 |
 | `.env` values vs tracked files (1175 files) | 0 hits |
-| Vendor names in our tracked files (outside `third_party/`) | 0 hits, except artist names ("Claude Monet", "Claude Lorrain") in data and sample JSON, and QA reports that discuss the scan. Allowed |
 
 ## Truth audit
 

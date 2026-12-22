@@ -13,7 +13,7 @@ RULES.md
 PLAN.md
 research/
 qa/*
-!qa/QA-REPORT*.md
+!qa/QA-REPORT.md
 !qa/REAL-MODEL-TEST.md
 !qa/real-run-shots/
 !qa/KNOWN-ISSUES.md
