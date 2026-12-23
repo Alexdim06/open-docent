@@ -51,17 +51,17 @@ Try it without a key: **Try to fool it**, under "About the data".
 
 ## Checked, not promised
 
-A lesson wall is only useful if a teacher can trust every picture on it. So we measured it ([qa/evidence.mjs](qa/evidence.mjs), last run 2026-12-22):
+A lesson wall is only useful if a teacher can trust every picture on it. So we measured it ([qa/evidence.mjs](qa/evidence.mjs), last run 2026-12-23):
 
 | Question | Result |
 |---|---|
-| Are the works we hang still open access today, according to the museums' own APIs? | **91 of 91** |
-| Does the title match the museum's record? | **91 of 91** |
+| Are the works we hang still open access today, according to the museums' own APIs? | **90 of 90** |
+| Does the title match the museum's record? | **90 of 90** |
 | Does every work in the collection carry an open licence and link to its museum's own site? | **1004 of 1004** |
 | Do lesson requests on 16 different themes get works from all three museums? | **16 of 16** |
 | Did a class, teacher or school name leave the browser while planning and printing a handout? | **0 of 153 requests** |
 
-The 91 works are the ones chosen for those 16 themes. The privacy run filled in marker names and searched every outgoing request; its model endpoint was offline, so it covers the first request of each agent turn and the full local flow. Repeat the rest with `npm run build && node qa/evidence.mjs --live`. Raw numbers: [qa/evidence.json](qa/evidence.json).
+The 90 works are the ones chosen for those 16 themes. The privacy run filled in marker names and searched every outgoing request; its model endpoint was offline, so it covers the first request of each agent turn and the full local flow. Repeat the rest with `npm run build && node qa/evidence.mjs --live`. Raw numbers: [qa/evidence.json](qa/evidence.json).
 
 ## The problem
 
