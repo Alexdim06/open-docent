@@ -182,6 +182,17 @@ test("hardenFetch: retry, backoff, Retry-After, try cap, cache, streams", async 
   assert.equal(n, 1);
 });
 
+test("the automatic choice never puts a work marked as a nude on a class wall, unless the teacher asks", async () => {
+  const { selectWorks, teacherOnly } = await import("../js/core.js");
+  const w = (id, title, tags) => ({ id, node: id.split(":")[0], title, tags, artist: id, image: "x", classification: "Print" });
+  const recs = [w("met:1", "Salt Water", ["water", "female nudes"]), w("aic:1", "Water Lily Pond", ["water"]), w("cma:1", "Water Village", ["water"])];
+  const all = ({ picked, more }) => [...picked, ...more].map((r) => r.id);
+  assert.deepEqual(all(selectWorks(recs, "water", 3)).sort(), ["aic:1", "cma:1"]);
+  assert.ok(all(selectWorks(recs, "nudes", 3)).includes("met:1"));
+  assert.ok(search(recs, { query: "salt water" }).results.some((r) => r.id === "met:1"), "the teacher can still find it");
+  assert.equal(teacherOnly({ title: "Denuded Hills" }), false);
+});
+
 test("selectWorks on real data: obviously wrong titles stay out", async () => {
   const { selectWorks } = await import("../js/core.js");
   let all; try { const j = JSON.parse(readFileSync(new URL("../../../build/docent/data/collection.json", import.meta.url))); all = Array.isArray(j) ? j : j.records; } catch (e) { if (e.code === "ENOENT") return; throw e; }

@@ -120,6 +120,13 @@ export function themeScore(r, { terms, extra, groups = [] }) {
   return score;
 }
 
+// Museum records mark these works in their own words; HAND lists two they do not mark, seen in the ready themes.
+// shortcut: any other unmarked nude still gets through; the teacher sees the wall before the class does.
+const HAND = new Set(["met:361617", "aic:60812"]);
+const ADULT = /\b(nudes?|nudity|naked|prostitutes?|erotic)\b/i;
+/** Works a teacher should choose on purpose, never the page: search still finds them. */
+export const teacherOnly = (r) => HAND.has(r.id) || ADULT.test([r.title, ...(r.tags || []), r.description].join(" ")) || /\bvenus\b/i.test(r.title);
+
 /**
  * Choose `want` works for a theme: best scores, at least one per museum when it has a match,
  * and at most one work per artist while other artists remain. Order alternates museums.
@@ -128,6 +135,7 @@ export function themeScore(r, { terms, extra, groups = [] }) {
  */
 export function selectWorks(records, theme, want = 6, moreN = 6) {
   const q = expandTheme(theme);
+  if (!teacherOnly({ title: theme })) records = records.filter((r) => !teacherOnly(r));
   const scored = records.map((r) => [themeScore(r, q) + (q.terms.length ? 0 : 1), r]).filter(([s]) => s > 0)
     .sort((a, b) => b[0] - a[0] || a[1].title.localeCompare(b[1].title));
   // Weak matches (below STRONG, e.g. only a related word in the description) rank last and are dropped once `want` strong ones exist.
