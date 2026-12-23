@@ -4,9 +4,10 @@ const FLAT = new Set(["painting", "print", "drawing", "photograph", "textile"]);
 /** @returns {{h: number, text: string} | null} metres; null when the record cannot support a true-scale claim. */
 export function realSize(record, imageAspect) {
   if (!FLAT.has(record.classification)) return null;
-  const pairs = [...String(record.dimensions ?? "").matchAll(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)(?:\s*[x×]\s*\d+(?:\.\d+)?)?\s*cm/g)]
+  const text = String(record.dimensions ?? "").replace(/\bframed?:[^;\n]*/gi, ""); // the frame is not the work
+  const pairs = [...text.matchAll(/(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)(?:\s*[x×]\s*\d+(?:\.\d+)?)?\s*cm/g)]
     .map((m) => ({ h: +m[1], w: +m[2] }))
-    // The photo must have the proportions of what was measured (this skips frames, mounts and albums).
+    // The photo must have the proportions of what was measured (this skips mounts and albums).
     .map((p) => ({ ...p, off: Math.abs(Math.log(p.w / p.h / imageAspect)) }))
     .filter((p) => p.off < 0.1 && p.h >= 3 && p.h <= 340)
     .sort((a, b) => a.off - b.off);

@@ -213,6 +213,8 @@ body.shared-mode main, body.shared-mode .topbar nav { display: none; }
 #agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-w-choice:disabled:hover { background: var(--surface); }
 #agent-app .ns-consent { background: var(--consent); color: var(--ink); }
+#agent-app :is(.ns-consent-sub, .ns-consent-req, .ns-consent-done, .ns-consent-actions .ghost) { color: inherit; } /* the runtime's fixed greys do not show on the dark card */
+#agent-app .ns-anode, .ns-modal-card { background: var(--surface); color: var(--ink); } /* white in the runtime */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 #agent-app .ns-msg { overflow-wrap: break-word; }
 #agent-app .ns-consent-actions { flex-wrap: wrap; }

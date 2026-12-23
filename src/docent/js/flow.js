@@ -253,7 +253,12 @@ export function initFlow(h) {
   watchConsent();
   syncMode();
   aiDialog();
-  document.addEventListener("docent:render", () => { if (!busy) { syncNodes(); renderResult(); } });
+  document.addEventListener("docent:render", () => {
+    if (busy) return;
+    syncNodes(); renderResult();
+    const n = App.page.ex.state.works.length;
+    if (hooks.aiOn() && n) status(`${n} work${n === 1 ? "" : "s"} on the wall. Undo is on the wall.`); // replaces "asks for your approval"
+  });
   $$(".walk-open").forEach((b) => b.addEventListener("click", walk));
   $("#watch-run").addEventListener("click", watchRun);
   $("#topics").addEventListener("click", (e) => {

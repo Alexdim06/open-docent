@@ -387,34 +387,70 @@ export function decodeShare(hash, byId) {
   }
 }
 
-/** Looking prompts per level. They ask about what students see; they state no facts. */
+/** Looking prompts per kind of work and level. They ask about what students see; they state no facts. */
 const PROMPTS = {
-  primary: [
-    "What is the first thing you notice? Point to it.",
-    "Find three colours. Which one is used the most?",
-    "If you could step inside, what would you hear?",
-    "Make up a title of your own for this work.",
-  ],
-  secondary: [
-    "Describe what you see before you explain it: shapes, colours, light, space.",
-    "The label dates it to {date}. What clues in the work feel old or new to you?",
-    "Why might {artist} have chosen to work in {medium}?",
-    "Compare it with the work before it on the wall. What changes?",
-  ],
-  adult: [
-    "Where does your eye go first, and how does the composition lead it there?",
-    "What does the choice of {medium} let the maker do that another medium would not?",
-    "Read the date ({date}) and the culture ({culture}). What would a first viewer have known that we do not?",
-    "How does this work speak to the theme of the exhibition?",
-  ],
+  picture: {
+    primary: [
+      "What is the first thing you notice? Point to it.",
+      "Find the lightest place and the darkest place. What is there?",
+      "If you could step inside, what would you hear?",
+      "What might happen one minute later?",
+      "Look for ten seconds, then cover it. What do you remember?",
+      "Make up a title of your own for this work.",
+    ],
+    secondary: [
+      "Describe only what you can see: shapes, light, space. No guessing yet.",
+      "Where are you standing: near, far, above or below? How can you tell?",
+      "The label dates it to {date}. What looks old to you, and what could be from today?",
+      "Imagine it with one thing taken out. What would change most?",
+      "Compare it with another work on this sheet. What do they share, and what do they not?",
+      "Write one line that would make a friend stop and look.",
+    ],
+    adult: [
+      "Where does your eye go first, and what leads it there?",
+      "The label says \u201c{medium}\u201d. What does that allow that another medium would not?",
+      "The label dates it to {date}. What would a first viewer have known that we do not?",
+      "What has been left out? What would adding it do?",
+      "Which other work on this sheet does it argue with, and about what?",
+      "How does it change what you think about the theme?",
+    ],
+  },
+  object: {
+    primary: [
+      "What is the first thing you notice? Point to it.",
+      "If you could touch it, would it feel smooth or rough? Warm or cold?",
+      "Draw its outline in the air with your finger. Which part is the hardest?",
+      "Which part do you think took the longest to make?",
+      "Where would you put it in your home? Why there?",
+      "If it could talk, what would it say first?",
+    ],
+    secondary: [
+      "Describe only what you can see: shape, surface, colour. No guessing yet.",
+      "The label says \u201c{medium}\u201d. What would be hard about working with that?",
+      "Is it for using, for looking at, or both? Which part tells you?",
+      "You see one side. Sketch what the other side might look like.",
+      "Compare it with another work on this sheet. What do they share, and what do they not?",
+      "The label dates it to {date}. What would we use or make instead today?",
+    ],
+    adult: [
+      "Where does your eye go first, and what leads it there?",
+      "The label says \u201c{medium}\u201d. What does that allow that another material would not?",
+      "Who might have held it, owned it or walked past it?",
+      "The label dates it to {date}. What would its first owner have known that we do not?",
+      "Which other work on this sheet does it argue with, and about what?",
+      "What does a photograph of it hide?",
+    ],
+  },
 };
+const PICTURES = new Set(["painting", "print", "drawing", "photograph", "manuscript"]);
 
-/** Two deterministic prompts for one work, filled only with the record's own fields. */
+/** Two deterministic prompts for one work, filled only with the record's own fields; a prompt whose field is empty, or too long to read, is skipped. */
 export function defaultQuestions(record, level, index = 0) {
-  const fill = (t) => t.replace("{date}", record.date || "its date").replace("{artist}", record.artist && record.artist !== "Unknown" ? record.artist : "the maker")
-    .replace("{medium}", record.medium ? record.medium.toLowerCase() : "this material").replace("{culture}", record.culture || "unknown");
-  const list = PROMPTS[level] || PROMPTS.secondary;
-  return [fill(list[index % list.length]), fill(list[(index + 1) % list.length])];
+  const kind = PROMPTS[PICTURES.has(record.classification) ? "picture" : "object"];
+  const list = (kind[level] || kind.secondary)
+    .filter((t) => !(t.includes("{date}") && !record.date) && !(t.includes("{medium}") && !(record.medium && record.medium.length <= 60)))
+    .map((t) => t.replace("{date}", () => record.date).replace("{medium}", () => record.medium));
+  return [list[(index * 2) % list.length], list[(index * 2 + 1) % list.length]];
 }
 
 /** How many works to hang: the number asked for (1 to MAX_WORKS), else about one per 7 minutes, 3 to 8. */

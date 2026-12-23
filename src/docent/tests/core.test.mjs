@@ -49,7 +49,18 @@ test("request parsing and prompts", () => {
     ["3 water paintings for age 9", 3, "water", null], ["portraits", null, "portraits", null], ["40 works about love", 40, "love", null], ["Plan 2 pieces on winter for adults", 2, "winter", null],
   ]) { const p = parseRequest(t); assert.deepEqual([p.count, p.theme, p.duration_min], [count, theme, min], t); }
   assert.equal(parseRequest("animals for 8-year-olds").level, "primary");
-  assert.equal(defaultQuestions(a, "primary").length, 2);
+});
+
+test("the no-key questions fit the kind of work and never repeat on neighbours", () => {
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
+  for (const level of ["primary", "secondary", "adult"]) for (const r of all) {
+    const qs = [0, 1].flatMap((i) => defaultQuestions(r, level, i));
+    assert.equal(new Set(qs).size, 4, r.id);
+    assert.ok(qs.every((q) => q && !/[{}]|undefined|null/.test(q) && q.length < 260), `${r.id}: ${qs}`);
+  }
+  const jug = { classification: "ceramic", medium: "", date: "" };
+  for (const i of [0, 1, 2, 3]) assert.ok(defaultQuestions(jug, "primary", i).every((q) => !/step inside|minute later/.test(q)));
+  assert.ok(!defaultQuestions(jug, "secondary", 0).join().includes("label"));
 });
 
 test("provider failure falls back to local search with a short note", async () => {
