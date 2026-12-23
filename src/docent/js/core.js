@@ -397,6 +397,12 @@ const PROMPTS = {
       "What might happen one minute later?",
       "Look for ten seconds, then cover it. What do you remember?",
       "Make up a title of your own for this work.",
+      "Choose one colour in it. Where else can you find the same colour?",
+      "Is it loud or quiet? What makes you say so?",
+      "Is it morning, noon or night? How do you know?",
+      "Copy one shape from it with your finger in the air.",
+      "Which part would you keep if you could keep only one?",
+      "Tell a partner about it with their eyes closed. What do you say first?",
     ],
     secondary: [
       "Describe only what you can see: shapes, light, space. No guessing yet.",
@@ -405,6 +411,12 @@ const PROMPTS = {
       "Imagine it with one thing taken out. What would change most?",
       "Compare it with another work on this sheet. What do they share, and what do they not?",
       "Write one line that would make a friend stop and look.",
+      "Follow the light. Where does it come from, and what does it leave dark?",
+      "What is closest to you, and what is farthest away? What makes it look that way?",
+      "Pick one small detail that is easy to miss. Why might it be there?",
+      "Cover half of it with your hand. What does the other half say on its own?",
+      "Choose three words for its mood. Point to what gave you each one.",
+      "What would you ask the person who made it?",
     ],
     adult: [
       "Where does your eye go first, and what leads it there?",
@@ -413,6 +425,12 @@ const PROMPTS = {
       "What has been left out? What would adding it do?",
       "Which other work on this sheet does it argue with, and about what?",
       "How does it change what you think about the theme?",
+      "Is it closer to a record or to an invention? What tells you?",
+      "Look for a full minute. What did you see only at the end?",
+      "Who is this picture for, and where would they have stood?",
+      "Which part was done quickly, and which part slowly?",
+      "What would be lost if it were in black and white, or if it were in colour?",
+      "If it hung alone in a room, what would you notice that you miss here?",
     ],
   },
   object: {
@@ -423,6 +441,12 @@ const PROMPTS = {
       "Which part do you think took the longest to make?",
       "Where would you put it in your home? Why there?",
       "If it could talk, what would it say first?",
+      "What shapes can you find in it? Count them.",
+      "Is it heavy or light, do you think? Why?",
+      "What would you keep inside it, on it or next to it?",
+      "Which part would break first if it fell?",
+      "Find a line or a pattern. Follow it with your finger in the air.",
+      "Who would you give it to, and why?",
     ],
     secondary: [
       "Describe only what you can see: shape, surface, colour. No guessing yet.",
@@ -431,6 +455,12 @@ const PROMPTS = {
       "You see one side. Sketch what the other side might look like.",
       "Compare it with another work on this sheet. What do they share, and what do they not?",
       "The label dates it to {date}. What would we use or make instead today?",
+      "Look for marks of the maker's hand or tool. What can you find?",
+      "How big do you think it is? Which clue in the photo helps you?",
+      "Is the decoration needed? What would it be without it?",
+      "Turn it upside down in your mind. What changes?",
+      "Choose three words for it. Point to what gave you each one.",
+      "What would you ask the person who made it?",
     ],
     adult: [
       "Where does your eye go first, and what leads it there?",
@@ -439,18 +469,25 @@ const PROMPTS = {
       "The label dates it to {date}. What would its first owner have known that we do not?",
       "Which other work on this sheet does it argue with, and about what?",
       "What does a photograph of it hide?",
+      "Which decision by the maker would you have made differently?",
+      "Where is it plain, and where is it not? What does that tell you?",
+      "What would wear out first if it were used every day?",
+      "What had to be learned before anyone could make this?",
+      "If it stood alone in a room, what would you notice that you miss here?",
+      "What makes it worth keeping, in your view?",
     ],
   },
 };
 const PICTURES = new Set(["painting", "print", "drawing", "photograph", "manuscript"]);
 
-/** Two deterministic prompts for one work, filled only with the record's own fields; a prompt whose field is empty, or too long to read, is skipped. */
-export function defaultQuestions(record, level, index = 0) {
+/** Two deterministic prompts for one work, filled only with the record's own fields; a prompt whose field is empty, or too long to read, is skipped. Share one `used` set across a sheet and no prompt repeats until its list runs out. */
+export function defaultQuestions(record, level, index = 0, used = new Set()) {
   const kind = PROMPTS[PICTURES.has(record.classification) ? "picture" : "object"];
   const list = (kind[level] || kind.secondary)
-    .filter((t) => !(t.includes("{date}") && !record.date) && !(t.includes("{medium}") && !(record.medium && record.medium.length <= 60)))
-    .map((t) => t.replace("{date}", () => record.date).replace("{medium}", () => record.medium));
-  return [list[(index * 2) % list.length], list[(index * 2 + 1) % list.length]];
+    .filter((t) => !(t.includes("{date}") && !record.date) && !(t.includes("{medium}") && !(record.medium && record.medium.length <= 60)));
+  const from = (index * 2) % list.length, turn = [...list.slice(from), ...list.slice(0, from)];
+  return [...turn.filter((t) => !used.has(t)), ...turn.filter((t) => used.has(t))].slice(0, 2)
+    .map((t) => { used.add(t); return t.replace("{date}", () => record.date).replace("{medium}", () => record.medium); });
 }
 
 /** How many works to hang: the number asked for (1 to MAX_WORKS), else about one per 7 minutes, 3 to 8. */

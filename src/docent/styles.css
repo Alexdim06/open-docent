@@ -157,6 +157,11 @@ main { padding: 0 clamp(16px, 4vw, 48px) 48px; max-width: 1480px; margin: 0 auto
 .shared h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .shared-foot { margin-top: 32px; }
 body.shared-mode main, body.shared-mode .topbar nav { display: none; }
+.persona { display: flex; margin-left: auto; border: 1px solid var(--field-line); border-radius: 999px; padding: 3px; }
+.persona[hidden] { display: none; }
+.persona button { border: 0; border-radius: 999px; background: none; color: var(--ink); min-height: 38px; padding: 0 1.1em; }
+.persona button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.look { margin: 8px 0; padding-left: 1.1em; }
 
 @media (max-width: 1100px) {
   .workspace { grid-template-columns: 1fr; }
@@ -214,6 +219,8 @@ body.shared-mode main, body.shared-mode .topbar nav { display: none; }
 #agent-app .ns-w-choice:disabled:hover { background: var(--surface); }
 #agent-app .ns-consent { background: var(--consent); color: var(--ink); }
 #agent-app :is(.ns-consent-sub, .ns-consent-req, .ns-consent-done, .ns-consent-actions .ghost) { color: inherit; } /* the runtime's fixed greys do not show on the dark card */
+#agent-app a { color: var(--accent); }
+#agent-app .ns-hint.warn { color: var(--danger); }
 #agent-app .ns-anode, .ns-modal-card { background: var(--surface); color: var(--ink); } /* white in the runtime */
 #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 #agent-app .ns-msg { overflow-wrap: break-word; }
@@ -389,6 +396,7 @@ body { background: var(--paper); }
 @media (max-width: 640px) {
   button, .button, input:not([type="checkbox"]):not([type="radio"]), select, summary { min-height: 44px; }
   .brand, .src, .site-foot a, .about a, summary, .toast a, .toast button { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { gap: .25em; }
   .brand, .src { padding: 0 4px; }
   .card-actions button, button.small { padding: 0 .9em; }
   .toast { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: calc(100% - 16px); padding: 2px 6px 2px 14px; font-size: .9rem; }

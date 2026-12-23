@@ -80,6 +80,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Reorder (drag or arrow buttons), remove, add and annotate works. Undo on every write.
 - Walk the exhibition in 3D. Paintings, prints, drawings, photographs and textiles whose record has matching dimensions hang at real size; everything else is labelled "Photograph, not to scale". The hall and its vases are invented. Arrow keys, touch and reduced motion are supported.
 - A printable A4 class handout at three levels (primary, secondary, adult).
+- A **Teacher / Class** switch in the header. The class side is exactly what a share link opens: the works in order, two questions to look with, the teacher's notes and the 3D walk. Looking at it publishes nothing.
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
 - Three Collection Nodes (Chicago, Cleveland, The Met), each a complete open agentic website on its own origin, built with the reusable Collection Node Kit.
@@ -219,7 +220,7 @@ Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) fo
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 17/17 pass |
+| Docent unit tests (`node --test`) | 20/20 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
@@ -252,7 +253,9 @@ Honest limits:
 
 ## Privacy and security
 
-- The model key stays in the visitor's browser and goes only to the provider the visitor chose.
+- The model key stays in the visitor's browser and goes only to the provider the visitor chose. There is no server of ours that could see it.
+- Text from a museum node is treated as data: the page checks every proposed work (id, museum, licence) against the open record in code, so a node or a model that is tricked still cannot hang a false claim. "Try to fool it" shows this without a key.
+- The docent contacts only the three nodes named in its manifest (`peer_policy: closed`), and an unclear answer to a consent card counts as a no.
 - Class details (class, teacher, school) stay in `localStorage` and reach only `make_handout` as `sly_data`, outside every model request. The planner's `to_downstream.sly_data` is empty, so none of it goes to a node.
 - Consent card before every node call. A request to a node carries only theme, age and number of works. The agents are told not to include names, but the runtime does not filter requests, so check the card.
 - The bridge shares read actions only. Writes are never shared with other origins.

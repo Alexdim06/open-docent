@@ -1,2 +1,2 @@
-0cd82ff6903be79df42efb6abe1b42741f71594b 2026-12-17
+6d14439f0e3c311e83b48ed84ba0fb6fae1d0fb4 2026-12-23
 Copied from https://github.com/cognizant-ai-labs/agentic-web skills/agentify-website (Apache-2.0). Do not edit; refresh with rsync.

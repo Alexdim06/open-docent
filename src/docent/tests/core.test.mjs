@@ -58,6 +58,11 @@ test("the no-key questions fit the kind of work and never repeat on neighbours",
     assert.equal(new Set(qs).size, 4, r.id);
     assert.ok(qs.every((q) => q && !/[{}]|undefined|null/.test(q) && q.length < 260), `${r.id}: ${qs}`);
   }
+  // One sheet of six works, any mix of kinds: twelve different questions.
+  for (const level of ["primary", "secondary", "adult"]) for (let n = 0; n + 6 <= all.length; n += 6) {
+    const used = new Set(), qs = all.slice(n, n + 6).flatMap((r, i) => defaultQuestions(r, level, i, used));
+    assert.equal(used.size, 12, `${level} ${n}: ${qs}`);
+  }
   const jug = { classification: "ceramic", medium: "", date: "" };
   for (const i of [0, 1, 2, 3]) assert.ok(defaultQuestions(jug, "primary", i).every((q) => !/step inside|minute later/.test(q)));
   assert.ok(!defaultQuestions(jug, "secondary", 0).join().includes("label"));

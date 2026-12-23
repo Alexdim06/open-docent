@@ -209,7 +209,7 @@ class DocentPage {
     const grid = $("#wall-grid");
     $("#wall-count").textContent = s.works.length ? `${s.works.length} work${s.works.length > 1 ? "s" : ""} from ${new Set(s.works.map((w) => w.id.split(":")[0])).size} museum${new Set(s.works.map((w) => w.id.split(":")[0])).size > 1 ? "s" : ""}` : "Empty wall";
     $("#wall-empty").hidden = s.works.length > 0;
-    $("#walk").disabled = !s.works.length;
+    $("#walk").disabled = $("[data-persona=class]").disabled = !s.works.length;
     const last = this.ex.history[this.ex.history.length - 1];
     const undo = $("#undo");
     undo.disabled = !last;
@@ -267,6 +267,7 @@ class DocentPage {
     const b = s.brief;
     const museums = [...new Set(s.works.map((w) => NODES[w.id.split(":")[0]]?.museum))].filter(Boolean);
     const intro = h.intro || `This ${b.duration_min ? `${b.duration_min}-minute ` : ""}session${b.audience ? ` for ${b.audience}` : ""} looks at ${b.theme || "art"} through ${s.works.length} work${s.works.length > 1 ? "s" : ""} from ${museums.join(", ").replace(/, ([^,]*)$/, " and $1")}. Look slowly. There are no wrong answers.`;
+    const used = new Set();
     const classLine = [priv.class_label, priv.teacher_name, priv.school_name].filter(Boolean).join(" · ");
     sheet.innerHTML = `
       <header class="ho-head">
@@ -278,7 +279,7 @@ class DocentPage {
       </header>
       <ol class="ho-works">${s.works.map((w, i) => {
         const r = this.record(w.id);
-        const qs = h.questions[w.id] || defaultQuestions(r, h.level, i);
+        const qs = h.questions[w.id] || defaultQuestions(r, h.level, i, used);
         return `<li class="ho-work">${this.picture(r, "ho-pic")}<div>
           <h3>${i + 1}. ${esc(r.title)}</h3>
           <p class="ho-meta">${esc(r.artist)}${r.date ? `, ${esc(r.date)}` : ""}${r.medium ? `. ${esc(r.medium)}` : ""}. ${esc(NODES[r.node].museum)}.</p>
@@ -307,21 +308,60 @@ class DocentPage {
     this.toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
   }
 
+  /** The 3D hall is fetched only when asked for. Returns false when it could not load. */
+  async openHall(btn, { brief, works } = this.ex.state) {
+    if (!works.length || btn.ariaBusy === "true") return true;
+    btn.ariaBusy = "true";
+    try {
+      const { openGallery } = await import("./gallery3d.js");
+      await openGallery({ records: works.map((w) => this.record(w.id)), title: brief.title || "Untitled exhibition" });
+      return true;
+    } catch (error) {
+      console.error("3D walk-through failed", error);
+      document.querySelector("dialog.walk3d")?.close();
+      return false;
+    } finally { btn.ariaBusy = "false"; }
+  }
+
   // ---- shared view ---------------------------------------------------------------
-  renderShared(shared) {
+  /** Teacher or class. The class side is exactly what a published link opens; nothing is published by looking. */
+  setPersona(persona) {
+    const asClass = persona === "class";
+    if (asClass === document.body.classList.contains("shared-mode")) return;
+    $("#toast").hidden = true; // its link points into the side that is about to close
+    if (asClass) this.renderShared(decodeShare(encodeShare(this.ex.state), this.ex.byId), true);
+    else {
+      document.body.classList.remove("shared-mode");
+      $("#shared").hidden = true;
+      document.title = this.pageTitle;
+      history.scrollRestoration = "auto";
+      window.scrollTo(0, this.teacherY);
+    }
+    for (const b of document.querySelectorAll("[data-persona]")) b.ariaPressed = String(b.dataset.persona === persona);
+  }
+
+  renderShared(shared, preview = false) {
+    this.teacherY = window.scrollY;
+    this.pageTitle = document.title;
+    const level = parseRequest(shared.brief.audience).level, used = new Set();
     document.body.classList.add("shared-mode");
     const b = shared.brief, root = $("#shared");
     root.hidden = false;
-    root.innerHTML = `<p class="eyebrow">A published Open Docent exhibition · read-only</p>
+    root.innerHTML = `<p class="eyebrow">${preview ? "What your class will see · nothing is published yet" : "A published Open Docent exhibition · read-only"}</p>
       <h1>${esc(b.title || "Untitled exhibition")}</h1>
       <p class="lede">${[b.audience, b.duration_min ? `${b.duration_min} minutes` : "", b.theme ? `Theme: ${b.theme}` : ""].filter(Boolean).map(esc).join(" · ")}</p>
+      ${shared.works.length ? '<p><button type="button" id="shared-walk" class="primary big">Walk it in 3D</button></p>' : ""}
       <ol class="shared-grid">${shared.works.map((w, i) => {
         const r = this.record(w.id);
         return `<li class="card"><span class="num" aria-hidden="true">${i + 1}</span>${this.picture(r)}<div class="card-body">${this.badge(r.node)}${this.caption(r)}
-          ${w.note ? `<p class="note-ro">${esc(w.note)}</p>` : ""}<p class="card-foot">${this.source(r)}</p></div></li>`;
+          ${w.note ? `<p class="note-ro">${esc(w.note)}</p>` : ""}
+          <ul class="look">${defaultQuestions(r, level, i, used).map((q) => `<li>${esc(q)}</li>`).join("")}</ul><p class="card-foot">${this.source(r)}</p></div></li>`;
       }).join("")}</ol>
       ${shared.works.length ? "" : "<p>None of the works in this link are in this copy of the collections.</p>"}
-      <p class="shared-foot"><a class="button" href="./">Plan your own exhibition</a></p>`;
+      ${preview ? "" : '<p class="shared-foot"><a class="button" href="./">Plan your own exhibition</a></p>'}`;
+    $("#shared-walk")?.addEventListener("click", async (e) => {
+      if (!await this.openHall(e.currentTarget, shared)) this.toast("The 3D hall could not load. The works are all on this page.");
+    });
     document.title = `${b.title || "Exhibition"} · Open Docent`;
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -331,7 +371,8 @@ class DocentPage {
   wire() {
     const shared = decodeShare(location.hash, this.ex.byId);
     window.addEventListener("hashchange", () => location.reload());
-    if (shared) { this.renderShared(shared); return; }
+    if (shared) { $(".persona").hidden = true; this.renderShared(shared); return; }
+    $(".persona").addEventListener("click", (e) => { const p = e.target.closest("[data-persona]")?.dataset.persona; if (p) this.setPersona(p); });
 
     $("#brief-form").addEventListener("change", (e) => {
       const f = e.currentTarget;
