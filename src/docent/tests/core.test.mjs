@@ -191,6 +191,11 @@ test("the automatic choice never puts a work marked as a nude on a class wall, u
   assert.ok(all(selectWorks(recs, "nudes", 3)).includes("met:1"));
   assert.ok(search(recs, { query: "salt water" }).results.some((r) => r.id === "met:1"), "the teacher can still find it");
   assert.equal(teacherOnly({ title: "Denuded Hills" }), false);
+  // An agent asked for it (a real model did, for 12-year-olds): refused with a reason, and another open work takes the place.
+  const ex = new Exhibition(recs), plan = (theme) => planExhibition(ex, recs, { theme, picks: [{ id: "aic:1" }, { id: "met:1" }] });
+  const r = plan("water");
+  assert.deepEqual(r.wall.map((x) => x.id), ["aic:1", "cma:1"]); assert.equal(r.refused[0].what, "nude");
+  assert.deepEqual(plan("female nudes in water").wall.map((x) => x.id), ["aic:1", "met:1"]);
 });
 
 test("selectWorks on real data: obviously wrong titles stay out", async () => {
@@ -264,9 +269,10 @@ test("leaving out a museum repairs the wall from the other two, in one undoable 
   assert.equal(ex.leaveOut(all, "louvre").ok, false);
 });
 
-test("a false claim loses only its own place on the wall and is reported with both versions", () => {
+test("a false claim loses only its own place on the wall and is reported with both versions", async () => {
+  const { teacherOnly } = await import("../js/core.js");
   const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
-  const ex = new Exhibition(all), of = (n) => search(all, { query: "water", node: n, limit: 2 }).results;
+  const ex = new Exhibition(all), of = (n) => search(all.filter((r) => !teacherOnly(r)), { query: "water", node: n, limit: 2 }).results;
   const [a, a2] = of("aic"), [c] = of("cma"), [m] = of("met");
   const r = planExhibition(ex, all, { theme: "water", picks: [{ id: a.id, museum: "aic", license: "Public Domain" }, { id: a2.id, license: "CC0" }, { id: c.id, museum: "Louvre" }, { id: "met:0" }, { id: m.id, museum: "The Metropolitan Museum of Art", license: "CC0 ([image](x))" }] });
   assert.ok(r.ok);

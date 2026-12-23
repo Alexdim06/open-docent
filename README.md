@@ -15,7 +15,7 @@
 Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [Cleveland](https://open-docent-cma.open-docent.workers.dev) | [The Met](https://open-docent-met.open-docent.workers.dev)
 <!-- LIVE-URLS:END -->
 
-![Open Docent without an AI key: plan, wall, handout, publish confirmation](docs/demo.gif)
+![Open Docent in short cuts from the film: plan, wall, a museum left out, handout, 3D hall](docs/demo.gif)
 
 | Plan with consent | Exhibition wall | Class handout |
 |---|---|---|
@@ -35,7 +35,7 @@ Open Docent is an independent, unofficial project. It is not affiliated with or 
 
 Press **Leave out** next to a museum. Its works leave the wall, the best matches from the other museums take their places, and every other work keeps its position and its note. The handout is made again. One Undo brings everything back.
 
-![Leaving out Chicago: four works are replaced, two stay in place](docs/screenshots/09-leave-out.png)
+![Leaving out Chicago: three works are replaced, three stay in place](docs/screenshots/09-leave-out.png)
 
 The rule lives in the page, not in the prompt: a plan that contains a work from a museum you left out is refused, whether you or an agent made it ([test](src/docent/tests/core.test.mjs)). This is why the museums are separate sites and not one database: each can be asked, declined or replaced on its own.
 
@@ -80,6 +80,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Reorder (drag or arrow buttons), remove, add and annotate works. Undo on every write.
 - Walk the exhibition in 3D. Paintings, prints, drawings, photographs and textiles whose record has matching dimensions hang at real size; everything else is labelled "Photograph, not to scale". The hall and its vases are invented. Arrow keys, touch and reduced motion are supported.
 - A printable A4 class handout at three levels (primary, secondary, adult).
+- A work whose museum record mentions nudity or an adult subject never reaches a class wall by itself, whether the page or an AI agent picked it. The teacher can still add it from the search.
 - A **Teacher / Class** switch in the header. The class side is exactly what a share link opens: the works in order, two questions to look with, the teacher's notes and the 3D walk. Looking at it publishes nothing.
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.

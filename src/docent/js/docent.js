@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, wallRows, defaultIntro, wantedWorks, refusalText } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, teacherOnly, wallRows, defaultIntro, wantedWorks, refusalText } from "./core.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -68,7 +68,7 @@ class DocentPage {
   }
   /** Three claims an unreliable agent could make: a made-up work, a wrong licence, a wrong museum. Same check as for a real agent. */
   tryToFool() {
-    const by = (node, n = 0) => search(this.records, { query: "water", node, limit: 6 }).results[n];
+    const open = this.records.filter((r) => !teacherOnly(r)), by = (node, n = 0) => search(open, { query: "water", node, limit: 6 }).results[n];
     const [a, b, c, d] = [by("aic"), by("cma"), by("met"), by("cma", 1)];
     this.planExhibition({ theme: "water", audience: "12-year-olds", duration_min: 45, title: "Water in art", picks: [
       { id: a.id }, { id: "met:0000000", license: "CC0" }, { id: b.id, license: "All rights reserved" }, { id: c.id }, { id: d.id, museum: "Louvre" }] });
@@ -201,7 +201,7 @@ class DocentPage {
   /** The page's own check, shown to the teacher: what the agent claimed and what the open record says. */
   renderRefused() {
     const list = this.refused || [], n = list.length;
-    $("#refused").innerHTML = n ? `<p><strong>${n} ${n > 1 ? "works" : "work"} refused.</strong> The agent's claim did not match the museum's open record${this.ex.state.works.length ? ", so another open work hangs there instead" : ""}.</p><ul>${list.map((x) => `<li>${esc(refusalText(x))}</li>`).join("")}</ul>` : "";
+    $("#refused").innerHTML = n ? `<p><strong>${n} ${n > 1 ? "works" : "work"} refused</strong> after a check against the museums' open records.${this.ex.state.works.length ? " Other open works hang there instead." : ""}</p><ul>${list.map((x) => `<li>${esc(refusalText(x))}</li>`).join("")}</ul>` : "";
   }
 
   renderWall() {

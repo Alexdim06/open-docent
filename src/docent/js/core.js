@@ -124,7 +124,7 @@ export function themeScore(r, { terms, extra, groups = [] }) {
 // shortcut: any other unmarked nude still gets through; the teacher sees the wall before the class does.
 const HAND = new Set(["met:361617", "aic:60812"]);
 const ADULT = /\b(nudes?|nudity|naked|prostitutes?|erotic)\b/i;
-/** Works a teacher should choose on purpose, never the page: search still finds them. */
+/** Works a teacher should choose on purpose, never the page or an agent: search still finds them. */
 export const teacherOnly = (r) => HAND.has(r.id) || ADULT.test([r.title, ...(r.tags || []), r.description].join(" ")) || /\bvenus\b/i.test(r.title);
 
 /**
@@ -331,7 +331,7 @@ export function checkPick(ex, p) {
   if (p.museum && ![r.node, plain(short)].includes(plain(p.museum)) && !(plain(p.museum).length > 3 && museum.toLowerCase().includes(plain(p.museum)))) return no("museum", p.museum, museum);
   return null;
 }
-export const refusalText = (x) => x.what === "id" ? `No work with id "${x.id}".` : x.record === "left out by the teacher" ? `"${x.title}": ${x.said} was left out by the teacher.` : `"${x.title}": the agent said ${x.what} "${x.said}", the open record says "${x.record}".`;
+export const refusalText = (x) => x.what === "nude" ? `"${x.title}": nudity or an adult subject. An agent cannot hang it for a class; you can, from the search.` : x.what === "id" ? `No work with id "${x.id}".` : x.record === "left out by the teacher" ? `"${x.title}": ${x.said} was left out by the teacher.` : `"${x.title}": the agent said ${x.what} "${x.said}", the open record says "${x.record}".`;
 
 /**
  * One deterministic planning step for the agent: search all three museums, fill the wall
@@ -347,7 +347,8 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
-    refused = picks.map((p) => checkPick(ex, p)).filter(Boolean);
+    const asked = teacherOnly({ title: theme }), nude = (r) => !asked && r && teacherOnly(r) ? { id: r.id, title: r.title, what: "nude" } : null;
+    refused = picks.map((p) => checkPick(ex, p) || nude(ex.byId.get(p.id))).filter(Boolean);
     const no = new Set(refused.map((x) => x.id));
     if (no.size === picks.length) return { ok: false, reason: refused.map(refusalText).join(" "), refused };
     // The other works keep their places; the best open match for the theme takes the place of a refused one.
