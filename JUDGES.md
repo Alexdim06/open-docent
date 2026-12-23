@@ -4,7 +4,7 @@ No key needed. Open the [live site](https://open-docent.open-docent.workers.dev)
 
 1. Press **Watch a recorded run**. It replays one real run of the agents, step by step, with the times they took: three approvals, each museum's own search, the picks and the questions. The page then checks the recorded picks again.
 2. Press **Water**. Six works from three museums go on the wall, with a handout.
-3. Press **Leave out** next to Chicago. Its four works go, four others arrive from Cleveland and The Met, and the two that were not from Chicago do not move. Press **Undo** on the wall to get them back.
+3. Press **Leave out** next to Chicago. Its three works go, three others arrive from Cleveland and The Met, and the three that were not from Chicago do not move. Press **Undo** on the wall to get them back.
 4. Press **Walk it in 3D**. Flat works hang at their real size.
 5. Press **Class** at the top. This is what the pupils get from a share link: the works, questions to look with and the same 3D walk. **Teacher** takes you back; nothing was published.
 6. Under "About the data" press **Try to fool it**. A made-up work, a false licence and a false museum are refused, with what the open record says.

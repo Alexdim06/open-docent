@@ -215,13 +215,13 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 
 ## Tests and QA
 
-Independent QA reports: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) for the current findings and readiness. Stable facts: the scripted and build checks pass; complete runs with a real model on a free key are recorded below.
+QA reports, written by a separate reviewing agent and not by outside people: see [qa/QA-REPORT.md](qa/QA-REPORT.md) (latest round) for the current findings and readiness. Stable facts: the scripted and build checks pass; complete runs with a real model on a free key are recorded below.
 
 | Check | Result |
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 20/20 pass |
+| Docent unit tests (`node --test`) | 22/22 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
@@ -235,7 +235,7 @@ Honest limits:
 
 - Not yet tried by real teachers or screen-reader users. The nodes are unofficial copies, not run by the museums. Accessibility checks are automated only.
 - Two full plans within a minute can exceed a free key; the page then fills the wall from the bundled copy and says so. Otari is not tested here.
-- Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
+- Topic matching is synonym-expanded keyword scoring over title, tags, description and classification (a small built-in synonym table), not embeddings or semantic understanding. It works for concrete themes (water, animals, war, flowers, night) and is weak on abstract ones: for "love" only a few works carry the word or a close one, so the rest of the wall is loosely related. When few works match, or they match only a part of the topic, the page says so; a topic in another script, such as Cyrillic, is answered with a note, not with a wall. Checked on the bundled data only, not by people. It also prefers paintings, prints, drawings and photographs and penalises utensil titles such as "water jar".
 - The four sites are live at the workers.dev URLs above. Stage 1 conformance (`check_site.mjs`) passed on all four live URLs on 2026-12-22 (20:50Z), on the current build.
 - One full flow (plan and handout) took 46 s on the live site, under the 90 s limit. Token cost is not measured.
 

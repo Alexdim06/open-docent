@@ -301,3 +301,24 @@ test("the recorded run is the raw recording, and its picks still pass the page's
   assert.deepEqual(ex.state.works.map((w) => w.id), raw.final.wall.works.map((w) => w.id));
   assert.deepEqual(run.handout.works.map((w) => w.id), ex.state.works.map((w) => w.id));
 });
+
+test("no-key topics a teacher types: the right works, no repeats, and an honest answer when there are few", async () => {
+  const { selectWorks, notEnglish } = await import("../js/core.js");
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url)));
+  const pick = (text) => selectWorks(all, parseRequest(text).theme, 6);
+  const egypt = pick("Ancient Egypt for 11-year-olds").picked;
+  assert.equal(egypt.length, 6);
+  assert.ok(egypt.every((w) => all.find((r) => r.id === w.id).year_start < 500 && !/flight into egypt/i.test(w.title)), egypt.map((w) => w.title).join("; "));
+  for (const t of ["family", "war and peace", "ancient greece", "japan"]) {
+    const titles = pick(t).picked.map((w) => w.title.toLowerCase());
+    assert.equal(new Set(titles).size, titles.length, `${t}: ${titles}`);
+  }
+  assert.equal(parseRequest("The French Revolution for high school").theme, "french revolution");
+  assert.equal(parseRequest("harvest for primary school").level, "primary");
+  assert.equal(parseRequest("War and Peace for grade 10").theme, "war and peace");
+  assert.equal(pick("space").picked.length, 0);
+  assert.equal(pick("war and peace").weak, true);
+  assert.equal(pick("water").weak, false);
+  assert.ok(notEnglish("Урок за водата за 12 годишни") && !notEnglish("water, вода") && !notEnglish("leçon") && !notEnglish("12"));
+  assert.equal(parseRequest("Урок за водата за 12 годишни").theme, "");
+});

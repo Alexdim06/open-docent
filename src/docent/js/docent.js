@@ -64,7 +64,7 @@ class DocentPage {
     this.refused = r.refused || [];
     if (!r.ok) this.renderRefused();
     if (r.ok) this.finder.query = args.theme;
-    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more, refused: r.refused } : r;
+    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more, weak: r.weak, refused: r.refused } : r;
   }
   /** Three claims an unreliable agent could make: a made-up work, a wrong licence, a wrong museum. Same check as for a real agent. */
   tryToFool() {

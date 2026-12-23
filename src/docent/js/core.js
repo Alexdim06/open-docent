@@ -79,30 +79,40 @@ export const SYNONYMS = {
   landscape: "mountain river tree field hill valley forest lake sky village",
   everyday: "daily home kitchen worker farmer market street family meal child woman",
   women: "woman girl lady mother queen goddess portrait",
+  egypt: "egyptian pharaoh", greece: "greek attic athens hellenistic", greek: "greece attic athens", rome: "roman", roman: "rome",
+  japan: "japanese", japanese: "japan", china: "chinese", chinese: "china", africa: "african", islam: "islamic", islamic: "islam mughal iran",
+  french: "france", france: "french", italy: "italian", india: "indian mughal",
+  winter: "snow ice frost", weather: "storm rain cloud wind snow rainbow", farming: "farm farmer harvest field plough", harvest: "farming farmer field",
+  clothing: "dress costume robe kimono", slavery: "slave captive", dance: "dancer dancing", colour: "color", family: "mother father child parents",
+  industrial: "train railway factory steam", knight: "armor armour warrior",
   mythology: "god goddess hero zeus apollo athena venus dragon legend",
 };
 const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot pendant brooch amulet lamp ring".split(" "));
 const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
 const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
 const IRREGULAR = { women: "woman", men: "man", children: "child" };
+/** Words that name a time: the work's own years decide, not its text. */
+const ERAS = { ancient: [-1e9, 500], antiquity: [-1e9, 500], medieval: [500, 1500], renaissance: [1400, 1600] };
 const stem = (w) => IRREGULAR[w] || (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
 
 /** The query's words plus related words from SYNONYMS: {terms, extra}. */
 export function expandTheme(theme) {
-  const terms = words(theme);
+  const all = words(theme), eras = all.filter((t) => ERAS[t]);
+  const terms = all.some((t) => !ERAS[t]) ? all.filter((t) => !ERAS[t]) : all;
   const extra = new Set();
   const related = (t) => (SYNONYMS[t] || SYNONYMS[stem(t)] || "").split(" ").filter(Boolean);
   for (const t of terms) for (const e of (SYNONYMS[t] || SYNONYMS[stem(t)] || "").split(" ")) if (e && !terms.includes(e)) extra.add(e);
   // Per term: the words that show it. A word that is itself another term does not count ("portrait" says nothing about "women").
-  const groups = terms.map((t) => [t, ...related(t).filter((e) => !terms.some((o) => o !== t && stem(o) === stem(e)))]);
-  return { terms, extra: [...extra], groups };
+  const groups = terms.filter((t) => !ERAS[t]).map((t) => [t, ...related(t).filter((e) => !terms.some((o) => o !== t && stem(o) === stem(e)))]);
+  return { terms, extra: [...extra], groups, eras };
 }
 
 /** Score one record for a theme: exact words weigh most, related words less, flat works get a bonus, "water jar" a penalty. */
-export function themeScore(r, { terms, extra, groups = [] }) {
-  const title = words(r.title), tags = words((r.tags || []).join(" ")), rest = words([r.classification, r.description, r.medium].join(" "));
+export function themeScore(r, { terms, extra, groups = [], eras = [] }) {
+  if (terms.length && eras.some((e) => !((r.year_start ?? r.year_end) < ERAS[e][1] && (r.year_end ?? r.year_start) > ERAS[e][0]))) return 0;
+  const title = words(r.title), tags = words([...(r.tags || []), r.culture].join(" ")), rest = words([r.classification, r.description, r.medium].join(" "));
   const has = (list, t) => list.some((w) => w === t || stem(w) === stem(t));
-  let score = 0;
+  let score = terms.length && terms.every((t) => ERAS[t]) ? 4 : 0; // "renaissance" alone: any work made in those years fits
   for (const t of terms) score += (has(title, t) ? 4 : 0) + (has(tags, t) ? 3 : 0) + (has(rest, t) ? 1.5 : 0);
   let rel = 0;
   for (const e of extra) rel += (has(title, e) ? 2 : 0) + (has(tags, e) ? 1.5 : 0) + (has(rest, e) ? 0.5 : 0);
@@ -116,8 +126,14 @@ export function themeScore(r, { terms, extra, groups = [] }) {
     if (score > 0) score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
   }
   // "portraits of women": a work that shows only one of the ideas ranks below works that show them all.
-  if (score > 0 && groups.length > 1) score *= groups.filter((g) => g.some((t) => has(title, t) || has(tags, t) || has(rest, t))).length / groups.length;
+  if (score > 0 && groups.length > 1) score *= shows(r, groups) / groups.length;
   return score;
+}
+
+/** How many of the theme's ideas a work shows. */
+function shows(r, groups) {
+  const all = words([r.title, ...(r.tags || []), r.culture, r.classification, r.description, r.medium].join(" ")).map(stem);
+  return groups.filter((g) => g.some((t) => all.includes(stem(t)))).length;
 }
 
 // Museum records mark these works in their own words; HAND lists two they do not mark, seen in the ready themes.
@@ -131,7 +147,8 @@ export const teacherOnly = (r) => HAND.has(r.id) || ADULT.test([r.title, ...(r.t
  * Choose `want` works for a theme: best scores, at least one per museum when it has a match,
  * and at most one work per artist while other artists remain. Order alternates museums.
  *
- * :return: {picked, more}: summaries; `more` is the next best candidates (max `moreN`).
+ * :return: {picked, more, weak}: summaries; `more` is the next best candidates (max `moreN`);
+ * `weak` is true when no work shows the whole theme, only a part of it.
  */
 export function selectWorks(records, theme, want = 6, moreN = 6) {
   const q = expandTheme(theme);
@@ -141,22 +158,29 @@ export function selectWorks(records, theme, want = 6, moreN = 6) {
   // Weak matches (below STRONG, e.g. only a related word in the description) rank last and are dropped once `want` strong ones exist.
   const STRONG = 4, strong = scored.filter(([s]) => s >= STRONG);
   if (strong.length >= want) scored.length = 0, scored.push(...strong);
+  // A theme of several words: works that show all of it, however few, before a wall padded with half matches.
+  const whole = scored.filter(([, r]) => shows(r, q.groups) === q.groups.length);
+  if (whole.length) scored.length = 0, scored.push(...whole);
+  // A passing mention in a description ("the space around her") is no match when nothing better exists.
+  if (q.terms.length && !strong.length) scored.splice(0, Infinity, ...scored.filter(([, r]) => shows({ title: r.title, tags: r.tags, culture: r.culture }, q.groups)));
+  const weak = scored.length > 0 && q.terms.length > 0 && !(whole.length && strong.length);
   // Museum diversity only among reasonably relevant works (at least 1/3 of the top score).
   const floor = scored.length ? scored[0][0] / 4 : 0;
-  const picked = [], artists = new Set(), seen = new Set();
+  const picked = [], artists = new Set(), seen = new Set(), titles = new Set();
   const take = ([, r], allowSame) => {
     const a = r.artist && r.artist !== "Unknown" ? r.artist : r.id;
-    if (picked.length >= want || seen.has(r.id) || (!allowSame && artists.has(a))) return;
-    picked.push(r); artists.add(a); seen.add(r.id);
+    const t = words(r.title).join(" ");
+    if (picked.length >= want || seen.has(r.id) || (t && titles.has(t)) || (!allowSame && artists.has(a))) return;
+    picked.push(r); artists.add(a); seen.add(r.id); titles.add(t);
   };
-  for (const n of Object.keys(NODES)) { const best = scored.find(([s, r]) => s >= floor && r.node === n && !artists.has(r.artist)); if (best) take(best, false); }
+  for (const n of Object.keys(NODES)) { const best = scored.find(([s, r]) => s >= floor && r.node === n && !artists.has(r.artist) && !titles.has(words(r.title).join(" "))); if (best) take(best, false); }
   for (const row of scored) take(row, false);
   for (const row of scored) take(row, true);
   const by = Object.keys(NODES).map((n) => picked.filter((r) => r.node === n));
   const order = [];
   for (let i = 0; order.length < picked.length; i++) for (const l of by) if (l[i]) order.push(l[i]);
   const more = scored.filter(([, r]) => !seen.has(r.id)).slice(0, moreN).map(([, r]) => summary(r));
-  return { picked: order.map(summary), more };
+  return { picked: order.map(summary), more, weak };
 }
 
 /** Compact wall rows for a model call: id, title, artist, date, museum only. */
@@ -343,7 +367,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   if (!theme) return { ok: false, reason: "Give a theme." };
   const dur = duration_min ? Number(duration_min) : null;
   records = ex.allowed(records);
-  let chosen, refused = [];
+  let chosen, weak = false, refused = [];
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
@@ -356,7 +380,9 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
     chosen = picks.map((p) => no.has(p.id) ? { id: spare.shift()?.id, note: "" } : { id: p.id, note: String(p.note || "").slice(0, 400) }).filter((w) => w.id);
   } else {
     const want = wantedWorks(count, dur);
-    chosen = selectWorks(records, theme, want).picked.map((x) => ({ id: x.id, note: "" }));
+    const found = selectWorks(records, theme, want);
+    weak = found.weak;
+    chosen = found.picked.map((x) => ({ id: x.id, note: "" }));
     if (!chosen.length) return { ok: false, reason: `Nothing in the bundled collection matches "${theme}". Try other words.` };
   }
   const r = ex.change("plan", () => {
@@ -370,7 +396,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node, license: rec.license });
   const on = new Set(chosen.map((w) => w.id));
   const more = selectWorks(records, theme, 12, 12 + chosen.length).more.filter((x) => !on.has(x.id)).slice(0, Math.max(0, 12 - chosen.length)).map(row);
-  return { ok: true, refused: refused.length ? refused : undefined, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
+  return { ok: true, weak: weak || undefined, refused: refused.length ? refused : undefined, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
 }
 
 /** The share link's hash: the brief, the ids in order and their notes. */
@@ -507,6 +533,9 @@ export function wantedWorks(count, duration_min) {
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const COUNT = new RegExp(`\\b(\\d{1,2}|${NUM.slice(1).join("|")})\\s+(?:([a-z]+)\\s+)?(?:works?|artworks?|pieces?|paintings?|pictures?|images?|objects?)\\b(?:\\s+of\\s+art\\b)?`, "i");
 
+/** A request in another script (Cyrillic, Arabic, Chinese ...): the collection's words are English, so no word of it can match. */
+export const notEnglish = (text) => /\p{L}/u.test(text) && !/\p{Script=Latin}/u.test(text);
+
 /** Read audience, duration, number of works and theme from a plain request, for the no-key quick plan. */
 export function parseRequest(text) {
   const t = String(text || "");
@@ -525,10 +554,14 @@ export function parseRequest(text) {
   }
   const adult = /\badults?\b/i.test(t);
   rest = rest.replace(/\b(?:for|with)?\s*adults?\b/gi, " ");
+  rest = rest.replace(/\b(?:for\s+)?(?:(?:high|middle|elementary|primary|secondary)[ -]?schools?|primary|secondary)\b(?:\s+(?:students?|pupils?|kids|class(?:es)?))?/gi, " ");
   const on = /\b(?:on|about|of)\s+(.+?)(?:\s+(?:in art|for|with)\b|[.,]|$)/i.exec(rest);
-  const theme = on ? on[1].trim() : words(rest).slice(0, 3).join(" ");
+  const w = words(rest).filter((x) => !/^\d{1,2}$/.test(x)).slice(0, 3);
+  // "war and peace" keeps its small words, so the wall's title reads like the request.
+  const said = w.length > 1 && new RegExp(`\\b${w.join("(?:\\s+(?:and|of|the|in|to|with))*\\s+")}\\b`, "i").exec(rest);
+  const theme = on ? on[1].trim() : said ? said[0].toLowerCase() : w.join(" ");
   if (!audience && adult) audience = "adults";
-  return { duration_min: minutes ? Number(minutes[1]) : null, count, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : "secondary" };
+  return { duration_min: minutes ? Number(minutes[1]) : null, count, audience, theme, level: ageYears !== null ? (ageYears <= 11 ? "primary" : ageYears <= 18 ? "secondary" : "adult") : adult ? "adult" : /\b(?:primary|elementary)\b/i.test(t) ? "primary" : "secondary" };
 }
 
 // ---- AI provider fallback ---------------------------------------------------------

@@ -3,7 +3,7 @@
 // actually on the wall (local plan result, or the docent's plan) and from the runtime's own
 // consent cards when the AI path is on. Only the pacing between steps is presentational.
 import { App } from "./docent.js";
-import { NODES, parseRequest, defaultQuestions } from "./core.js";
+import { NODES, parseRequest, notEnglish, wantedWorks } from "./core.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -95,9 +95,13 @@ function syncNodes() {
   ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : c[n] ? "done" : any ? "none" : "idle", c[n]));
 }
 
+/** Only the topic that is really on the page looks pressed. */
+const press = (text) => $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.prompt === text)));
+
 export async function runFlow(text) {
   if (busy) return;
   busy = true;
+  press(text);
   $("#plan-go").disabled = true;
   $("#run").hidden = true;
   try {
@@ -107,6 +111,7 @@ export async function runFlow(text) {
       hooks.sendAI(left().length ? `${text} (left out by the teacher, do not ask: ${left().map((n) => NAME[n]).join(", ")})` : text);
       return;
     }
+    if (notEnglish(text)) { status("The museums' records are in English, so this page can only match English words. Try \"water\" or \"ancient Egypt\"."); return; }
     status("Reading the bundled copy of each museum. No key, no model call.");
     $("#flow-result").hidden = true;
     shown.clear();
@@ -120,7 +125,9 @@ export async function runFlow(text) {
     App.page.makeHandout({ level: p.level });
     const c = counts();
     for (const n of asked) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
-    status(`${App.page.ex.state.works.length} works from ${ORDER.filter((n) => c[n]).length} museums are on the wall, with a handout (local mode). Undo is on the wall.`);
+    const n = App.page.ex.state.works.length, m = ORDER.filter((x) => c[x]).length;
+    const few = res.weak ? `These works match "${theme}" only in part; check them before class. ` : n < wantedWorks(p.count, p.duration_min) ? `Only ${n === 1 ? "one good match" : `${n} good matches`} for "${theme}" in this collection. ` : "";
+    status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "is" : "are"} on the wall, with a handout (local mode). Undo is on the wall.`);
     renderResult();
     const box = $("#flow-result");
     box.classList.remove("reveal");
@@ -135,6 +142,7 @@ export async function runFlow(text) {
 async function watchRun() {
   if (busy) return;
   busy = true;
+  press("");
   $("#plan-go").disabled = $("#watch-run").disabled = true;
   let skip = false;
   const log = $("#run-log"), skipBtn = $("#run-skip");
@@ -255,7 +263,6 @@ export function initFlow(h) {
     if (!b) return;
     topic = b.dataset.topic;
     $("#plan-input").value = b.dataset.prompt;
-    $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     runFlow(b.dataset.prompt);
   });
   $(".net-legend").addEventListener("click", (e) => {
