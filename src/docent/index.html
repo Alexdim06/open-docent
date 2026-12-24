@@ -13,6 +13,21 @@
   <link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">
   <link rel="stylesheet" href="styles.css">
   <!--og-->
+  <link rel="preload" href="data/collection.json" as="fetch" crossorigin>
+  <script>
+    // The catalogue loads first. A press made before the page is ready is kept and repeated then, not lost.
+    (function (d) {
+      var kept, kinds = ["click", "keydown"];
+      function keep(e) {
+        var t = e.target, enter = e.type === "keydown" && e.key === "Enter" && !e.shiftKey && t.id === "plan-input";
+        var b = enter ? d.getElementById("plan-go") : e.type === "click" && t.closest("#plan-go, #topics button, #watch-run");
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation(); kept = b;
+      }
+      kinds.forEach(function (k) { d.addEventListener(k, keep, true); });
+      d.addEventListener("docent:ready", function () { kinds.forEach(function (k) { d.removeEventListener(k, keep, true); }); if (kept) kept.click(); }, { once: true });
+    })(document);
+  </script>
   <script type="module" src="js/docent.js"></script>
   <script type="module" src="site.js"></script>
 </head>

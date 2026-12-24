@@ -360,4 +360,5 @@ if (typeof document !== "undefined") {
 if (typeof window !== "undefined") {
   await AssistantMount.start();
   initFlow({ aiOn: AssistantMount.aiOn, sendAI: AssistantMount.sendAI });
+  document.dispatchEvent(new Event("docent:ready")); // index.html repeats a press made before this point
 }
