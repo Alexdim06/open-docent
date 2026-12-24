@@ -62,7 +62,7 @@ await writeFile(join(OUT, "index.html"), page.replace("<!--og-->", [
 ].join("\n  ")));
 
 // Cloudflare Pages headers, as the Collection Nodes use: CORS on the public agent files.
-const cors = ["/agent-manifest.json", "/open_docent.network.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json"];
+const cors = ["/agent-manifest.json", "/open_docent.network.json", "/links.json", "/agent-mcp.json", "/.well-known/nsdeploy.json", "/.well-known/nsdeploy-agent.json", "/.well-known/ai-catalog.json"];
 await writeFile(join(OUT, "_headers"), cors.map((p) => `${p}\n  Access-Control-Allow-Origin: *\n  Content-Type: application/json; charset=utf-8\n`).join("")
   + "/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n"
   + "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n");
@@ -70,4 +70,19 @@ await writeFile(join(OUT, "_headers"), cors.map((p) => `${p}\n  Access-Control-A
 const net = [join(SKILL, "scripts/build_network.mjs"), join(OUT, "open_docent.hocon"), "--manifest", join(OUT, "agent-manifest.json")];
 execFileSync(process.execPath, net, { stdio: "inherit" });
 execFileSync(process.execPath, [...net, "--check"], { stdio: "inherit" });
+
+// The four agent sites in one AI Catalog (https://ai-catalog.io, v0.9), so other agents can find them.
+const host = new URL(origins.docent).hostname;
+const entry = (name, origin, displayName, description) => ({ identifier: `urn:air:${host}:${name}`, displayName, type: "application/json", url: `${origin}/agent-manifest.json`, description });
+const nodes = await Promise.all(["aic", "cma", "met"].map(async (k) => {
+  const c = JSON.parse(await readFile(join(ROOT, `src/nodes/${k}/config.json`), "utf8"));
+  return entry(k, origins[k], c.name, `Finds and explains open-access artworks (${c.museum}). Unofficial open-data node; shares three read-only actions with other sites.`);
+}));
+const own = JSON.parse(await readFile(join(OUT, "agent-manifest.json"), "utf8"));
+await mkdir(join(OUT, ".well-known"), { recursive: true });
+await writeFile(join(OUT, ".well-known/ai-catalog.json"), JSON.stringify({
+  specVersion: "0.9",
+  host: { displayName: "Open Docent", identifier: host, documentationUrl: "https://github.com/Alexdim06/open-docent" },
+  entries: [entry("docent", origins.docent, own.brand, own.networks[0].description), ...nodes],
+}, null, 2) + "\n");
 console.log(`\nOpen Docent built in ${OUT}: ${records.length} works from ${dataDir === join(HERE, "sample") ? "the sample" : "src/data/out"}; partners ${origins.aic}, ${origins.cma}, ${origins.met}.`);

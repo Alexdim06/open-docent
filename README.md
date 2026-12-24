@@ -152,6 +152,7 @@ The sites follow the Open Agentic Web MVP profile and use the agentify-website r
 - **Each Collection Node** has a `<node>_curator` agent that answers only from that museum's records through the site's own actions, and shares three read actions (`search_collection`, `get_artwork`, `collection_facts`) with other sites through an action bridge. The write action `save_favorite` is never shared.
 - **Consent.** Before the docent calls a node, the visitor sees a card with the node's label, host and the first 140 characters of the request. "Always allow" lasts until the page is reloaded.
 - **Fallback.** If a node declines, fails or is down, the planner uses the bundled copy and says so.
+- **Discovery.** [`/.well-known/ai-catalog.json`](https://open-docent.open-docent.workers.dev/.well-known/ai-catalog.json) lists the four sites in the open [AI Catalog](https://ai-catalog.io) format (v0.9, a release candidate), so an agent that finds one site finds all four.
 - **Contracts** between the parts are in [src/contracts/README.md](src/contracts/README.md) and [src/contracts/artwork.schema.json](src/contracts/artwork.schema.json).
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
