@@ -15,7 +15,9 @@
 Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [Cleveland](https://open-docent-cma.open-docent.workers.dev) | [The Met](https://open-docent-met.open-docent.workers.dev)
 <!-- LIVE-URLS:END -->
 
-![Open Docent in short cuts from the film: plan, wall, a museum left out, handout, 3D hall](docs/demo.gif)
+**Film, 1:40:** [one sentence, three museums, one lesson](https://youtu.be/dKkp0PImff4)
+
+[![Open Docent in short cuts from the film: plan, wall, a museum left out, handout, 3D hall](docs/demo.gif)](https://youtu.be/dKkp0PImff4)
 
 | Plan with consent | Exhibition wall | Class handout |
 |---|---|---|
