@@ -80,7 +80,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Describe a request in plain language ("Plan a 45-minute lesson on water in art for 12-year-olds"). The docent asks three museum sites and hangs the chosen works on an exhibition wall.
 - Every work shows its museum, license (CC0 or public domain) and a link to the museum's own page.
 - Reorder (drag or arrow buttons), remove, add and annotate works. Undo on every write.
-- Walk the exhibition in 3D. Paintings, prints, drawings, photographs and textiles whose record has matching dimensions hang at real size; everything else is labelled "Photograph, not to scale". The hall and its vases are invented. Arrow keys, touch and reduced motion are supported.
+- Walk the exhibition in 3D. Paintings, prints, drawings, photographs and textiles whose record has matching dimensions hang at real size; everything else is labelled "Photograph, not to scale". The hall and its vases are invented. Click a work or the floor to stroll there, use W A S D, or step from work to work with the arrows; the light comes up on the work you walk to. Touch and reduced motion are supported.
 - A printable A4 class handout at three levels (primary, secondary, adult).
 - A work whose museum record mentions nudity or an adult subject never reaches a class wall by itself, whether the page or an AI agent picked it. The teacher can still add it from the search.
 - A **Teacher / Class** switch in the header. The class side is exactly what a share link opens: the works in order, two questions to look with, the teacher's notes and the 3D walk. Looking at it publishes nothing.

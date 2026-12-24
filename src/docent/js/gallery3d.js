@@ -3,13 +3,13 @@
 // everything else is a photograph in a fixed frame and says so. The hall itself is invented.
 import * as T from "three";
 import { realSize } from "./size.js";
+import { along, plan } from "./walk.js";
 
 const HALL = { half: 3.6, height: 5.2, eye: 1.55, step: 3.3, lead: 5.5, tail: 5 };
 const WALL = 0x84473f, TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
 const MUSEUM = { aic: "Art Institute of Chicago", cma: "Cleveland Museum of Art", met: "The Metropolitan Museum of Art" };
 const PAPER = new Set(["print", "drawing", "photograph"]);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 function canvasTexture(w, h, draw) {
   const c = document.createElement("canvas");
@@ -132,6 +132,12 @@ function buildHall(scene, records, title, textures, renderer) {
   box(half * 2, 0.3, 0.06, trim, 0, 0.15, back + 0.03, twin);
   box(half * 2, 0.16, 0.3, trim, 0, height - 0.08, back + 0.15, twin);
 
+  // The entrance behind the visitor: seen when they turn around.
+  add(new T.PlaneGeometry(half * 2, height), wall, 0, height / 2, 2, twin).rotation.y = Math.PI;
+  add(new T.PlaneGeometry(1.7, 2.9), new T.MeshBasicMaterial({ color: 0x120b08, fog: false }), 0, 1.45, 1.98, twin).rotation.y = Math.PI;
+  for (const x of [-0.92, 0.92]) box(0.16, 2.98, 0.08, trim, x, 1.49, 1.96, twin);
+  box(2, 0.18, 0.1, trim, 0, 3.02, 1.95, twin);
+
   // Ceiling with a coved glass skylight.
   const ceil = new T.MeshBasicMaterial({ color: 0x8c735e });
   for (const s of [-1, 1]) { const c = add(new T.PlaneGeometry(half - 1.3, len), ceil, s * (half + 1.3) / 2, height, mid); c.rotation.x = Math.PI / 2; }
@@ -155,6 +161,7 @@ function buildHall(scene, records, title, textures, renderer) {
   const glow = new T.MeshBasicMaterial({ map: pool(), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false });
 
   const shadow = new T.MeshBasicMaterial({ map: shade(), transparent: true, depthWrite: false });
+  const unseen = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const stops = records.map((r, i) => {
     const s = i % 2 ? 1 : -1, z = 2 - HALL.lead - i * HALL.step;
     const tex = textures[i], aspect = tex ? tex.image.width / tex.image.height : 0.8;
@@ -167,11 +174,14 @@ function buildHall(scene, records, title, textures, renderer) {
     twin.add(g);
     const isPaper = PAPER.has(r.classification), mat = isPaper ? Math.min(0.12, Math.max(w, h) * 0.22) : 0;
     const bar = isPaper ? 0.03 : Math.min(0.13, 0.04 + Math.max(w, h) * 0.06), depth = isPaper ? 0.03 : 0.06;
-    const spot = add(new T.PlaneGeometry(Math.max(w + 2 * mat, 0.9) * 2.5, Math.max(h + 2 * mat, 1) * 2.3), glow, 0, 0.1, 0.004, g);
+    const light = glow.clone(), face = tex ? new T.MeshBasicMaterial({ map: tex, fog: false, toneMapped: false }) : dark;
+    const spot = add(new T.PlaneGeometry(Math.max(w + 2 * mat, 0.9) * 2.5, Math.max(h + 2 * mat, 1) * 2.3), light, 0, 0.1, 0.004, g);
     spot.renderOrder = 1;
     if (mat) add(new T.PlaneGeometry(w + 2 * mat, h + 2 * mat), paper, 0, 0, 0.02, g);
-    add(new T.PlaneGeometry(w, h), tex ? new T.MeshBasicMaterial({ map: tex, fog: false, toneMapped: false }) : dark, 0, 0, 0.026, g);
+    add(new T.PlaneGeometry(w, h), face, 0, 0, 0.026, g);
     g.add(frame(w + 2 * mat, h + 2 * mat, bar, depth, isPaper ? dark : gold));
+    const target = add(new T.PlaneGeometry(w + 2 * (mat + bar), h + 2 * (mat + bar)), unseen, 0, 0, 0.1, g);
+    target.userData.stop = i;
     // Shadow under the frame, then the wall label beside it.
     const edge = w / 2 + mat + bar;
     add(new T.PlaneGeometry(edge * 2 - 0.02, 0.16), shadow, 0, -(h / 2 + mat + bar + 0.08), 0.006, g).renderOrder = 2;
@@ -184,15 +194,15 @@ function buildHall(scene, records, title, textures, renderer) {
       box(0.1, 3.9, 0.42, trim, s * (half - 0.05), 1.95, z - HALL.step, twin);
       box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
     }
-    return { r, real, s, z, cy, w: w + 2 * (mat + bar), h: h + 2 * (mat + bar) };
+    return { r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: w + 2 * (mat + bar), h: h + 2 * (mat + bar) };
   });
 
-  // Bench on the axis and, at the end, three turned vessels in the museum tints under the title.
+  // Bench along the wall, out of the walking line, and, at the end, three turned vessels in the museum tints under the title.
   const seat = new T.MeshStandardMaterial({ color: 0x7a3b34, roughness: 0.6 });
   if (n > 2) {
-    const z = 2 - HALL.lead - HALL.step * 1.5;
-    box(0.62, 0.14, 1.7, seat, 0, 0.42, z, twin);
-    for (const dz of [-0.72, 0.72]) for (const dx of [-0.24, 0.24]) box(0.05, 0.36, 0.05, dark, dx, 0.18, z + dz, twin);
+    const z = stops[2].z, x = half - 0.5;
+    box(0.62, 0.14, 1.7, seat, x, 0.42, z, twin);
+    for (const dz of [-0.72, 0.72]) for (const dx of [-0.24, 0.24]) box(0.05, 0.36, 0.05, dark, x + dx, 0.18, z + dz, twin);
   }
   ["aic", "cma", "met"].forEach((k, i) => {
     const x = (i - 1) * 1.45, tall = i === 1 ? 0.95 : 0.72;
@@ -218,7 +228,10 @@ function buildHall(scene, records, title, textures, renderer) {
   const mirror = twin.clone();
   mirror.scale.y = -1;
   scene.add(mirror);
-  return { stops, back };
+  // Where a click on the floor will take the visitor.
+  const ring = add(new T.RingGeometry(0.2, 0.26, 48), new T.MeshBasicMaterial({ color: 0xffe2b8, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }), 0, 0.012, 0);
+  ring.rotation.x = -Math.PI / 2; ring.renderOrder = 3; ring.visible = false;
+  return { stops, back, floor, ring };
 }
 
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
@@ -238,10 +251,12 @@ export async function openGallery({ records, title }) {
   dialog.showModal();
   const $ = (s) => dialog.querySelector(s), canvas = $("canvas");
   let renderer, raf = 0, observer;
+  const gone = new AbortController();
   const scene = new T.Scene();
   dialog.addEventListener("close", () => {
     cancelAnimationFrame(raf);
     observer?.disconnect();
+    gone.abort();
     scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose(); } });
     scene.environment?.dispose();
     renderer?.dispose();
@@ -257,29 +272,38 @@ export async function openGallery({ records, title }) {
   renderer.toneMappingExposure = 1.12;
   const textures = await Promise.all(records.map((r) => loadTexture(r.image)));
   if (!dialog.isConnected) return;
-  const { stops } = buildHall(scene, records, title, textures, renderer);
+  const { stops, back, floor, ring } = buildHall(scene, records, title, textures, renderer);
   $(".w3-load").remove();
 
   const camera = new T.PerspectiveCamera(50, 1, 0.05, 80);
-  let at = -1, from = null, to = null, t0 = 0, yaw = 0, pitch = 0, drag = null, still = false;
-  const pos = new T.Vector3(), look = new T.Vector3();
+  const still = reduced(), room = { x: HALL.half - 1, near: 1.4, far: back + 2.5 };
+  // cam: where the visitor stands and looks. h turns (0 = down the hall, + = right), v tilts.
+  let cam, at = -1, free = false, leg = null, drag = null, dirty = true, last = 0, steps = 0;
+  const keys = new Set(), speed = { x: 0, z: 0 };
+  const keep = (x, z) => ({ x: T.MathUtils.clamp(x, -room.x, room.x), z: T.MathUtils.clamp(z, room.far, room.near) });
   const view = (i) => {
-    if (i < 0) return { p: new T.Vector3(0, HALL.eye + 0.1, camera.aspect < 0.8 ? 1.9 : 1.4), l: new T.Vector3(0, 1.95, -8) };
+    if (i < 0) return { x: 0, y: HALL.eye + 0.1, z: camera.aspect < 0.8 ? 1.9 : 1.4, h: 0, v: 0.03 };
     const s = stops[i], tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
     const d = Math.min(Math.max(s.h * 0.5 / tan * 1.6, s.w * 0.5 / (tan * camera.aspect) * 1.25, 0.9), HALL.half * 2 - 0.5);
-    const y = Math.max(s.cy, 0.9), drop = d * tan * 0.16; // leave room for the caption
-    return { p: new T.Vector3(s.s * (HALL.half - d), y, s.z), l: new T.Vector3(s.s * HALL.half, y - drop, s.z) };
+    return { x: s.s * (HALL.half - d), y: Math.max(s.cy, 0.9), z: s.z, h: s.s * Math.PI / 2, v: -Math.atan(tan * 0.16) }; // tilt: room for the caption
   };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const go = (i) => {
-    at = Math.max(-1, Math.min(stops.length - 1, i));
-    from = { p: pos.clone(), l: look.clone() }; to = view(at); t0 = performance.now(); yaw = pitch = 0; still = false;
+  const caption = () => {
     $(".w3-prev").disabled = at < 0;
-    $(".w3-next").disabled = at === stops.length - 1;
+    $(".w3-next").disabled = at === stops.length - 1 && !free;
+    if (document.activeElement?.disabled || document.activeElement === document.body) $(at < 0 ? ".w3-next" : ".w3-prev").focus(); // keys keep working at both ends
     const s = stops[at];
     $(".w3-cap").innerHTML = s
       ? `<strong>${esc(s.r.title)}</strong><span>${esc([s.r.artist !== "Unknown" ? s.r.artist : "", s.r.date].filter(Boolean).join(", "))}</span><span>${s.real ? `Shown at real size, ${esc(s.real.text)}` : "Photograph, not to scale"} · <a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">${esc(MUSEUM[s.r.node])}</a></span>`
-      : `<strong>${esc(title)}</strong><span>${stops.length} works. Use the arrows to walk, drag to look around.</span>`;
+      : `<strong>${esc(title)}</strong><span>${stops.length} works. ${matchMedia("(pointer: coarse)").matches ? "Tap a work or the floor to walk there." : "Click a work or the floor to walk there, or use W A S D."} Drag to look around.</span>`;
+  };
+  const walk = (to) => { leg = plan(cam, to, still); last = 0; ring.visible = false; };
+  const go = (i) => { at = Math.max(-1, Math.min(stops.length - 1, i)); free = false; walk(view(at)); caption(); };
+  /** Strolling: the caption and the arrows follow the nearest work. */
+  const near = () => {
+    let best = -1, far = cam.z > stops[0].z + 2.2 ? 0 : Infinity;
+    stops.forEach((s, i) => { const d = Math.hypot(s.z - cam.z, s.s * HALL.half - cam.x); if (d < far) { far = d; best = i; } });
+    if (best !== at || !free) { at = best; free = true; caption(); }
   };
   const size = () => {
     const w = dialog.clientWidth, h = dialog.clientHeight;
@@ -287,42 +311,100 @@ export async function openGallery({ records, title }) {
     camera.aspect = w / h;
     camera.fov = w < h ? 62 : 50;
     camera.updateProjectionMatrix();
-    to = view(at); from = to; still = false;
+    if (!free) { leg = null; cam = view(at); }
+    dirty = true;
   };
   observer = new ResizeObserver(size);
   observer.observe(dialog);
   size();
-  pos.copy(to.p); look.copy(to.l);
-  go(-1);
+  caption();
   $(".w3-prev").addEventListener("click", () => go(at - 1));
   $(".w3-next").addEventListener("click", () => go(at + 1));
+
+  const MOVE = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] };
   dialog.addEventListener("keydown", (e) => {
-    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (d) { e.preventDefault(); go(at + d); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); go(at + d); } else if (MOVE[e.code]) { e.preventDefault(); keys.add(e.code); dirty = true; }
   });
-  canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch }; canvas.setPointerCapture(e.pointerId); });
+  dialog.addEventListener("keyup", (e) => keys.delete(e.code));
+  addEventListener("blur", () => keys.clear(), { signal: gone.signal });
+
+  const ray = new T.Raycaster(), spot = new T.Vector2();
+  const under = (e) => {
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(spot.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
+    return ray.intersectObjects([floor, ...stops.map((s) => s.target)], false)[0];
+  };
+  canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, h: cam.h, v: cam.v, moved: false }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    still = false;
-    yaw = drag.yaw + (e.clientX - drag.x) * 0.003;
-    pitch = Math.max(-0.7, Math.min(0.7, drag.pitch + (e.clientY - drag.y) * 0.003));
+    if (!drag) {
+      const hit = e.pointerType === "mouse" && !leg && under(e), onFloor = hit && hit.object === floor;
+      canvas.style.cursor = hit ? "pointer" : "";
+      if (onFloor) Object.assign(ring.position, keep(hit.point.x, hit.point.z));
+      if (onFloor || ring.visible) dirty = true;
+      ring.visible = !!onFloor;
+      return;
+    }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; if (leg) { leg = null; near(); } drag.h = cam.h; drag.v = cam.v; ring.visible = false; }
+    cam.h = drag.h - dx * 0.003;
+    cam.v = T.MathUtils.clamp(drag.v + dy * 0.003, -0.7, 0.7);
+    dirty = true;
   });
-  for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, () => { drag = null; });
+  canvas.addEventListener("pointerup", (e) => {
+    const click = drag && !drag.moved;
+    drag = null;
+    const hit = click && under(e);
+    if (!hit) return;
+    if (hit.object !== floor) return go(hit.object.userData.stop);
+    const to = keep(hit.point.x, hit.point.z);
+    free = true;
+    walk({ ...to, y: HALL.eye, v: 0, h: Math.hypot(to.x - cam.x, to.z - cam.z) > 1 ? Math.atan2(to.x - cam.x, cam.z - to.z) : cam.h });
+  });
+  canvas.addEventListener("pointercancel", () => { drag = null; });
   $(".w3-next").focus();
 
-  const dir = new T.Vector3(), up = new T.Vector3(0, 1, 0), right = new T.Vector3();
+  const dir = new T.Vector3(), WHITE = new T.Color(1, 1, 1);
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
-    if (still) return; // nothing moved: no GPU work
-    const k = reduced() ? 1 : ease(Math.min(1, Math.max(0, (now - t0) / 1700)));
-    pos.lerpVectors(from.p, to.p, k); look.lerpVectors(from.l, to.l, k);
-    dir.subVectors(look, pos).applyAxisAngle(up, yaw);
-    right.crossVectors(dir, up).normalize();
-    dir.applyAxisAngle(right, pitch);
-    camera.position.copy(pos);
-    camera.lookAt(dir.add(pos));
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    // Held keys: walk where the visitor looks, with a soft start and stop.
+    const push = { x: 0, z: 0 };
+    for (const k of keys) { const [r, f] = MOVE[k]; push.x += Math.sin(cam.h) * f + Math.cos(cam.h) * r; push.z += -Math.cos(cam.h) * f + Math.sin(cam.h) * r; }
+    const n = Math.hypot(push.x, push.z) || 1, soft = 1 - Math.exp(-dt * 9);
+    speed.x += (push.x / n * 2.6 - speed.x) * soft; speed.z += (push.z / n * 2.6 - speed.z) * soft;
+    const v = Math.hypot(speed.x, speed.z);
+    let bob = 0;
+    if (keys.size || v > 0.02) {
+      leg = null;
+      Object.assign(cam, keep(cam.x + speed.x * dt, cam.z + speed.z * dt));
+      cam.y += (HALL.eye - cam.y) * soft;
+      steps += v * dt; bob = Math.min(1, v / 2);
+      near(); dirty = true;
+    } else if (leg) {
+      leg.t += dt / leg.time;
+      const was = cam;
+      cam = along(leg, Math.min(1, leg.t));
+      steps += Math.hypot(cam.x - was.x, cam.z - was.z); bob = Math.sin(Math.PI * Math.min(1, leg.t));
+      dirty = true;
+      if (leg.t >= 1) { leg = null; if (free) near(); }
+    }
+    // The light comes up on the work the visitor has walked to and rests on the others.
+    stops.forEach((s, i) => {
+      const want = free || at < 0 || i === at ? 1 : 0.5;
+      if (Math.abs(want - s.lit) < 0.004) return;
+      s.lit += (want - s.lit) * (still ? 1 : 1 - Math.exp(-dt * 2.6));
+      s.light.opacity = s.lit; s.face?.color.copy(WHITE).multiplyScalar(0.4 + 0.6 * s.lit);
+      dirty = true;
+    });
+    if (!dirty) return; // nothing moved: no GPU work
+    dirty = false;
+    camera.position.set(cam.x, cam.y + (still ? 0 : Math.sin(steps * Math.PI * 2 / 0.75) * 0.013 * bob), cam.z);
+    camera.lookAt(dir.set(Math.sin(cam.h) * Math.cos(cam.v), Math.sin(cam.v), -Math.cos(cam.h) * Math.cos(cam.v)).add(camera.position));
     renderer.render(scene, camera);
-    still = k === 1;
   };
   raf = requestAnimationFrame(tick);
 }
