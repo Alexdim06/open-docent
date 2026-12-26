@@ -237,7 +237,7 @@ function buildHall(scene, records, title, textures, renderer) {
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
 
 /** Open the walk-through. `records` are the works on the wall, in route order. */
-export async function openGallery({ records, title }) {
+export async function openGallery({ records, title, start }) {
   const dialog = document.createElement("dialog");
   dialog.className = "walk3d";
   dialog.setAttribute("aria-label", `${title}, 3D walk-through`);
@@ -406,5 +406,6 @@ export async function openGallery({ records, title }) {
     camera.lookAt(dir.set(Math.sin(cam.h) * Math.cos(cam.v), Math.sin(cam.v), -Math.cos(cam.h) * Math.cos(cam.v)).add(camera.position));
     renderer.render(scene, camera);
   };
+  if (start) go(stops.findIndex((s) => s.r.id === start));
   raf = requestAnimationFrame(tick);
 }

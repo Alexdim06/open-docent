@@ -314,12 +314,12 @@ class DocentPage {
   }
 
   /** The 3D hall is fetched only when asked for. Returns false when it could not load. */
-  async openHall(btn, { brief, works } = this.ex.state) {
+  async openHall(btn, { brief, works } = this.ex.state, start) {
     if (!works.length || btn.ariaBusy === "true") return true;
     btn.ariaBusy = "true";
     try {
       const { openGallery } = await import("./gallery3d.js");
-      await openGallery({ records: works.map((w) => this.record(w.id)), title: brief.title || "Untitled exhibition" });
+      await openGallery({ records: works.map((w) => this.record(w.id)), title: brief.title || "Untitled exhibition", start });
       return true;
     } catch (error) {
       console.error("3D walk-through failed", error);
@@ -356,27 +356,27 @@ class DocentPage {
       <h1>${esc(b.title || "Untitled exhibition")}</h1>
       <p class="lede">${[b.audience, b.duration_min ? `${b.duration_min} minutes` : "", b.theme ? `Theme: ${b.theme}` : ""].filter(Boolean).map(esc).join(" · ")}</p>
       ${shared.works.length ? '<p><button type="button" id="shared-walk" class="primary big">Walk it in 3D</button></p>' : ""}
+      <section id="size-game" class="size-game" hidden></section>
       <ol class="shared-grid">${shared.works.map((w, i) => {
         const r = this.record(w.id);
         return `<li class="card"><span class="num" aria-hidden="true">${i + 1}</span>${this.picture(r)}<div class="card-body">${this.badge(r.node)}${this.caption(r)}
           ${w.note ? `<p class="note-ro">${esc(w.note)}</p>` : ""}
           <ul class="look">${defaultQuestions(r, level, i, used).map((q) => `<li>${esc(q)}</li>`).join("")}</ul><p class="card-foot">${this.source(r)}</p></div></li>`;
       }).join("")}</ol>
-      <section id="size-game" class="size-game" hidden></section>
       ${shared.works.length ? "" : "<p>None of the works in this link are in this copy of the collections.</p>"}
       ${preview ? "" : '<p class="shared-foot"><a class="button" href="./">Plan your own exhibition</a></p>'}`;
     $("#shared-walk")?.addEventListener("click", async (e) => {
       if (!await this.openHall(e.currentTarget, shared)) this.toast("The 3D hall could not load. The works are all on this page.");
     });
-    this.renderSizeGame(shared.works);
+    this.renderSizeGame(shared);
     document.title = `${b.title || "Exhibition"} · Open Docent`;
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
   }
 
   /** A question only the real thing answers: two works at the same height on the screen, then side by side at their true scale. */
-  async renderSizeGame(works) {
-    const sized = await Promise.all(works.map(async (w) => {
+  async renderSizeGame(shared) {
+    const sized = await Promise.all(shared.works.map(async (w) => {
       const r = this.record(w.id), img = Object.assign(new Image(), { src: r.image });
       try { await img.decode(); } catch { return null; }
       const aspect = img.naturalWidth / img.naturalHeight, real = realSize(r, aspect);
@@ -398,7 +398,9 @@ class DocentPage {
           ${pic(a, gap)}<g class="size-person" transform="translate(${gap * 2 + a.w} ${top - person})"><circle cx="22" cy="12" r="12"/><path d="M22 27c-13 0-19 8-19 20v32h8v71h9V92h4v58h9V79h8V47c0-12-6-20-19-20z"/></g>${pic(b, gap * 3 + a.w + 45)}
           <path class="size-floor" d="M0 ${top + 1}H${wide}"/></svg>
         <p class="muted">The person is 1.50 m tall. Sizes come from the museums' records, height × width.</p>
-        <p class="note-ro">Stand where the person stands. What do you see first now that you did not see in the small picture?</p>`;
+        <p class="note-ro">Stand where the person stands. What do you see first now that you did not see in the small picture?</p>
+        <p><button type="button" id="size-walk" class="primary">Stand in front of the big one in 3D</button></p>`;
+      $("#size-walk").onclick = async (ev) => { if (!await this.openHall(ev.currentTarget, shared, big.id)) this.toast("The 3D hall could not load. The works are all on this page."); };
       $("#size-answer").focus({ preventScroll: true });
     };
   }
