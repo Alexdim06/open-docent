@@ -13,3 +13,10 @@ export function realSize(record, imageAspect) {
     .sort((a, b) => a.off - b.off);
   return pairs.length ? { h: pairs[0].h / 100, text: `${pairs[0].h} × ${pairs[0].w} cm` } : null;
 }
+
+/** The two works of a wall that differ most in real size, for the class: [{id, h, w, text}, …] in a fixed order that does not give the answer away. */
+export function sizePair(works) {
+  const list = works.filter(Boolean).sort((a, b) => b.h * b.w - a.h * a.w), big = list[0], small = list[list.length - 1];
+  if (list.length < 2 || big.h * big.w < 2 * small.h * small.w) return null; // too close to be a fair question
+  return [...big.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 2 ? [big, small] : [small, big];
+}

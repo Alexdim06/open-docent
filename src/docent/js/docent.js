@@ -2,6 +2,7 @@
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
 import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, teacherOnly, wallRows, defaultIntro, wantedWorks, refusalText } from "./core.js";
+import { realSize, sizePair } from "./size.js";
 
 const STORE = "open-docent:exhibition:v1";
 const CLASS_STORE = "open-docent:class:v1";
@@ -361,14 +362,45 @@ class DocentPage {
           ${w.note ? `<p class="note-ro">${esc(w.note)}</p>` : ""}
           <ul class="look">${defaultQuestions(r, level, i, used).map((q) => `<li>${esc(q)}</li>`).join("")}</ul><p class="card-foot">${this.source(r)}</p></div></li>`;
       }).join("")}</ol>
+      <section id="size-game" class="size-game" hidden></section>
       ${shared.works.length ? "" : "<p>None of the works in this link are in this copy of the collections.</p>"}
       ${preview ? "" : '<p class="shared-foot"><a class="button" href="./">Plan your own exhibition</a></p>'}`;
     $("#shared-walk")?.addEventListener("click", async (e) => {
       if (!await this.openHall(e.currentTarget, shared)) this.toast("The 3D hall could not load. The works are all on this page.");
     });
+    this.renderSizeGame(shared.works);
     document.title = `${b.title || "Exhibition"} · Open Docent`;
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
+  }
+
+  /** A question only the real thing answers: two works at the same height on the screen, then side by side at their true scale. */
+  async renderSizeGame(works) {
+    const sized = await Promise.all(works.map(async (w) => {
+      const r = this.record(w.id), img = Object.assign(new Image(), { src: r.image });
+      try { await img.decode(); } catch { return null; }
+      const aspect = img.naturalWidth / img.naturalHeight, real = realSize(r, aspect);
+      return real && { id: r.id, title: r.title, src: r.image, h: real.h * 100, w: real.h * 100 * aspect, text: real.text };
+    }));
+    const pair = sizePair(sized), box = $("#size-game");
+    if (!pair || !box) return;
+    box.hidden = false;
+    box.innerHTML = `<h2>Which one is bigger in real life?</h2><p>Here both have the same height. Choose one.</p>
+      <div class="size-pick">${pair.map((x) => `<button type="button" data-id="${esc(x.id)}"><img src="${esc(x.src)}" alt=""><span>${esc(x.title)}</span></button>`).join("")}</div>`;
+    box.onclick = (e) => {
+      const id = e.target.closest("button[data-id]")?.dataset.id;
+      if (!id) return;
+      const [a, b] = pair, big = a.h * a.w > b.h * b.w ? a : b, small = big === a ? b : a, person = 150, top = Math.max(a.h, b.h, person) + 8, gap = 30, wide = a.w + b.w + 45 + 4 * gap;
+      const times = big.h * big.w / (small.h * small.w), pic = (x, left) => `<image class="size-true" style="--from:${(100 / x.h).toFixed(2)}" href="${esc(x.src)}" x="${left}" y="${top - x.h}" width="${x.w}" height="${x.h}"/>`;
+      box.innerHTML = `<h2>Which one is bigger in real life?</h2>
+        <p id="size-answer" tabindex="-1"><strong>${id === big.id ? "Yes." : "Look again."}</strong> ${esc(big.title)} is ${esc(big.text)}. ${esc(small.title)} is ${esc(small.text)}. The big one covers ${times < 10 ? times.toFixed(1).replace(/\.0$/, "") : Math.round(times)} times as much wall.</p>
+        <svg viewBox="0 0 ${wide} ${top + 4}" role="img" aria-label="Both works at their true scale next to a person 1.50 m tall">
+          ${pic(a, gap)}<g class="size-person" transform="translate(${gap * 2 + a.w} ${top - person})"><circle cx="22" cy="12" r="12"/><path d="M22 27c-13 0-19 8-19 20v32h8v71h9V92h4v58h9V79h8V47c0-12-6-20-19-20z"/></g>${pic(b, gap * 3 + a.w + 45)}
+          <path class="size-floor" d="M0 ${top + 1}H${wide}"/></svg>
+        <p class="muted">The person is 1.50 m tall. Sizes come from the museums' records, height × width.</p>
+        <p class="note-ro">Stand where the person stands. What do you see first now that you did not see in the small picture?</p>`;
+      $("#size-answer").focus({ preventScroll: true });
+    };
   }
 
   // ---- wiring --------------------------------------------------------------------

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { realSize } from "../js/size.js";
+import { realSize, sizePair } from "../js/size.js";
 
 const rec = (dimensions, classification = "painting") => ({ dimensions, classification });
 
@@ -21,4 +21,11 @@ test("the size of the frame is never given as the size of the work", () => {
   assert.equal(realSize(r, 107 / 103.2).text, "89.9 × 94.1 cm");
   assert.equal(realSize({ ...r, dimensions: "Framed: 204.9 x 430.3 x 6 cm (80 11/16 in.); Unframed: 201.3 x 425.6 cm (79 1/4 in.)" }, 430.3 / 204.9).text, "201.3 × 425.6 cm");
   assert.equal(realSize({ ...r, dimensions: "Framed: 103.2 × 107 cm" }, 107 / 103.2), null);
+});
+
+test("the size question takes the biggest and the smallest work, and asks nothing when they are close", () => {
+  const w = (id, h, w) => ({ id, h, w }), wall = [w("a", 20, 30), null, w("b", 201, 426), w("c", 60, 60)];
+  assert.deepEqual(sizePair(wall).map((x) => x.id).sort(), ["a", "b"]);
+  assert.equal(sizePair([w("a", 50, 50), w("b", 60, 60)]), null);
+  assert.equal(sizePair([w("a", 50, 50), null]), null);
 });
