@@ -6,7 +6,7 @@ No key needed. Open the [live site](https://open-docent.open-docent.workers.dev)
 2. Press **Water**. Six works from three museums go on the wall, with a handout.
 3. Press **Leave out** next to Chicago. Its three works go, three others arrive from Cleveland and The Met, and the three that were not from Chicago do not move. Press **Undo** on the wall to get them back.
 4. Press **Walk it in 3D**. Flat works hang at their real size.
-5. Press **Class** at the top. This is what the pupils get from a share link: the works, questions to look with and the same 3D walk. **Teacher** takes you back; nothing was published. At the bottom of the class page is one question a thumbnail cannot answer, *Which one is bigger in real life?*, with the sizes from the museums' own records ([`size.js`](src/docent/js/size.js)). It appears only when two works on the wall differ enough in size.
+5. Press **Class** at the top. This is what the pupils get from a share link: the works, questions to look with and the same 3D walk. **Teacher** takes you back; nothing was published. The class page starts with one question a thumbnail cannot answer, *Which one is bigger in real life?*, with the sizes from the museums' own records ([`size.js`](src/docent/js/size.js)). After the guess, one button puts you in front of the big one in the 3D hall. The question appears only when two works on the wall differ enough in size.
 6. Under "About the data" press **Try to fool it**. A made-up work, a false licence and a false museum are refused, with what the open record says.
 7. Open the handout and look at the credits: museum, licence and a link for each work.
 
