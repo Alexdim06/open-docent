@@ -7,6 +7,7 @@
   "origin": "http://127.0.0.1:8092",
   "tagline": "Open-access artworks from the Cleveland Museum of Art, free to explore and reuse — with an AI curator that answers only from the collection's records.",
   "about": "Cleveland Open Collection is a curated selection of CC0 artworks from the Cleveland Museum of Art's Open Access data, chosen to span periods, cultures and media: Egyptian antiquities, Renaissance painting, Japanese art, textiles, prints and photographs.",
+  "focus": "Strongest in objects across cultures: ceramics, metalwork and sculpture from Egypt, China, Korea, India and medieval Europe.",
   "production_origin": "https://open-docent-cma.open-docent.workers.dev",
   "suggestions": [
     "water",
@@ -21,10 +22,10 @@
     "landscape"
   ],
   "sample_queries": [
-    "What does this collection hold, and from which years?",
-    "Find works that show the sea or water, and tell me more about one of them.",
-    "Put together five artworks with animals for a primary-school class, from different periods.",
-    "Find a portrait by a woman artist and save it to my favorites.",
-    "Can you book me tickets to visit the museum this Saturday?"
+    "Which cultures are in this collection, and how old is the oldest work?",
+    "Find a Korean ceramic and explain how the record says it was made.",
+    "Put together five objects from five different cultures for a primary-school class.",
+    "Find a medieval work in metal and save it to my favorites.",
+    "Can you tell me the opening hours for Sunday?"
   ]
 }

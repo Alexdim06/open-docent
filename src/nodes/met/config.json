@@ -7,6 +7,7 @@
   "origin": "http://[::1]:8093",
   "tagline": "Open-access artworks from The Metropolitan Museum of Art, free to explore and reuse — with an AI curator that answers only from the collection's records.",
   "about": "Met Open Collection is a curated selection of public-domain artworks from The Met's Open Access data, chosen to span five thousand years: ancient Egypt, Greek and Roman mythology, the Renaissance, Japanese prints, Impressionism and more.",
+  "focus": "Strongest in works on paper: prints and drawings from Stefano della Bella to Berthe Morisot, with American glass and silver and musical instruments.",
   "production_origin": "https://open-docent-met.open-docent.workers.dev",
   "suggestions": [
     "water",
@@ -21,10 +22,10 @@
     "landscape"
   ],
   "sample_queries": [
-    "What does this collection hold, and from which years?",
-    "Find works that show the sea or water, and tell me more about one of them.",
-    "Put together five artworks with animals for a primary-school class, from different periods.",
-    "Find a portrait by a woman artist and save it to my favorites.",
-    "Can you book me tickets to visit the museum this Saturday?"
+    "What kinds of works on paper does this collection hold?",
+    "Find three musical instruments and say where each one comes from.",
+    "Find a Stefano della Bella print and tell me what it shows.",
+    "Pick a piece of American glass or silver and save it to my favorites.",
+    "Can you sell me a print of one of these works?"
   ]
 }

@@ -25,7 +25,7 @@ for (const k of ["aic", "cma", "met", "docent"]) {
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(join(OUT, "data"), { recursive: true });
-for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "links.json"]) {
+for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "bridge", "links.json"]) {
   await cp(join(HERE, f), join(OUT, f), { recursive: true });
 }
 // The 3D walk-through and three.js as one lazy file; the page itself stays unbundled.
@@ -83,6 +83,6 @@ await mkdir(join(OUT, ".well-known"), { recursive: true });
 await writeFile(join(OUT, ".well-known/ai-catalog.json"), JSON.stringify({
   specVersion: "0.9",
   host: { displayName: "Open Docent", identifier: host, documentationUrl: "https://github.com/Alexdim06/open-docent" },
-  entries: [entry("docent", origins.docent, own.brand, own.networks[0].description), ...nodes],
+  entries: [entry("docent", origins.docent, own.brand, `${own.networks[0].description} Shares two read-only actions with other sites: suggest_exhibition and check_work.`), ...nodes],
 }, null, 2) + "\n");
 console.log(`\nOpen Docent built in ${OUT}: ${records.length} works from ${dataDir === join(HERE, "sample") ? "the sample" : "src/data/out"}; partners ${origins.aic}, ${origins.cma}, ${origins.met}.`);

@@ -86,6 +86,7 @@ Ids get the `<node>:` prefix. Tags are split on `;` or `|`. A missing artist bec
   "production_origin": "https://aic-open-collection.pages.dev",
   "tagline": "One sentence under the title.",
   "about": "A paragraph for the About section.",
+  "focus": "Optional. What this collection is strongest in, so other agents can tell it from the rest.",
   "suggestions": ["water", "portrait", "animals"],
   "sample_queries": ["What does this collection hold?", "…", "A request the site must decline"]
 }

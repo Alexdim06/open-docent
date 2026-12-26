@@ -150,6 +150,7 @@ The sites follow the Open Agentic Web MVP profile and use the agentify-website r
 
 - **Open Docent** has three agents: `docent` (front), `exhibition_planner` and `handout_writer`. They act on the page through the same functions the buttons use, so the agents and the manual interface always agree.
 - **Each Collection Node** has a `<node>_curator` agent that answers only from that museum's records through the site's own actions, and shares three read actions (`search_collection`, `get_artwork`, `collection_facts`) with other sites through an action bridge. The write action `save_favorite` is never shared.
+- **Open Docent can be called too.** Any agent site may use its two shared reads ([`lesson.js`](src/docent/js/lesson.js)): `suggest_exhibition` returns a ready classroom exhibition for a theme (works, museums, licenses, two looking questions each) and a link that opens it as a wall; `check_work` compares a claim about a museum or a license with the open record. They save nothing and never touch a teacher's wall.
 - **Consent.** Before the docent calls a node, the visitor sees a card with the node's label, host and the first 140 characters of the request. "Always allow" lasts until the page is reloaded.
 - **Fallback.** If a node declines, fails or is down, the planner uses the bundled copy and says so.
 - **Discovery.** [`/.well-known/ai-catalog.json`](https://open-docent.open-docent.workers.dev/.well-known/ai-catalog.json) lists the four sites in the open [AI Catalog](https://ai-catalog.io) format (v0.9, a release candidate), so an agent that finds one site finds all four.
@@ -224,7 +225,7 @@ QA reports, written by a separate reviewing agent and not by outside people: see
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
-| Docent unit tests (`node --test`) | 22/22 pass |
+| Docent unit tests (`node --test`) | 29/29 pass |
 | Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
@@ -262,7 +263,7 @@ Honest limits:
 - The docent contacts only the three nodes named in its manifest (`peer_policy: closed`), and an unclear answer to a consent card counts as a no.
 - Class details (class, teacher, school) stay in `localStorage` and reach only `make_handout` as `sly_data`, outside every model request. The planner's `to_downstream.sly_data` is empty, so none of it goes to a node.
 - Consent card before every node call. A request to a node carries only theme, age and number of works. The agents are told not to include names, but the runtime does not filter requests, so check the card.
-- The bridge shares read actions only. Writes are never shared with other origins.
+- The bridges share read actions only. Writes are never shared with other origins.
 - Publishing is irreversible and always asks first.
 - The agent networks and curator instructions are public, as the open agentic web expects.
 

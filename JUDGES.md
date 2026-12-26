@@ -17,6 +17,7 @@ No key needed. Open the [live site](https://open-docent.open-docent.workers.dev)
 | Class, teacher and school names stay in the browser | [`site-actions.js`](src/docent/site-actions.js), [evidence](qa/evidence.json) |
 | Licences and titles match the museums' own records | [`evidence.mjs`](qa/evidence.mjs), [results](qa/evidence.json) |
 | The recorded run is a real one | [raw log](qa/recorded-run.json), [how it becomes steps](qa/make_recording.mjs), [test](src/docent/tests/core.test.mjs) |
+| Another agent site can ask Open Docent for a whole lesson and get a link that opens it | [`lesson.js`](src/docent/js/lesson.js), [bridge](src/docent/bridge/bridge-actions.js), [test](src/docent/tests/lesson.test.mjs) |
 | Another agent can find all four sites from one address | [`ai-catalog.json`](https://open-docent.open-docent.workers.dev/.well-known/ai-catalog.json), [test](src/docent/tests/catalog.test.mjs) |
 | Anyone can make a node from an open data file | [`src/kit`](src/kit) |
 
