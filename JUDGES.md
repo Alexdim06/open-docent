@@ -1,6 +1,6 @@
 # Open Docent in two minutes
 
-No key needed. Open the [live site](https://open-docent.open-docent.workers.dev). Or watch the [film, 1:45](https://youtu.be/XX1i2kkVV70) first.
+No key needed. Open the [live site](https://open-docent.open-docent.workers.dev). Or watch the [film, 1:30](https://youtu.be/lHg_vRxyzIw) first.
 
 1. Press **Watch the agents work (recorded)**. It replays one real run of the agents, step by step, with the times they took: three approvals, each museum's own search, the picks and the questions. The page then checks the recorded picks again: open **See the check, work by work** above the wall to read what the agent said next to what the open record says.
 2. Press **Water**. Six works from three museums go on the wall, with a handout.
