@@ -268,7 +268,7 @@ Honest limits:
 ## Privacy and security
 
 - The model key stays in the visitor's browser and goes only to the provider the visitor chose. There is no server of ours that could see it.
-- Text from a museum node is treated as data: the page checks every proposed work (id, museum, licence) against the open record in code, so a node or a model that is tricked still cannot hang a false claim. "Try to fool it" shows this without a key.
+- Text from a museum node is treated as data: the page checks every proposed work (id, museum, licence) against the open record in code, so a node or a model that is tricked still cannot hang a work under a wrong id, museum or licence. "Try to fool it" shows this without a key.
 - The docent contacts only the three nodes named in its manifest (`peer_policy: closed`), and an unclear answer to a consent card counts as a no.
 - Class details (class, teacher, school) stay in `localStorage` and reach only `make_handout` as `sly_data`, outside every model request. The planner's `to_downstream.sly_data` is empty, so none of it goes to a node.
 - Consent card before every node call. A request to a node carries only theme, age and number of works. The agents are told not to include names, but the runtime does not filter requests, so check the card.
