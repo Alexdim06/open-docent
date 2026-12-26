@@ -33,6 +33,15 @@ Also: [home](docs/screenshots/01-home-docent.png), [a Collection Node](docs/scre
 
 Open Docent is an independent, unofficial project. It is not affiliated with or endorsed by the Art Institute of Chicago, The Cleveland Museum of Art, The Metropolitan Museum of Art or Cognizant.
 
+## For judges: where each criterion lives
+
+| Criterion | Short answer | Proof |
+| --- | --- | --- |
+| **Technical execution, use of the spec** | Four independent agentic sites. Three docent agents plan, ask three museum sites through their action bridges, each after its own consent card, and write the handout. All three effect types are used: read, write with Undo, irreversible with a question first. Other agent sites can call Open Docent too | [Architecture](#architecture), [agent network](src/docent/open_docent.hocon), [shared actions](src/docent/js/lesson.js) |
+| **Design** | One wall that the teacher and the agents edit through the same functions, a class view, a printed handout and a 3D walk at real size | [Two-minute path](JUDGES.md), [film](https://youtu.be/XX1i2kkVV70) |
+| **Impact** | A sourced lesson for a teacher, and a kit that turns any open collection into an agentic site. No teacher has tested it yet | [Measured checks](#checked-not-promised), [Collection Node Kit](#collection-node-kit) |
+| **Idea** | An agent's claim is checked against the open record before it hangs, and a museum you leave out stays out, whoever asks | [Refused claims](#an-agent-can-be-wrong) |
+
 ## The teacher decides who is asked
 
 Press **Leave out** next to a museum. Its works leave the wall, the best matches from the other museums take their places, and every other work keeps its position and its note. The handout is made again. One Undo brings everything back.
