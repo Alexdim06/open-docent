@@ -2,7 +2,7 @@
 
 No key needed. Open the [live site](https://open-docent.open-docent.workers.dev). Or watch the [film, 1:45](https://youtu.be/XX1i2kkVV70) first.
 
-1. Press **Watch a recorded run**. It replays one real run of the agents, step by step, with the times they took: three approvals, each museum's own search, the picks and the questions. The page then checks the recorded picks again: open **See the check, work by work** above the wall to read what the agent said next to what the open record says.
+1. Press **Watch the agents work (recorded)**. It replays one real run of the agents, step by step, with the times they took: three approvals, each museum's own search, the picks and the questions. The page then checks the recorded picks again: open **See the check, work by work** above the wall to read what the agent said next to what the open record says.
 2. Press **Water**. Six works from three museums go on the wall, with a handout.
 3. Press **Leave out** next to Chicago. Its three works go, three others arrive from Cleveland and The Met, and the three that were not from Chicago do not move. Press **Undo** on the wall to get them back.
 4. Press **Walk it in 3D**. Flat works hang at their real size.

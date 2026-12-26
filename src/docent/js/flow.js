@@ -127,7 +127,7 @@ export async function runFlow(text) {
     for (const n of asked) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
     const n = App.page.ex.state.works.length, m = ORDER.filter((x) => c[x]).length;
     const few = res.weak ? `These works match "${theme}" only in part; check them before class. ` : n < wantedWorks(p.count, p.duration_min) ? `Only ${n === 1 ? "one good match" : `${n} good matches`} for "${theme}" in this collection. ` : "";
-    status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "is" : "are"} on the wall, with a handout (local mode). Undo is on the wall.`);
+    status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "is" : "are"} on the wall, with a handout (starter mode). Undo is on the wall.`);
     renderResult();
     const box = $("#flow-result");
     box.classList.remove("reveal");
@@ -218,7 +218,7 @@ function theme() {
 /** The honest mode label. */
 export function syncMode() {
   const on = hooks.aiOn();
-  $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "Local mode: no key, no AI";
+  $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "Starter mode: no key needed";
   $("#ai-open").textContent = on ? "AI settings" : "Connect AI (optional)";
 }
 
