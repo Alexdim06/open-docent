@@ -367,14 +367,15 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   if (!theme) return { ok: false, reason: "Give a theme." };
   const dur = duration_min ? Number(duration_min) : null;
   records = ex.allowed(records);
-  let chosen, weak = false, refused = [];
+  let chosen, weak = false, refused = [], checks = [];
   if (picks) {
     if (!Array.isArray(picks) || !picks.length) return { ok: false, reason: "picks must list at least one {id, note}." };
     if (new Set(picks.map((p) => p.id)).size !== picks.length || picks.length > MAX_WORKS) return { ok: false, reason: `Give 1 to ${MAX_WORKS} different ids.` };
     const asked = teacherOnly({ title: theme }), nude = (r) => !asked && r && teacherOnly(r) ? { id: r.id, title: r.title, what: "nude" } : null;
     refused = picks.map((p) => checkPick(ex, p) || nude(ex.byId.get(p.id))).filter(Boolean);
     const no = new Set(refused.map((x) => x.id));
-    if (no.size === picks.length) return { ok: false, reason: refused.map(refusalText).join(" "), refused };
+    checks = picks.map((p) => ({ said: p, record: ex.byId.get(p.id) || null, ok: !no.has(p.id) }));
+    if (no.size === picks.length) return { ok: false, reason: refused.map(refusalText).join(" "), refused, checks };
     // The other works keep their places; the best open match for the theme takes the place of a refused one.
     const spare = selectWorks(records.filter((r) => !picks.some((p) => p.id === r.id)), theme, no.size).picked;
     chosen = picks.map((p) => no.has(p.id) ? { id: spare.shift()?.id, note: "" } : { id: p.id, note: String(p.note || "").slice(0, 400) }).filter((w) => w.id);
@@ -396,7 +397,7 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
   const row = (rec) => ({ id: rec.id, title: rec.title, artist: rec.artist, date: rec.date, museum: NODES[rec.node]?.short || rec.node, license: rec.license });
   const on = new Set(chosen.map((w) => w.id));
   const more = selectWorks(records, theme, 12, 12 + chosen.length).more.filter((x) => !on.has(x.id)).slice(0, Math.max(0, 12 - chosen.length)).map(row);
-  return { ok: true, weak: weak || undefined, refused: refused.length ? refused : undefined, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
+  return { ok: true, weak: weak || undefined, refused: refused.length ? refused : undefined, checks, wall: chosen.map((w) => row(ex.byId.get(w.id))), more };
 }
 
 /** The share link's hash: the brief, the ids in order and their notes. */

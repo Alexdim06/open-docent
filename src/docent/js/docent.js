@@ -62,9 +62,10 @@ class DocentPage {
   planExhibition(args) {
     const r = planExhibition(this.ex, this.records, args);
     this.refused = r.refused || [];
+    this.checks = r.checks || []; // for the page only: the agent gets `refused`
     if (!r.ok) this.renderRefused();
     if (r.ok) this.finder.query = args.theme;
-    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more, weak: r.weak, refused: r.refused } : r;
+    return r.ok ? { ...this.commit(r), wall: r.wall, more: r.more, weak: r.weak, refused: r.refused } : { ok: false, reason: r.reason, refused: r.refused };
   }
   /** Three claims an unreliable agent could make: a made-up work, a wrong licence, a wrong museum. Same check as for a real agent. */
   tryToFool() {
@@ -85,7 +86,7 @@ class DocentPage {
     }
     return this.commit(r, { left_out: this.ex.state.left_out, added: this.ex.state.works.filter((w) => !before.has(w.id)).map((w) => w.id) });
   }
-  undo() { this.refused = []; return this.commit(this.ex.undo()); }
+  undo() { this.refused = this.checks = []; return this.commit(this.ex.undo()); }
 
   /**
    * Make the handout from the works on the wall. Questions the agent wrote are used as
@@ -200,8 +201,11 @@ class DocentPage {
 
   /** The page's own check, shown to the teacher: what the agent claimed and what the open record says. */
   renderRefused() {
-    const list = this.refused || [], n = list.length;
-    $("#refused").innerHTML = n ? `<p><strong>${n} ${n > 1 ? "works" : "work"} refused</strong> after a check against the museums' open records.${this.ex.state.works.length ? " Other open works hang there instead." : ""}</p><ul>${list.map((x) => `<li>${esc(refusalText(x))}</li>`).join("")}</ul>` : "";
+    const list = this.refused || [], n = list.length, checks = this.checks || [], good = checks.filter((c) => c.ok).length;
+    const cell = (s) => (s ? `${esc(NODES[s.museum || s.node]?.short || s.museum || "museum not stated")}, ${esc(s.license || "licence not stated")}` : "No such work");
+    const table = checks.length ? `<details><summary>See the check, work by work</summary><div class="check-scroll"><table><thead><tr><th scope="col">Work</th><th scope="col">The agent said</th><th scope="col">The open record says</th><th scope="col">Result</th></tr></thead><tbody>${checks.map((c) => `<tr><th scope="row">${esc(c.record?.title || c.said.id)}</th><td>${cell(c.said)}</td><td>${cell(c.record)}</td><td>${c.ok ? "✓ Hangs" : "✕ Refused"}</td></tr>`).join("")}</tbody></table></div><p class="check-note">Checked: the id, and the museum and licence where the agent states them. Not checked: what the agent writes about a work.</p></details>` : "";
+    $("#refused").classList.toggle("fine", !n);
+    $("#refused").innerHTML = !n ? (good ? `<p><strong>${good} ${good > 1 ? "works" : "work"} checked</strong> against the museums' open records. Every id, museum and licence the agent stated agrees.</p>${table}` : "") : `<p><strong>${n} ${n > 1 ? "works" : "work"} refused</strong> after a check against the museums' open records.${this.ex.state.works.length ? " Other open works hang there instead." : ""}</p><ul>${list.map((x) => `<li>${esc(refusalText(x))}</li>`).join("")}</ul>${table}`;
   }
 
   renderWall() {

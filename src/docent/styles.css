@@ -80,6 +80,9 @@ main { padding: 0 clamp(16px, 4vw, 48px) 48px; max-width: 1480px; margin: 0 auto
 .brief-title input { font: 600 1.1rem var(--serif); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-bottom: 14px; }
 .refused:not(:empty) { border-left: 4px solid var(--danger); background: var(--surface-2); padding: 12px 16px; margin: 0 0 16px; border-radius: 6px; }
+.refused.fine { border-left-color: var(--cma-t); }
+.refused summary { cursor: pointer; margin-top: 8px; min-height: 24px; } .check-scroll { overflow-x: auto; width: 0; min-width: 100%; }
+.refused table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 8px 0; } .refused th, .refused td { text-align: left; font-weight: 400; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .refused thead th { font-weight: 600; } .refused td:last-child { white-space: nowrap; }
 .refused p, .refused ul { margin: 0; } .refused ul { padding-left: 20px; }
 .empty { border: 2px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
 

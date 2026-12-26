@@ -277,6 +277,7 @@ test("a false claim loses only its own place on the wall and is reported with bo
   const r = planExhibition(ex, all, { theme: "water", picks: [{ id: a.id, museum: "aic", license: "Public Domain" }, { id: a2.id, license: "CC0" }, { id: c.id, museum: "Louvre" }, { id: "met:0" }, { id: m.id, museum: "The Metropolitan Museum of Art", license: "CC0 ([image](x))" }] });
   assert.ok(r.ok);
   assert.deepEqual(r.refused.map((x) => [x.id, x.what, x.record]), [[a2.id, "licence", "Public Domain"], [c.id, "museum", "Cleveland Museum of Art"], ["met:0", "id", "no such work"]]);
+  assert.deepEqual(r.checks.map((x) => x.ok), r.checks.map((x) => !r.refused.some((y) => y.id === x.said.id)), "the page can show every claim next to its record"); assert.equal(r.checks.find((x) => x.said.id === "met:0").record, null);
   const ids = ex.state.works.map((w) => w.id);
   assert.equal(ids[0], a.id); assert.equal(ids[4], m.id); assert.equal(new Set(ids).size, 5);
   assert.ok(![a2.id, c.id, "met:0"].some((id) => ids.includes(id)));
