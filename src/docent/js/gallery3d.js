@@ -9,7 +9,7 @@ import { loadPeople, person } from "./people.js";
 import { loadModel } from "./models.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 
-const HALL = { half: 3.6, height: 5.2, eye: 1.55, step: 3.3, lead: 5.5, tail: 5 };
+const HALL = { half: 3.6, height: 5.2, eye: 1.6, step: 3.3, lead: 5.5, tail: 5 };
 const TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
 const MUSEUM = { aic: "Art Institute of Chicago", cma: "Cleveland Museum of Art", met: "The Metropolitan Museum of Art" };
 /** The lesson hall and the three museums' own galleries are different places. Invented, not copies of the real buildings. */
@@ -449,12 +449,14 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   let tap = 0, spin = 0;
   const keys = new Set(), speed = { x: 0, z: 0 };
   const keep = (x, z) => ({ x: T.MathUtils.clamp(x, -space.x, space.x), z: T.MathUtils.clamp(z, space.far, space.near) });
+  /** The visitor keeps the height of a person: bends a little to a small statue, looks up at a tall picture. `room` tilts the view for the caption. */
+  const eyes = (want, cy, d, room) => { const y = T.MathUtils.clamp(want, 1.3, HALL.eye); return { y, v: Math.atan((cy - y) / d) - room }; };
   const view = (i) => {
-    if (i < 0) return { x: 0, y: HALL.eye + 0.1, z: camera.aspect < 0.8 ? 1.9 : 1.4, h: 0, v: 0.03 };
+    if (i < 0) return { x: 0, y: HALL.eye, z: camera.aspect < 0.8 ? 1.9 : 1.4, h: 0, v: 0.03 };
     const s = stops[i], tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
-    if (s.stands) { const d = Math.max(s.h * 0.5 / tan * 1.7, s.w * 0.5 / (tan * camera.aspect) * 1.5, 0.6) + s.depth / 2; return { x: s.s * (HALL.half - s.out - d), y: Math.max(s.cy, 0.9) + 0.06, z: s.z, h: s.s * Math.PI / 2, v: -Math.atan(tan * 0.16) - 0.04 }; }
+    if (s.stands) { const d = Math.max(s.h * 0.5 / tan * 1.7, s.w * 0.5 / (tan * camera.aspect) * 1.5, 0.6) + s.depth / 2; return { x: s.s * (HALL.half - s.out - d), ...eyes(s.cy + 0.1, s.cy, d, 0.04 + Math.atan(tan * 0.16)), z: s.z, h: s.s * Math.PI / 2 }; }
     const d = Math.min(Math.max(s.h * 0.5 / tan * 1.6, s.w * 0.5 / (tan * camera.aspect) * 1.25, 0.9), HALL.half * 2 - 0.5);
-    return { x: s.s * (HALL.half - d), y: Math.max(s.cy, 0.9), z: s.z, h: s.s * Math.PI / 2, v: -Math.atan(tan * 0.16) }; // tilt: room for the caption
+    return { x: s.s * (HALL.half - d), ...eyes(HALL.eye, s.cy, d, Math.atan(tan * 0.16)), z: s.z, h: s.s * Math.PI / 2 };
   };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const caption = () => {

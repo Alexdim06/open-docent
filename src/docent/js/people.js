@@ -36,7 +36,7 @@ export function person(name, tall, blob, glow = 0) {
     if (o.isBone) { bones[o.name] = o; o.userData.rest = o.quaternion.clone(); }
     if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; const m = o.material; if (glow) { m.emissive.set(0xffffff); m.emissiveMap = m.map; m.emissiveIntensity = glow; } }
   });
-  g.add(body);
+  g.add(body); g.updateMatrixWorld(true); // the bones must stand in place before the figure is measured
   const size = new T.Box3().setFromObject(body, true).max.y; g.scale.setScalar(tall / size);
 
   // Everything below is in the figure's own space: y up, +z forward.
