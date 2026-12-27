@@ -52,8 +52,8 @@
   <main id="main">
     <section class="hero" id="plan" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Plan an exhibition in thirty seconds.</h1>
-        <p class="lede">Pick a topic. Get a wall of real works from three open museums, and a handout you can print.</p>
+        <h1 id="hero-title">Three museums. One&nbsp;lesson. Thirty&nbsp;seconds.</h1>
+        <p class="lede">Every museum has its own search and its own reuse rules. Give a topic. Open Docent looks in all three, checks every work, and gives you a wall and a handout to print.</p>
         <form id="plan-form" class="plan-form" aria-label="Plan an exhibition">
           <div class="plan-row">
             <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
@@ -69,7 +69,7 @@
         </form>
         <p id="plan-note" class="plan-note" role="status"></p>
         <div class="mode-row">
-          <span id="mode-label" class="mode-label">Starter mode: no key needed</span>
+          <span id="mode-label" class="mode-label">No key needed</span>
           <button type="button" id="watch-run" class="ghost">Watch the agents work (recorded)</button>
           <button type="button" id="ai-open" class="ghost">Connect AI (optional)</button>
         </div>
@@ -100,6 +100,11 @@
         </figcaption>
       </figure>
 
+      <button type="button" id="peek" class="peek" hidden>
+        <span class="peek-row" aria-hidden="true"></span>
+        <span class="peek-go"></span>
+      </button>
+
       <section id="run" class="run" aria-labelledby="run-title" hidden>
         <div class="run-head"><h2 id="run-title">A recorded run, not live</h2><button type="button" id="run-skip" class="ghost small">Skip to the end</button></div>
         <p id="run-note" class="muted"></p>
@@ -115,7 +120,7 @@
           <p class="flow-links"><button type="button" class="primary walk-open">Walk it in 3D</button> <a class="button" href="#handout">Open the handout</a> <a class="button" href="#wall">Edit the wall</a></p>
         </div>
       </div>
-      <p class="sources">Chicago, Cleveland and The Met. Open access (CC0), each work linked to its museum.</p>
+      <p class="sources"><strong>1,004</strong> open-access works. <strong>90 of 90</strong> works from our test walls still matched their museum's own live record on 23 December 2026. <a href="#about">Try to fool it</a></p>
     </section>
 
     <div class="workspace">

@@ -3,7 +3,7 @@
 // actually on the wall (local plan result, or the docent's plan) and from the runtime's own
 // consent cards when the AI path is on. Only the pacing between steps is presentational.
 import { App } from "./docent.js";
-import { NODES, parseRequest, notEnglish, wantedWorks } from "./core.js";
+import { NODES, parseRequest, notEnglish, wantedWorks, selectWorks } from "./core.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -95,6 +95,18 @@ function syncNodes() {
   ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : c[n] ? "done" : any ? "none" : "idle", c[n]));
 }
 
+/** Before the first plan: the works a topic will hang, picked by the same rules as the plan itself. */
+function peek(chip = $('#topics [aria-pressed="true"]')) {
+  const box = $("#peek");
+  box.hidden = !chip || hooks.aiOn() || !!App.page.ex.state.works.length || !$("#run").hidden;
+  if (box.hidden || box.dataset.topic === chip.dataset.topic) return;
+  const p = parseRequest(chip.dataset.prompt);
+  const works = selectWorks(App.page.ex.allowed(App.page.records), p.theme, wantedWorks(p.count, p.duration_min)).picked;
+  box.dataset.topic = chip.dataset.topic;
+  $(".peek-row", box).innerHTML = works.map((r) => `<img src="${esc(r.image)}" alt="" height="150" decoding="async">`).join("");
+  $(".peek-go", box).textContent = `Hang these ${works.length}: ${chip.textContent.trim()}`;
+}
+
 /** Only the topic that is really on the page looks pressed. */
 const press = (text) => $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.prompt === text)));
 
@@ -103,7 +115,7 @@ export async function runFlow(text) {
   busy = true;
   press(text);
   $("#plan-go").disabled = true;
-  $("#run").hidden = true;
+  $("#run").hidden = $("#peek").hidden = true;
   try {
     resetNodes();
     if (hooks.aiOn()) {
@@ -155,6 +167,7 @@ async function watchRun() {
     log.innerHTML = "";
     $("#run-note").textContent = `Recorded on this site on ${run.date} with ${run.model} on a free key: ${run.requests} model requests in ${run.seconds} seconds. A test script clicked the approvals. Long waits are shortened here.`;
     $("#run").hidden = skipBtn.hidden = false;
+    $("#peek").hidden = true;
     skipBtn.onclick = () => { skip = true; };
     status("Replaying a recorded run. No model call is made now.");
     $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
@@ -218,8 +231,9 @@ function theme() {
 /** The honest mode label. */
 export function syncMode() {
   const on = hooks.aiOn();
-  $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "Starter mode: no key needed";
+  $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "No key needed";
   $("#ai-open").textContent = on ? "AI settings" : "Connect AI (optional)";
+  peek();
 }
 
 /** The key settings sit in a collapsed panel; the button opens it and "Done" closes it and returns focus. */
@@ -252,7 +266,7 @@ export function initFlow(h) {
   aiDialog();
   document.addEventListener("docent:render", () => {
     if (busy) return;
-    syncNodes(); renderResult();
+    syncNodes(); renderResult(); peek();
     const n = App.page.ex.state.works.length;
     if (hooks.aiOn() && n) status(`${n} work${n === 1 ? "" : "s"} on the wall. Undo is on the wall.`); // replaces "asks for your approval"
   });
@@ -265,6 +279,8 @@ export function initFlow(h) {
     $("#plan-input").value = b.dataset.prompt;
     runFlow(b.dataset.prompt);
   });
+  for (const type of ["pointerover", "focusin"]) $("#topics").addEventListener(type, (e) => { const b = e.target.closest("button[data-topic]"); if (b) peek(b); });
+  $("#peek").addEventListener("click", () => $(`#topics [data-topic="${$("#peek").dataset.topic}"]`).click());
   $(".net-legend").addEventListener("click", (e) => {
     const node = e.target.closest("button")?.closest("li").dataset.node;
     if (!node || busy) return;

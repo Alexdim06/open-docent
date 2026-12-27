@@ -447,3 +447,18 @@ body > dialog.walk3d button:hover:not(:disabled) { background: #f6ead8; color: #
   .topbar { gap: 8px; padding-left: 12px; padding-right: 12px; } .brand { font-size: 1.12rem; }
   .persona button { padding: 0 .65em; font-size: .88rem; } .topbar nav #theme-toggle { white-space: nowrap; padding: 0 .7em; margin: 0; font-size: .8rem; }
 }
+
+/* ---- Before the first plan: the works a topic will hang ---- */
+.peek { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); text-align: left; }
+.peek[hidden] { display: none; }
+.peek:hover:not(:disabled) { background: none; }
+.peek-row { display: flex; align-items: flex-end; gap: clamp(8px, 1.4vw, 20px); min-width: 0; height: 150px; }
+.peek-row img { flex: 0 1 auto; min-width: 0; max-width: 260px; max-height: 100%; width: auto; height: 100%; object-fit: cover; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); transition: transform var(--dur-3) var(--ease); }
+.peek:hover img { transform: translateY(-4px); }
+.peek-go { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.hero { padding-block: clamp(18px, 3.2vw, 44px); row-gap: 22px; }
+.hero h1 { font-size: clamp(2rem, 3.4vw, 3.05rem); }
+.plan-form { margin-top: 20px; } .mode-row #ai-open { padding-inline: 0; }
+@media (max-width: 900px) { .peek ~ *, .net { order: 1; } }
+@media (max-width: 640px) { .peek { grid-template-columns: 1fr; } .peek-row { height: 84px; gap: 6px; } .peek-row img { flex: 1 1 0; } }
+@media (prefers-reduced-motion: reduce) { .peek:hover img { transform: none; } }
