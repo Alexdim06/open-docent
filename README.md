@@ -1,7 +1,7 @@
 
 # Open Docent
 
-**Describe a lesson or a visit. Get a cross-museum exhibition and a printable class handout, built from three open museum collections, with no server and no cost to the host.**
+Made by one student. **Describe a lesson or a visit. Get a cross-museum exhibition and a printable class handout, built from three open museum collections, with no server and no cost to the host.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933)](package.json)
@@ -25,7 +25,7 @@ Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [
 
 **Every museum has its own gallery.** The first screen is a museum cut open. A plan asks the three museum sites live, without a key or an AI model; the answers re-hang each museum's gallery and the chosen works travel down to your lesson hall. Step into any of the four rooms.
 
-**Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions.
+**Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions. Take a work off the wall: it comes into your hands, turns all the way round to a label with the museum's record, comes closer, and goes under a magnifying glass. The keepers wear what guards at each museum wear in published photographs; the people themselves are invented.
 
 | The hall | One work at real size |
 |---|---|

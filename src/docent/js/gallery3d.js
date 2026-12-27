@@ -4,6 +4,8 @@
 import * as T from "three";
 import { realSize } from "./size.js";
 import { along, plan } from "./walk.js";
+import { createHold } from "./hold.js";
+import { LOOKS, person } from "./people.js";
 
 const HALL = { half: 3.6, height: 5.2, eye: 1.55, step: 3.3, lead: 5.5, tail: 5 };
 const TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
@@ -15,6 +17,7 @@ const PLACE = {
   cma: { wall: 0x2f6478, air: 0x0b161c, floor: "stone", tiles: ["#d3dedf", "#5f8391"], roof: "vault" },
   met: { wall: 0x675290, air: 0x130e1c, floor: "stone", tiles: ["#ddd3e0", "#84749a"], roof: "coved", columns: true },
 };
+const LENS = 2.6; // how much the magnifying glass enlarges
 const PAPER = new Set(["print", "drawing", "photograph"]);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -60,6 +63,12 @@ const pool = () => canvasTexture(256, 256, (g, S) => {
   g.fillStyle = r; g.fillRect(0, 0, S, S);
 });
 
+const blobTexture = () => canvasTexture(128, 128, (g, S) => {
+  const r = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  r.addColorStop(0, "rgba(0,0,0,.6)"); r.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = r; g.fillRect(0, 0, S, S);
+});
+
 const shade = () => canvasTexture(8, 64, (g, w, h) => {
   const r = g.createLinearGradient(0, 0, 0, h);
   r.addColorStop(0, "rgba(0,0,0,.55)"); r.addColorStop(1, "rgba(0,0,0,0)");
@@ -86,6 +95,35 @@ const label = (r) => canvasTexture(512, 256, (g, w, h) => {
   g.font = "32px Georgia, serif"; g.fillStyle = "#57493c";
   for (const l of wrap(g, [r.artist !== "Unknown" ? r.artist : "", r.date].filter(Boolean).join(", "), w - 80, 2)) { g.fillText(l, 40, y + 8); y += 36; }
 });
+
+/** The back of a framed work: stretcher and canvas, or a board for works on paper, with the museum's record on a label. The back is drawn, the record is real. */
+const backing = (r, w, h, isPaper) => {
+  const big = 1500 / Math.max(w, h), W = Math.round(w * big), H = Math.round(h * big);
+  return canvasTexture(W, H, (g) => {
+    const m = Math.min(W, H), bar = m * 0.11, wood = "#b98d5c";
+    g.fillStyle = isPaper ? "#c3a27a" : "#cbb692"; g.fillRect(0, 0, W, H);
+    if (isPaper) { g.fillStyle = "rgba(240,225,190,.5)"; g.fillRect(0, 0, W, bar * 0.6); g.fillRect(0, H - bar * 0.6, W, bar * 0.6); g.fillRect(0, 0, bar * 0.6, H); g.fillRect(W - bar * 0.6, 0, bar * 0.6, H); } else {
+      g.strokeStyle = "rgba(90,66,36,.16)"; g.lineWidth = 1;
+      for (let i = 0; i < Math.max(W, H); i += 5) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.moveTo(0, i); g.lineTo(W, i); g.stroke(); }
+      const plank = (x, y, pw, ph) => { g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = m * 0.03; g.fillStyle = wood; g.fillRect(x, y, pw, ph); g.shadowBlur = 0; g.strokeStyle = "rgba(80,48,20,.2)"; for (let i = 1; i < 9; i++) { g.beginPath(); if (pw > ph) { g.moveTo(x, y + ph * i / 9); g.bezierCurveTo(x + pw / 3, y + ph * (i + 0.6) / 9, x + pw * 2 / 3, y + ph * (i - 0.6) / 9, x + pw, y + ph * i / 9); } else { g.moveTo(x + pw * i / 9, y); g.bezierCurveTo(x + pw * (i + 0.6) / 9, y + ph / 3, x + pw * (i - 0.6) / 9, y + ph * 2 / 3, x + pw * i / 9, y + ph); } g.stroke(); } };
+      if (W > H * 1.3) plank(W / 2 - bar / 2, 0, bar, H); else plank(0, H / 2 - bar / 2, W, bar);
+      plank(0, 0, W, bar); plank(0, H - bar, W, bar); plank(0, 0, bar, H); plank(W - bar, 0, bar, H);
+    }
+    g.strokeStyle = "#6f6a62"; g.lineWidth = Math.max(3, m * 0.008); g.beginPath(); g.moveTo(bar / 2, H * 0.22); g.quadraticCurveTo(W / 2, H * 0.12, W - bar / 2, H * 0.22); g.stroke();
+    g.fillStyle = "#d8b25c"; for (const x of [bar / 2, W - bar / 2]) { g.beginPath(); g.arc(x, H * 0.22, m * 0.022, 0, 7); g.fill(); }
+    const lw = Math.min(W * 0.8, H * 1.1), lh = lw * 0.6, x = (W - lw) / 2, y = Math.min(H * 0.27, H - lh - bar * 0.4), f = lw / 100;
+    g.save(); g.translate(x + lw / 2, y + lh / 2); g.rotate(-0.012); g.translate(-lw / 2, -lh / 2);
+    g.shadowColor = "rgba(0,0,0,.4)"; g.shadowBlur = f * 2; g.fillStyle = "#f8f1e1"; g.fillRect(0, 0, lw, lh); g.shadowBlur = 0;
+    g.fillStyle = `#${TINT[r.node].toString(16)}`; g.fillRect(0, 0, lw, f * 2.4);
+    let ty = f * 10;
+    const put = (text, size, color, lines, weight = "") => { if (!text) return; g.font = `${weight} ${f * size}px Georgia, serif`; g.fillStyle = color; for (const l of wrap(g, text, lw - f * 12, lines)) { g.fillText(l, f * 6, ty); ty += f * size * 1.24; } };
+    put(MUSEUM[r.node], 3.6, "#7a5c3f", 1); ty += f * 1.6;
+    put(r.title, 5.8, "#1d1916", 2, "600"); put([r.artist !== "Unknown" ? r.artist : "", r.date].filter(Boolean).join(", "), 4.2, "#3c3129", 2); ty += f * 1.2;
+    put(r.medium, 3.5, "#3c3129", 2); put(String(r.dimensions || "").split(/[;\r\n]/)[0], 3.5, "#3c3129", 1); put(r.credit, 3.2, "#6b5a4a", 2);
+    g.font = `${f * 2.7}px Georgia, serif`; g.fillStyle = "#8a7761"; g.fillText(`${r.license}. The record is the museum's; this back is drawn.`, f * 6, lh - f * 3);
+    g.restore();
+  });
+};
 
 /** Four mitred bars around an opening of w x h. */
 function frame(w, h, bar, depth, mat) {
@@ -195,6 +233,7 @@ function buildHall(scene, records, title, textures, renderer, name) {
   const glow = new T.MeshBasicMaterial({ map: pool(), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false });
 
   const shadow = new T.MeshBasicMaterial({ map: shade(), transparent: true, depthWrite: false });
+  const pale = new T.MeshStandardMaterial({ color: new T.Color(place.wall).lerp(new T.Color(0xffffff), 0.13), roughness: 0.95 });
   const unseen = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const stops = records.map((r, i) => {
     const s = i % 2 ? 1 : -1, z = 2 - HALL.lead - i * HALL.step;
@@ -211,14 +250,22 @@ function buildHall(scene, records, title, textures, renderer, name) {
     const light = glow.clone(), face = tex ? new T.MeshBasicMaterial({ map: tex, fog: false, toneMapped: false }) : dark;
     const spot = add(new T.PlaneGeometry(Math.max(w + 2 * mat, 0.9) * 2.5, Math.max(h + 2 * mat, 1) * 2.3), light, 0, 0.1, 0.004, g);
     spot.renderOrder = 1;
-    if (mat) add(new T.PlaneGeometry(w + 2 * mat, h + 2 * mat), paper, 0, 0, 0.02, g);
-    add(new T.PlaneGeometry(w, h), face, 0, 0, 0.026, g);
-    g.add(frame(w + 2 * mat, h + 2 * mat, bar, depth, isPaper ? dark : gold));
+    // `art` is what the visitor can take down; the paler patch and the nail stay on the wall.
+    const art = new T.Group(), ow = w + 2 * (mat + bar), oh = h + 2 * (mat + bar);
+    art.name = `art${i}`; g.add(art);
+    add(new T.PlaneGeometry(ow - 0.03, oh - 0.03), pale, 0, 0, 0.003, g);
+    add(new T.SphereGeometry(0.013, 12, 10), gold, 0, oh * 0.3, 0.012, g);
+    if (mat) add(new T.PlaneGeometry(w + 2 * mat, h + 2 * mat), paper, 0, 0, 0.02, art);
+    add(new T.PlaneGeometry(w, h), face, 0, 0, 0.026, art);
+    art.add(frame(w + 2 * mat, h + 2 * mat, bar, depth, isPaper ? dark : gold));
+    // Varnish or glass: only its reflections are drawn, and only while the work is being turned.
+    const sheen = add(new T.PlaneGeometry(w + 2 * mat, h + 2 * mat), new T.MeshStandardMaterial({ color: 0, roughness: isPaper ? 0.08 : 0.26, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: 1.6 }), 0, 0, 0.03, art);
+    sheen.visible = false;
     const target = add(new T.PlaneGeometry(w + 2 * (mat + bar), h + 2 * (mat + bar)), unseen, 0, 0, 0.1, g);
     target.userData.stop = i;
     // Shadow under the frame, then the wall label beside it.
     const edge = w / 2 + mat + bar;
-    add(new T.PlaneGeometry(edge * 2 - 0.02, 0.16), shadow, 0, -(h / 2 + mat + bar + 0.08), 0.006, g).renderOrder = 2;
+    const under = add(new T.PlaneGeometry(edge * 2 - 0.02, 0.16), shadow, 0, -(h / 2 + mat + bar + 0.08), 0.006, g); under.renderOrder = 2;
     add(new T.PlaneGeometry(0.34, 0.17), new T.MeshBasicMaterial({ map: label(r), toneMapped: false }), edge + 0.32, 1.32 - cy, 0.012, g);
     const lamp = add(new T.CylinderGeometry(0.035, 0.05, 0.16, 20), dark, 0, 3.95 - cy - 0.1, 0.42, g);
     lamp.rotation.x = 0.5;
@@ -233,7 +280,30 @@ function buildHall(scene, records, title, textures, renderer, name) {
         box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
       }
     }
-    return { r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: w + 2 * (mat + bar), h: h + 2 * (mat + bar) };
+    let behind = null, glass = null, zoomed = null, R = 0;
+    return {
+      r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: ow, h: oh, g, art, sheen, shadow: under,
+      addBack() { if (!behind) { behind = add(new T.PlaneGeometry(ow - bar * 0.5, oh - bar * 0.5), new T.MeshStandardMaterial({ map: backing(r, ow, oh, isPaper), roughness: 0.9 }), 0, 0, -0.012, art); behind.rotation.y = Math.PI; behind.layers.set(1); } },
+      /** The magnifying glass: a disc that shows the same picture, larger, around the point it lies on. */
+      lens(on, radius) {
+        if (!tex) return;
+        if (on && !glass) {
+          glass = new T.Group(); art.add(glass); zoomed = tex.clone(); zoomed.needsUpdate = true;
+          add(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial({ map: zoomed, toneMapped: false, fog: false }), 0, 0, 0, glass);
+          add(new T.TorusGeometry(1.02, 0.055, 14, 72), gold, 0, 0, 0, glass);
+          const grip = add(new T.CylinderGeometry(0.075, 0.1, 1.1, 18), dark, 1.17, -1.17, 0, glass); grip.rotation.z = Math.PI / 4;
+          glass.traverse((o) => o.layers.set(1));
+        }
+        if (glass) { glass.visible = on; R = radius; glass.scale.setScalar(R); }
+      },
+      lookAt(x, y) {
+        if (!glass) return;
+        x = T.MathUtils.clamp(x, -w / 2, w / 2); y = T.MathUtils.clamp(y, -h / 2, h / 2);
+        glass.position.set(x, y, 0.12);
+        const rx = 2 * R / LENS / w, ry = 2 * R / LENS / h, at = (c, size, span) => T.MathUtils.clamp(c / size + 0.5 - span / 2, 0, Math.max(0, 1 - span));
+        zoomed.repeat.set(rx, ry); zoomed.offset.set(at(x, w, rx), at(y, h, ry));
+      },
+    };
   });
 
   // Bench along the wall, out of the walking line, and, at the end, three turned vessels in the museum tints under the title.
@@ -264,13 +334,18 @@ function buildHall(scene, records, title, textures, renderer, name) {
   key.position.set(0, 3.6, back + 3.4);
   scene.add(key);
 
+  // The keeper of this museum, or the docent in the lesson hall, by the door.
+  const host = person(LOOKS[name] || LOOKS.docent, 1.72, new T.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false }), 0.12);
+  host.position.set(half - 0.85, 0, -2.9); host.rotation.y = -0.55; twin.add(host);
+
   const mirror = twin.clone();
   mirror.scale.y = -1;
   scene.add(mirror);
   // Where a click on the floor will take the visitor.
   const ring = add(new T.RingGeometry(0.2, 0.26, 48), new T.MeshBasicMaterial({ color: 0xffe2b8, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }), 0, 0.012, 0);
   ring.rotation.x = -Math.PI / 2; ring.renderOrder = 3; ring.visible = false;
-  return { stops, back, floor, ring };
+  stops.forEach((s, i) => { s.twin = mirror.getObjectByName(`art${i}`); });
+  return { stops, back, floor, ring, host, hosts: [host.userData.head, mirror.getObjectByName("head")] };
 }
 
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
@@ -284,9 +359,12 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     <p class="w3-load" role="status">Hanging the works…</p>
     ${rooms.length ? `<nav class="w3-rooms" aria-label="Rooms">${rooms.map(([k, n]) => `<button type="button" data-k="${k}"${k === room ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>` : ""}
     <button type="button" class="w3-close">Leave the gallery</button>
-    <div class="w3-bar"><button type="button" class="w3-prev" aria-label="Previous work">←</button>
+    <div class="w3-foot"><div class="w3-tools" role="group" aria-label="This work">
+      <button type="button" class="w3-take">Take it off the wall</button>
+      <span class="w3-held" hidden><button type="button" class="w3-over">Turn over</button><button type="button" class="w3-lens" aria-pressed="false">Magnifier</button><button type="button" class="w3-out" aria-label="Zoom out">−</button><button type="button" class="w3-in" aria-label="Zoom in">+</button><button type="button" class="w3-hang">Hang back</button></span></div>
+      <div class="w3-bar"><button type="button" class="w3-prev" aria-label="Previous work">←</button>
       <div class="w3-cap" aria-live="polite"></div>
-      <button type="button" class="w3-next" aria-label="Next work">→</button></div>`;
+      <button type="button" class="w3-next" aria-label="Next work">→</button></div></div>`;
   document.body.append(dialog);
   dialog.showModal();
   const $ = (s) => dialog.querySelector(s), canvas = $("canvas");
@@ -313,13 +391,15 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   renderer.toneMappingExposure = 1.12;
   const textures = await Promise.all(records.map((r) => loadTexture(r.image)));
   if (!dialog.isConnected) return;
-  const { stops, back, floor, ring } = buildHall(scene, records, title, textures, renderer, room);
+  const { stops, back, floor, ring, host, hosts } = buildHall(scene, records, title, textures, renderer, room);
   $(".w3-load").remove();
 
   const camera = new T.PerspectiveCamera(50, 1, 0.05, 80);
   const still = reduced(), space = { x: HALL.half - 1, near: 1.4, far: back + 2.5 };
   // cam: where the visitor stands and looks. h turns (0 = down the hall, + = right), v tilts.
   let cam, at = -1, free = false, leg = null, drag = null, dirty = true, last = 0, steps = 0;
+  const hold = createHold({ scene, camera, renderer, still }), fingers = new Map(); // fingers on a held work
+  let tap = 0, spin = 0;
   const keys = new Set(), speed = { x: 0, z: 0 };
   const keep = (x, z) => ({ x: T.MathUtils.clamp(x, -space.x, space.x), z: T.MathUtils.clamp(z, space.far, space.near) });
   const view = (i) => {
@@ -333,13 +413,19 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     $(".w3-prev").disabled = at < 0;
     $(".w3-next").disabled = at === stops.length - 1 && !free;
     if (document.activeElement?.disabled || document.activeElement === document.body) $(at < 0 ? ".w3-next" : ".w3-prev").focus(); // keys keep working at both ends
-    const s = stops[at];
-    $(".w3-cap").innerHTML = s
+    const s = stops[at], held = hold.on, touch = matchMedia("(pointer: coarse)").matches;
+    $(".w3-take").hidden = !s || held; $(".w3-held").hidden = !held;
+    if (held) { $(".w3-lens").setAttribute("aria-pressed", hold.lens); $(".w3-lens").disabled = !s.face; $(".w3-out").disabled = hold.zoom <= 1; }
+    $(".w3-cap").innerHTML = held
+      ? `<strong>${esc(s.r.title)}</strong><span>${hold.lens ? "Move the glass over the picture." : hold.zoom > 1.15 ? "Drag to move the picture." : `Drag to turn it all the way round. ${touch ? "Pinch or double-tap" : "Scroll or double-click"} to come closer.`}</span><span><a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">Full-size picture at ${esc(MUSEUM[s.r.node])}</a></span>`
+      : s
       ? `<strong>${esc(s.r.title)}</strong><span>${esc([s.r.artist !== "Unknown" ? s.r.artist : "", s.r.date].filter(Boolean).join(", "))}</span><span>${s.real ? `Shown at real size, ${esc(s.real.text)}` : "Photograph, not to scale"} · <a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">${esc(MUSEUM[s.r.node])}</a></span>`
       : `<strong>${esc(title)}</strong><span>${stops.length} works. ${matchMedia("(pointer: coarse)").matches ? "Tap a work or the floor to walk there." : "Click a work or the floor to walk there, or use W A S D."} Drag to look around.</span>`;
   };
   const walk = (to) => { leg = plan(cam, to, still); last = 0; ring.visible = false; };
-  const go = (i) => { at = Math.max(-1, Math.min(stops.length - 1, i)); free = false; walk(view(at)); caption(); };
+  const take = () => { if (at < 0 || hold.on) return; if (free) go(at); keys.clear(); leg = null; cam = { ...view(at) }; hold.take(stops[at]); caption(); $(".w3-over").focus(); dirty = true; };
+  const hang = () => { if (!hold.on) return; hold.hang(); fingers.clear(); caption(); $(".w3-take").focus(); dirty = true; };
+  const go = (i) => { hold.hang(); at = Math.max(-1, Math.min(stops.length - 1, i)); free = false; walk(view(at)); caption(); };
   /** Strolling: the caption and the arrows follow the nearest work. */
   const near = () => {
     let best = -1, far = cam.z > stops[0].z + 2.2 ? 0 : Infinity;
@@ -353,6 +439,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     camera.fov = w < h ? 62 : 50;
     camera.updateProjectionMatrix();
     if (!free) { leg = null; cam = view(at); }
+    hold.fit();
     dirty = true;
   };
   observer = new ResizeObserver(size);
@@ -361,10 +448,21 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   caption();
   $(".w3-prev").addEventListener("click", () => go(at - 1));
   $(".w3-next").addEventListener("click", () => go(at + 1));
+  const act = (f) => () => { if (hold.on) { f(); caption(); dirty = true; } };
+  const HELD = { over: () => hold.over(), lens: () => hold.setLens(!hold.lens), in: () => hold.zoomTo(hold.zoom * 1.5), out: () => hold.zoomTo(hold.zoom / 1.5) };
+  for (const k in HELD) $(`.w3-${k}`).addEventListener("click", act(HELD[k]));
+  $(".w3-take").addEventListener("click", take);
+  $(".w3-hang").addEventListener("click", hang);
+  dialog.addEventListener("cancel", (e) => { if (hold.on) { e.preventDefault(); hang(); } }); // Escape hangs the work back first
 
   const MOVE = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] };
   dialog.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (hold.on) {
+      const turn = { ArrowRight: [0.26, 0], ArrowLeft: [-0.26, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] }[e.key], f = { "+": HELD.in, "=": HELD.in, "-": HELD.out, f: HELD.over, m: HELD.lens }[e.key];
+      if (turn) { e.preventDefault(); hold.turn(...turn); dirty = true; } else if (f) { e.preventDefault(); act(f)(); }
+      return;
+    }
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (d) { e.preventDefault(); go(at + d); } else if (MOVE[e.code]) { e.preventDefault(); keys.add(e.code); dirty = true; }
   });
@@ -377,8 +475,45 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     ray.setFromCamera(spot.set((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), camera);
     return ray.intersectObjects([floor, ...stops.map((s) => s.target)], false)[0];
   };
-  canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, h: cam.h, v: cam.v, moved: false }; canvas.setPointerCapture(e.pointerId); });
+  /** Where a finger is, in half screen heights from the middle. */
+  const spotOf = (e) => { const b = canvas.getBoundingClientRect(); return [((e.clientX - b.left) / b.width * 2 - 1) * camera.aspect, 1 - (e.clientY - b.top) / b.height * 2]; };
+  const middle = () => { const [a, b] = [...fingers.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, gap: Math.hypot(a[0] - b[0], a[1] - b[1]) }; };
+  /** Fingers on the held work: one turns it, or moves it when it is close; two pinch. Returns true when the event is used up. */
+  function handle(e, what) {
+    if (!hold.on) return false;
+    const p = spotOf(e), was = fingers.get(e.pointerId);
+    if (what === "down") {
+      canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, p); spin = 0;
+      if (fingers.size === 1) drag = { x: e.clientX, y: e.clientY, moved: false, t: e.timeStamp }; else if (drag) drag.moved = true;
+      if (hold.lens) hold.look(...p);
+    } else if (what === "move") {
+      canvas.style.cursor = hold.lens ? "none" : "";
+      if (hold.lens) { hold.look(...p); dirty = true; return true; }
+      if (!was) return true;
+      const before = fingers.size === 2 && middle(); fingers.set(e.pointerId, p);
+      if (before) { const m = middle(); hold.slide(m.x - before.x, m.y - before.y); hold.zoomTo(hold.zoom * m.gap / (before.gap || 1), m.x, m.y); caption(); } else {
+        if (!drag || (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6)) { fingers.set(e.pointerId, was); return true; }
+        drag.moved = true;
+        const dx = p[0] - was[0], dy = p[1] - was[1], ms = Math.max(1, e.timeStamp - drag.t); drag.t = e.timeStamp;
+        if (hold.zoom > 1.15) hold.slide(dx, dy); else { hold.turn(dx * 2.6, -dy * 1.7); spin = spin * 0.6 + dx * 2.6 / ms * 1000 * 0.4; }
+      }
+    } else {
+      fingers.delete(e.pointerId);
+      if (!fingers.size && drag) {
+        if (drag.moved) { if (hold.zoom <= 1.15 && !hold.lens) hold.release(e.timeStamp - drag.t < 60 ? spin : 0); } else if (what === "up" && !hold.lens) {
+          if (!hold.covers(...p)) { drag = null; hang(); return true; }
+          if (e.timeStamp - tap < 350) { hold.zoomTo(hold.zoom > 1.15 ? 1 : 2.6, ...p); tap = 0; caption(); } else tap = e.timeStamp;
+        }
+        drag = null;
+      }
+    }
+    dirty = true;
+    return true;
+  }
+  canvas.addEventListener("wheel", (e) => { if (!hold.on) return; e.preventDefault(); if (hold.lens) return; hold.zoomTo(hold.zoom * Math.exp(-T.MathUtils.clamp(e.deltaY, -120, 120) * (e.ctrlKey ? 0.012 : 0.0032)), ...spotOf(e)); caption(); dirty = true; }, { passive: false });
+  canvas.addEventListener("pointerdown", (e) => { if (handle(e, "down")) return; drag = { x: e.clientX, y: e.clientY, h: cam.h, v: cam.v, moved: false }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
+    if (handle(e, "move")) return;
     if (!drag) {
       const hit = e.pointerType === "mouse" && !leg && under(e), onFloor = hit && hit.object === floor;
       canvas.style.cursor = hit ? "pointer" : "";
@@ -395,16 +530,17 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     dirty = true;
   });
   canvas.addEventListener("pointerup", (e) => {
+    if (handle(e, "up")) return;
     const click = drag && !drag.moved;
     drag = null;
     const hit = click && under(e);
     if (!hit) return;
-    if (hit.object !== floor) return go(hit.object.userData.stop);
+    if (hit.object !== floor) { const i = hit.object.userData.stop; return i === at && !free && !leg ? take() : go(i); }
     const to = keep(hit.point.x, hit.point.z);
     free = true;
     walk({ ...to, y: HALL.eye, v: 0, h: Math.hypot(to.x - cam.x, to.z - cam.z) > 1 ? Math.atan2(to.x - cam.x, cam.z - to.z) : cam.h });
   });
-  canvas.addEventListener("pointercancel", () => { drag = null; });
+  canvas.addEventListener("pointercancel", (e) => { if (!handle(e, "cancel")) drag = null; });
   $(".w3-next").focus();
 
   const dir = new T.Vector3(), WHITE = new T.Color(1, 1, 1);
@@ -441,11 +577,14 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
       s.light.opacity = s.lit; s.face?.color.copy(WHITE).multiplyScalar(0.4 + 0.6 * s.lit);
       dirty = true;
     });
+    if (hold.step(dt)) dirty = true;
     if (!dirty) return; // nothing moved: no GPU work
     dirty = false;
     camera.position.set(cam.x, cam.y + (still ? 0 : Math.sin(steps * Math.PI * 2 / 0.75) * 0.013 * bob), cam.z);
     camera.lookAt(dir.set(Math.sin(cam.h) * Math.cos(cam.v), Math.sin(cam.v), -Math.cos(cam.h) * Math.cos(cam.v)).add(camera.position));
-    renderer.render(scene, camera);
+    const seen = T.MathUtils.clamp(Math.atan2(cam.x - host.position.x, cam.z - host.position.z) - host.rotation.y, -0.9, 0.9);
+    for (const head of hosts) head.rotation.y = seen; // the keeper looks at the visitor
+    hold.render();
   };
   if (start) go(stops.findIndex((s) => s.r.id === start));
   raf = requestAnimationFrame(tick);

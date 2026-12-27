@@ -2,6 +2,7 @@
 // upstairs; the lesson hall is below. Questions travel in the pneumatic post, chosen works come down and
 // leave an "on loan" card behind. It only draws: flow.js tells it what really happened. All of it is invented.
 import * as T from "three";
+import { LOOKS, kid, person } from "./people.js";
 
 export const ROOMS = ["aic", "cma", "met"];
 const TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
@@ -83,30 +84,6 @@ export function hangRows(aspects, width, height, rows) {
   return out;
 }
 
-/** A scale figure of the kind architects put in models, with legs that walk. */
-function figure(color, tall, blob) {
-  const g = new T.Group(), m = new T.MeshStandardMaterial({ color, roughness: 0.75 }), skin = new T.MeshStandardMaterial({ color: 0xf0d2b6, roughness: 0.8, emissive: 0xa0755a, emissiveIntensity: 0.6 });
-  const body = new T.Mesh(new T.LatheGeometry([[0, -0.36], [0.2, -0.36], [0.185, -0.1], [0.165, 0.1], [0.185, 0.24], [0.15, 0.33], [0.06, 0.38], [0, 0.39]].map(([x, y]) => new T.Vector2(x, y)), 24), m); body.position.y = 0.98; body.scale.z = 0.7;
-  const head = new T.Mesh(new T.SphereGeometry(0.155, 20, 16), skin); head.position.y = 1.5;
-  const hair = new T.Mesh(new T.SphereGeometry(0.168, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), new T.MeshStandardMaterial({ color: 0x3a2620, roughness: 0.9 })); hair.position.y = 1.515; hair.rotation.x = -0.25;
-  const eye = new T.MeshBasicMaterial({ color: 0x2a1a16 });
-  for (const s of [-1, 1]) { const e = new T.Mesh(new T.SphereGeometry(0.02, 8, 8), eye); e.position.set(s * 0.055, 0.0, 0.147); head.add(e); }
-  g.add(body, head, hair);
-  const limb = (x, y, len, r, mat) => { const p = new T.Group(); p.position.set(x, y, 0); const l = new T.Mesh(new T.CapsuleGeometry(r, len, 4, 10), mat); l.position.y = -len / 2; p.add(l); g.add(p); return p; };
-  const dark = new T.MeshStandardMaterial({ color: 0x2e2733, roughness: 0.8 });
-  const legs = [limb(-0.08, 0.72, 0.58, 0.068, dark), limb(0.08, 0.72, 0.58, 0.068, dark)], arms = [limb(-0.21, 1.2, 0.42, 0.05, m), limb(0.21, 1.2, 0.42, 0.05, m)];
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  const b = new T.Mesh(new T.PlaneGeometry(0.9, 0.6), blob); b.rotation.x = -Math.PI / 2; b.position.y = 0.012; g.add(b);
-  g.scale.setScalar(tall / 1.66);
-  g.userData.pose = (phase, amount) => {
-    const s = Math.sin(phase) * 0.55 * amount;
-    arms[0].rotation.z = -0.12; arms[1].rotation.z = 0.12;
-    legs[0].rotation.x = s; legs[1].rotation.x = -s; arms[0].rotation.x = -s * 0.8; arms[1].rotation.x = s * 0.8;
-    body.position.y = 0.98 + Math.abs(Math.cos(phase)) * 0.025 * amount; head.position.y = 1.5 + Math.abs(Math.cos(phase)) * 0.025 * amount;
-  };
-  return g;
-}
-
 /**
  * :param host: The element that receives the canvas and the room labels.
  * :param enter: Called with "aic" | "cma" | "met" | "hall" when the visitor steps into a room.
@@ -119,7 +96,7 @@ export function openBuilding(host, { enter }) {
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.domElement.setAttribute("aria-hidden", "true");
   host.prepend(renderer.domElement);
@@ -263,22 +240,21 @@ export function openBuilding(host, { enter }) {
     box(1.9, 0.84, 0.6, wood, x0 + 0.2, 0.42, -1.2, world); box(2.06, 0.06, 0.74, brass, x0 + 0.2, 0.87, -1.2, world);
     mesh(new T.PlaneGeometry(1.7, 0.53), new T.MeshBasicMaterial({ map: deskSign, transparent: true, toneMapped: false }), x0 + 0.2, 0.44, -0.89, world, false);
     box(0.34, 0.05, 0.26, new T.MeshStandardMaterial({ color: 0xfbf4e6 }), x0 + 0.72, 0.925, -1.18, world, false);
-    teller = figure(0xe8a08a, 1.86, blob); teller.position.set(x0 + 0.3, 0, -1.85); world.add(teller); teller.userData.pose(0, 0);
+    teller = person(LOOKS.docent, 1.86, blob, 0.3); teller.position.set(x0 + 0.3, 0, -1.85); world.add(teller); teller.userData.pose(0, 0);
     desk.set(x0 + 0.3, 2.25, -1.85);
 
     // Benches in the hall, a rope at each gallery's edge.
     for (const k of [-0.16, 0.2]) { box(1.9, 0.12, 0.5, new T.MeshStandardMaterial({ color: 0x7b3a31, roughness: 0.7 }), k * total, 0.46, -1.7, world); for (const s of [-0.75, 0.75]) box(0.08, 0.42, 0.4, wood, k * total + s, 0.21, -1.7, world); }
     people = [];
-    const coats = [0x4f7f8c, 0xd99a3c, 0xb5524a, 0x6f8f5a, 0x8b6bb0, 0xe0c06a, 0x4b6ea8];
     for (let i = 0; i < (wide ? 7 : 4); i++) {
-      const p = figure(coats[i], i ? 1.12 + (i * 37 % 20) / 100 : 1.7, blob);
+      const p = person(i ? kid(i - 1) : LOOKS.teacher, i ? 1.12 + (i * 37 % 20) / 100 : 1.7, blob, 0.3);
       p.visible = false; world.add(p);
       people.push({ g: p, home: -total / 2 - 1.5 - i * 0.75, x: 0, z: 0.55, deep: -0.75 - (i * 53 % 10) / 14, door: x0 + 1.5, edge: -total / 2 - 0.95, goal: 0, phase: i, speed: 1.9 + (i % 3) * 0.12, walking: 0, face: Math.PI });
     }
     // One keeper per museum: walks to the post when a question arrives, back when it is answered.
     keepers = {};
     ROOMS.forEach((k, i) => {
-      const g = figure(TINT[k], 1.74, blob), rest = xs[i] + W / 2 - (k === "met" ? (wide ? 1.55 : 0.95) : 0.75);
+      const g = person(LOOKS[k], 1.8, blob, 0.3), rest = xs[i] + W / 2 - (k === "met" ? (wide ? 1.55 : 0.95) : 0.75);
       world.add(g);
       const p = { g, y: y1, x: rest, rest, post: xs[i] - W / 2 + (k === "met" && wide ? 1.35 : 1.0), z: -1.15, deep: -1.15, door: Infinity, edge: -Infinity, goal: rest, phase: i * 2, speed: 2.6, walking: 0, face: 0, look: 0 };
       keepers[k] = p; people.push(p); stand(p); g.userData.pose(0, 0);
@@ -495,7 +471,7 @@ export function openBuilding(host, { enter }) {
       if (!p.g.visible) continue;
       const d = p.goal - p.x, go = Math.abs(d) > 0.03;
       p.walking += ((go ? 1 : 0) - p.walking) * (1 - Math.exp(-dt * 8));
-      if (go) { const v = p.speed * Math.min(1, Math.abs(d) / 0.7 + 0.15); p.x += Math.sign(d) * Math.min(Math.abs(d), v * dt); if (p.x > p.door) p.z += (p.deep - p.z) * (1 - Math.exp(-dt * 1.6)); p.phase += v * dt * 4.6; }
+      if (go) { const v = p.speed * Math.min(1, Math.abs(d) / 0.7 + 0.15); p.x += Math.sign(d) * Math.min(Math.abs(d), v * dt); if (p.x > p.door) p.z += (p.deep - p.z) * (1 - Math.exp(-dt * 1.6)); p.phase += v * dt * 5.6 * p.g.userData.pace; }
       const face = go ? Math.sign(d) * Math.PI / 2 : p.look ?? Math.PI;
       p.face += (face - p.face) * (1 - Math.exp(-dt * 6));
       if (go || p.walking > 0.01 || Math.abs(face - p.face) > 0.01) { stand(p); p.g.rotation.y = p.face; p.g.userData.pose(p.phase, p.walking); moved = dirty = true; }
