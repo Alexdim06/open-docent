@@ -30,7 +30,7 @@ const ACTIONS = [
       audience: { type: "string", maxLength: 120 },
       duration_min: { type: "integer", minimum: 5, maximum: 480 },
       title: { type: "string", maxLength: 120 },
-      picks: { type: "array", maxItems: 16, items: obj({ id: ID, note: { type: "string", maxLength: 200 }, museum: { type: "string", maxLength: 60 }, license: { type: "string", maxLength: 120 } }, ["id"]) },
+      picks: { type: "array", maxItems: 24, items: obj({ id: ID, note: { type: "string", maxLength: 200 }, museum: { type: "string", maxLength: 60 }, license: { type: "string", maxLength: 120 } }, ["id"]) },
     }, ["theme"]),
     execute: (a) => page.planExhibition(a),
   },
@@ -85,7 +85,7 @@ const ACTIONS = [
     name: "reorder_exhibition",
     description: "New order: every id on the wall exactly once (read get_exhibition first). Undoable.",
     effect: "write",
-    inputSchema: obj({ ids: { type: "array", items: ID, minItems: 1, maxItems: 16 } }, ["ids"]),
+    inputSchema: obj({ ids: { type: "array", items: ID, minItems: 1, maxItems: 24 } }, ["ids"]),
     execute: (a) => page.reorderExhibition(a),
   },
   {
@@ -97,7 +97,7 @@ const ACTIONS = [
     inputSchema: obj({
       level: { type: "string", enum: ["primary", "secondary", "adult"] },
       intro: { type: "string", maxLength: 900 },
-      works: { type: "array", maxItems: 16, items: obj({ id: ID, questions: { type: "array", maxItems: 3, items: { type: "string", maxLength: 220 } } }, ["id", "questions"]) },
+      works: { type: "array", maxItems: 24, items: obj({ id: ID, questions: { type: "array", maxItems: 3, items: { type: "string", maxLength: 220 } } }, ["id", "questions"]) },
     }, ["level"]),
     execute: (a, ctx) => {
       const s = ctx?.slyData || {};

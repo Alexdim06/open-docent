@@ -80,7 +80,7 @@ const MET_OPT = { retry403: true, base: 15000, tries: 4 };
 // AIC licenses its `description` text CC BY 4.0 (everything else CC0), so every aic record carries the attribution.
 export const AIC_DESC_CREDIT = 'Description: Art Institute of Chicago, CC BY 4.0';
 const aicCredit = (line) => [str(line) && `Art Institute of Chicago, ${line}`.replace(/\.+$/, ""), AIC_DESC_CREDIT].filter(Boolean).join('. ');
-const adapters = {
+export const adapters = {
   aic: {
     delay: 1100, // API limit is 60 req/min
     async search(q, limit) {

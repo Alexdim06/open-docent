@@ -38,3 +38,14 @@ test("six works for each ready theme from the live answers alone", { skip: !exis
   }
   console.log(`live wall = full wall for ${same} of ${total} works`);
 });
+
+test("a long lesson fills up from the live answers", { skip: !existsSync(data) }, async () => {
+  const all = JSON.parse(readFileSync(data, "utf8"));
+  const { find } = await import("./node-search.mjs");
+  for (const t of ["statues", "night", "water", "animals"]) {
+    const ids = new Set(["aic", "cma", "met"].flatMap((n) => questionsFor(t, 20).flatMap((q) => find(all.filter((r) => r.node === n), q).map((r) => r.id))));
+    const live = selectWorks(all.filter((r) => ids.has(r.id)), t, 20).picked;
+    assert.equal(live.length, 20, t);
+    if (t === "statues") assert.ok(live.filter((w) => all.find((r) => r.id === w.id).model).length >= 6);
+  }
+});

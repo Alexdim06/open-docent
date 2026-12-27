@@ -323,3 +323,13 @@ test("no-key topics a teacher types: the right works, no repeats, and an honest 
   assert.ok(notEnglish("Урок за водата за 12 годишни") && !notEnglish("water, вода") && !notEnglish("leçon") && !notEnglish("12"));
   assert.equal(parseRequest("Урок за водата за 12 годишни").theme, "");
 });
+
+test("statues: only sculptures, the ones with a 3D scan first, as many as the teacher wants", async () => {
+  const { selectWorks } = await import("../js/core.js");
+  const all = JSON.parse(readFileSync(new URL("../../data/out/all.json", import.meta.url))), by = new Map(all.map((r) => [r.id, r]));
+  const works = selectWorks(all, "statues", 20).picked.map((w) => by.get(w.id));
+  assert.equal(works.length, 20);
+  assert.ok(works.every((r) => r.model || r.classification === "sculpture"));
+  assert.ok(works.filter((r) => r.model).length >= 10);
+  assert.ok(selectWorks(all, "statues of animals", 6).picked.every((w) => by.get(w.id).model || by.get(w.id).classification === "sculpture"));
+});

@@ -8,7 +8,7 @@ export const NODES = {
   met: { short: "The Met", museum: "The Metropolitan Museum of Art", network: "met_collection" },
 };
 export const LEVELS = ["primary", "secondary", "adult"];
-export const MAX_WORKS = 16;
+export const MAX_WORKS = 24;
 const STOP = new Set("a an and the of in on for to with about art arts artwork artworks works work lesson class visit minute minutes min year years old olds yr kids students pupils plan make show me find some please my our".split(" "));
 
 /** Lowercase words of a text, without stop words. */
@@ -86,8 +86,9 @@ export const SYNONYMS = {
   clothing: "dress costume robe kimono", slavery: "slave captive", dance: "dancer dancing", colour: "color", family: "mother father child parents",
   industrial: "train railway factory steam", knight: "armor armour warrior",
   mythology: "god goddess hero zeus apollo athena venus dragon legend",
+  statue: "sculpture", sculpture: "statue",
 };
-const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot pendant brooch amulet lamp ring".split(" "));
+const UTENSIL = new Set("jar dropper pot vessel bottle cup pitcher bowl vase ewer jug flask container carafe goblet coupe cooler filter glass basin kettle teapot pendant brooch amulet lamp ring mortar bell".split(" "));
 const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
 const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
 const IRREGULAR = { women: "woman", men: "man", children: "child" };
@@ -107,9 +108,15 @@ export function expandTheme(theme) {
   return { terms, extra: [...extra], groups, eras };
 }
 
+/** "Statues for 12-year-olds": the word asks for a kind of work, not for a subject. A work with the museum's own 3D scan is one. */
+const isStatue = (r) => !!r.model || r.classification === "sculpture";
+export const asksStatue = (terms) => terms.some((t) => /^(statue|sculpture)$/.test(stem(t)));
+
 /** Score one record for a theme: exact words weigh most, related words less, flat works get a bonus, "water jar" a penalty. */
 export function themeScore(r, { terms, extra, groups = [], eras = [] }) {
   if (terms.length && eras.some((e) => !((r.year_start ?? r.year_end) < ERAS[e][1] && (r.year_end ?? r.year_start) > ERAS[e][0]))) return 0;
+  const statue = asksStatue(terms);
+  if (statue && !isStatue(r)) return 0;
   const title = words(r.title), tags = words([...(r.tags || []), r.culture].join(" ")), rest = words([r.classification, r.description, r.medium].join(" "));
   const has = (list, t) => list.some((w) => w === t || stem(w) === stem(t));
   let score = terms.length && terms.every((t) => ERAS[t]) ? 4 : 0; // "renaissance" alone: any work made in those years fits
@@ -118,13 +125,16 @@ export function themeScore(r, { terms, extra, groups = [], eras = [] }) {
   for (const e of extra) rel += (has(title, e) ? 2 : 0) + (has(tags, e) ? 1.5 : 0) + (has(rest, e) ? 0.5 : 0);
   score += Math.min(rel, 6);
   const asksObject = terms.some((t) => UTENSIL.has(t) || OBJECT.has(t));
-  if (!asksObject) {
+  // The ones to walk around come first; a bell or a mortar with figures on it comes last.
+  if (statue) score += r.model ? 9 : title.some((w) => UTENSIL.has(w)) ? 1 : 5;
+  else if (!asksObject) {
     // "water jar": the theme word only names a utensil, so the work does not depict it.
     if (terms.some((t) => title.some((w, i) => (w === t || stem(w) === stem(t)) && UTENSIL.has(stem(title[i + 1] || ""))))) score -= 6;
     // Theme word only in the title (no tag or description mention): a literal hit, probably not a depiction.
     if (terms.some((t) => has(title, t)) && !terms.some((t) => has(tags, t) || has(rest, t))) score -= 3;
     if (score > 0) score += FLAT.has(r.classification) ? 2 : OBJECT.has(r.classification) ? -1 : 0;
   }
+  if (!statue && r.model && score >= 4) score += 1.5; // between equals, the one that can be turned round
   // "portraits of women": a work that shows only one of the ideas ranks below works that show them all.
   if (score > 0 && groups.length > 1) score *= shows(r, groups) / groups.length;
   return score;
@@ -132,7 +142,7 @@ export function themeScore(r, { terms, extra, groups = [], eras = [] }) {
 
 /** How many of the theme's ideas a work shows. */
 function shows(r, groups) {
-  const all = words([r.title, ...(r.tags || []), r.culture, r.classification, r.description, r.medium].join(" ")).map(stem);
+  const all = words([r.model && "sculpture", r.title, ...(r.tags || []), r.culture, r.classification, r.description, r.medium].join(" ")).map(stem);
   return groups.filter((g) => g.some((t) => all.includes(stem(t)))).length;
 }
 

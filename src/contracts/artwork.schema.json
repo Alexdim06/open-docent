@@ -122,6 +122,10 @@
         "null"
       ],
       "description": "The museum's original classification term"
+    },
+    "model": {
+      "type": "string",
+      "description": "Site-relative path of the museum's own 3D scan, in metres (some sculptures only), e.g. models/cma-111811.glb"
     }
   }
 }

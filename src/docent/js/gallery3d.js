@@ -4,8 +4,10 @@
 import * as T from "three";
 import { realSize } from "./size.js";
 import { along, plan } from "./walk.js";
-import { createHold } from "./hold.js";
-import { LOOKS, person } from "./people.js";
+import { CLOSEST, createHold } from "./hold.js";
+import { loadPeople, person } from "./people.js";
+import { loadModel } from "./models.js";
+import { clone } from "three/addons/utils/SkeletonUtils.js";
 
 const HALL = { half: 3.6, height: 5.2, eye: 1.55, step: 3.3, lead: 5.5, tail: 5 };
 const TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
@@ -154,7 +156,7 @@ function studio(renderer) {
   return t;
 }
 
-function buildHall(scene, records, title, textures, renderer, name) {
+function buildHall(scene, records, title, textures, models, renderer, name) {
   const place = PLACE[name] || PLACE.hall;
   const n = records.length, len = HALL.lead + Math.max(n - 1, 1) * HALL.step + HALL.tail, { half, height } = HALL;
   const add = (geo, mat, x, y, z, parent = scene) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
@@ -235,8 +237,38 @@ function buildHall(scene, records, title, textures, renderer, name) {
   const shadow = new T.MeshBasicMaterial({ map: shade(), transparent: true, depthWrite: false });
   const pale = new T.MeshStandardMaterial({ color: new T.Color(place.wall).lerp(new T.Color(0xffffff), 0.13), roughness: 0.95 });
   const unseen = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const pilaster = (i, s, z) => { // on this wall, between this work and the next one on the same side
+    if (i + 1 >= n) return;
+    if (place.columns) {
+      add(new T.CylinderGeometry(0.16, 0.2, 3.7, 28), trim, s * (half - 0.24), 1.95, z - HALL.step, twin);
+      for (const y of [0.09, 3.86]) box(0.5, 0.18, 0.5, trim, s * (half - 0.25), y, z - HALL.step, twin);
+    } else if (place.roof !== "iron") {
+      box(0.1, 3.9, 0.42, trim, s * (half - 0.05), 1.95, z - HALL.step, twin);
+      box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
+    }
+  };
+  /** A sculpture on its plinth: the museum's own scan, in metres. The middle of a small one stands at eye height. */
+  const statue = (r, i, s, z) => {
+    const body = models[i].clone(), { x: w, y: h, z: d } = new T.Box3().setFromObject(body).getSize(new T.Vector3());
+    const foot = T.MathUtils.clamp(1.42 - h / 2, 0.14, 1.12), pw = Math.max(0.3, w + 0.14), pd = Math.max(0.3, d + 0.14), out = pd / 2 + 0.42;
+    const g = new T.Group(), art = new T.Group(), cy = foot + h / 2;
+    g.position.set(s * (half - out), cy, z); g.rotation.y = -s * Math.PI / 2; twin.add(g);
+    art.name = `art${i}`; g.add(art); body.position.y = -h / 2; art.add(body);
+    box(pw, foot - 0.05, pd, trim, 0, -h / 2 - foot / 2 - 0.025, 0, g); box(pw + 0.05, 0.05, pd + 0.05, trim, 0, -h / 2 - 0.025, 0, g); box(pw + 0.05, 0.07, pd + 0.05, trim, 0, 0.035 - cy, 0, g);
+    const under = add(new T.PlaneGeometry(w * 1.25, d * 1.4), blob, 0, 0.003 - h / 2, 0, g); under.rotation.x = -Math.PI / 2;
+    const ground = add(new T.PlaneGeometry(pw * 1.7, pd * 1.9), blob, 0, 0.012 - cy, 0, g); ground.rotation.x = -Math.PI / 2;
+    const light = glow.clone(), spot = add(new T.PlaneGeometry(2.4, 3), light, 0, 0.2, 0.02 - out, g); spot.renderOrder = 1;
+    const card = new T.MeshBasicMaterial({ map: label(r), toneMapped: false });
+    add(new T.PlaneGeometry(0.34, 0.17), card, pw / 2 + 0.36, 1.32 - cy, 0.03 - out, g);
+    const target = add(new T.PlaneGeometry(Math.max(w, 0.3) + 0.1, Math.max(h, 0.3) + 0.1), unseen, 0, 0, d / 2 + 0.02, g); target.userData.stop = i;
+    pilaster(i, s, z);
+    const cm = /[\d.]+(?:\s*[x×]\s*[\d.]+)*\s*cm/.exec(r.dimensions || "")?.[0];
+    return { r, real: cm && { text: cm }, stands: true, most: 2.4, s, z, cy, out, depth: d, target, light, lit: 1, w: Math.max(w, d), h, g, art, shadow: under };
+  };
+  const blob = new T.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false });
   const stops = records.map((r, i) => {
     const s = i % 2 ? 1 : -1, z = 2 - HALL.lead - i * HALL.step;
+    if (models[i]) return statue(r, i, s, z);
     const tex = textures[i], aspect = tex ? tex.image.width / tex.image.height : 0.8;
     const real = tex && realSize(r, aspect);
     let h = real ? real.h : Math.min(1.25, 1.5 / aspect), w = h * aspect;
@@ -271,24 +303,33 @@ function buildHall(scene, records, title, textures, renderer, name) {
     lamp.rotation.x = 0.5;
     const arm = add(new T.CylinderGeometry(0.008, 0.008, 0.42, 8), dark, 0, 3.95 - cy, 0.21, g);
     arm.rotation.x = Math.PI / 2;
-    if (i + 1 < n) { // Pilaster on this wall between this work and the next one on the same side.
-      if (place.columns) {
-        add(new T.CylinderGeometry(0.16, 0.2, 3.7, 28), trim, s * (half - 0.24), 1.95, z - HALL.step, twin);
-        for (const y of [0.09, 3.86]) box(0.5, 0.18, 0.5, trim, s * (half - 0.25), y, z - HALL.step, twin);
-      } else if (place.roof !== "iron") {
-        box(0.1, 3.9, 0.42, trim, s * (half - 0.05), 1.95, z - HALL.step, twin);
-        box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
-      }
-    }
-    let behind = null, glass = null, zoomed = null, R = 0;
+    pilaster(i, s, z);
+    let behind = null, glass = null, zoomed = null, R = 0, sharp = null, over = null;
     return {
       r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: ow, h: oh, g, art, sheen, shadow: under,
+      most: CLOSEST, fade: 1,
+      /** Stop at a work and its larger photograph comes up over the small one. */
+      async sharpen() {
+        if (!tex || sharp) return;
+        sharp = "asked";
+        const t = await loadTexture(`large/${r.id.replace(":", "-")}.jpg`);
+        if (sharp !== "asked") { t?.dispose(); return; }
+        if (!t || Math.abs(t.image.width / t.image.height / aspect - 1) > 0.03) { t?.dispose(); return; } // stays with the small one
+        sharp = t; this.most = T.MathUtils.clamp(CLOSEST * t.image.height / tex.image.height, CLOSEST, 9);
+        over = add(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, color: face.color, transparent: true, opacity: 0, fog: false, toneMapped: false }), 0, 0, 0.028, art);
+        over.layers.mask = art.children[0].layers.mask; this.fade = 0;
+        if (zoomed) { zoomed.dispose(); zoomed = glass.children[0].material.map = t.clone(); this.lookAt(glass.position.x, glass.position.y); }
+      },
+      /** One frame of the fade. */
+      clear(dt) { this.fade = Math.min(1, this.fade + dt / 0.55); if (over) { over.material.opacity = this.fade; over.material.color.copy(face.color); if (this.fade >= 1) { face.map = sharp; over.removeFromParent(); over.geometry.dispose(); over.material.dispose(); over = null; } } },
+      /** Give the memory back when the visitor has gone on. */
+      blur() { if (sharp?.isTexture) { over?.removeFromParent(); over = null; face.map = tex; sharp.dispose(); } sharp = null; this.fade = 1; this.most = CLOSEST; },
       addBack() { if (!behind) { behind = add(new T.PlaneGeometry(ow - bar * 0.5, oh - bar * 0.5), new T.MeshStandardMaterial({ map: backing(r, ow, oh, isPaper), roughness: 0.9 }), 0, 0, -0.012, art); behind.rotation.y = Math.PI; behind.layers.set(1); } },
       /** The magnifying glass: a disc that shows the same picture, larger, around the point it lies on. */
       lens(on, radius) {
         if (!tex) return;
         if (on && !glass) {
-          glass = new T.Group(); art.add(glass); zoomed = tex.clone(); zoomed.needsUpdate = true;
+          glass = new T.Group(); art.add(glass); zoomed = (sharp?.isTexture ? sharp : tex).clone(); zoomed.needsUpdate = true;
           add(new T.CircleGeometry(1, 64), new T.MeshBasicMaterial({ map: zoomed, toneMapped: false, fog: false }), 0, 0, 0, glass);
           add(new T.TorusGeometry(1.02, 0.055, 14, 72), gold, 0, 0, 0, glass);
           const grip = add(new T.CylinderGeometry(0.075, 0.1, 1.1, 18), dark, 1.17, -1.17, 0, glass); grip.rotation.z = Math.PI / 4;
@@ -335,17 +376,22 @@ function buildHall(scene, records, title, textures, renderer, name) {
   scene.add(key);
 
   // The keeper of this museum, or the docent in the lesson hall, by the door.
-  const host = person(LOOKS[name] || LOOKS.docent, 1.72, new T.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false }), 0.12);
+  const host = person(TINT[name] ? name : "docent", { aic: 1.7, cma: 1.68, met: 1.82 }[name] || 1.7, blob, 0.1);
   host.position.set(half - 0.85, 0, -2.9); host.rotation.y = -0.55; twin.add(host);
 
-  const mirror = twin.clone();
+  // The statue the visitor stands at gets a spotlight of its own: one lamp that moves, however many statues there are.
+  const beam = new T.SpotLight(0xffe6cc, 0, 7, 0.5, 0.7, 1.2); scene.add(beam, beam.target);
+  const mirror = clone(twin);
   mirror.scale.y = -1;
   scene.add(mirror);
   // Where a click on the floor will take the visitor.
   const ring = add(new T.RingGeometry(0.2, 0.26, 48), new T.MeshBasicMaterial({ color: 0xffe2b8, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }), 0, 0.012, 0);
   ring.rotation.x = -Math.PI / 2; ring.renderOrder = 3; ring.visible = false;
   stops.forEach((s, i) => { s.twin = mirror.getObjectByName(`art${i}`); });
-  return { stops, back, floor, ring, host, hosts: [host.userData.head, mirror.getObjectByName("head")] };
+  // The keeper's reflection copies every joint.
+  const joints = (o) => { const l = []; o.traverse((x) => x.isBone && l.push(x)); return l; }, own = joints(host), theirs = joints(mirror.children[twin.children.indexOf(host)]);
+  const reflect = () => own.forEach((b, i) => theirs[i].quaternion.copy(b.quaternion));
+  return { stops, back, floor, ring, host, beam, reflect };
 }
 
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
@@ -359,6 +405,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     <p class="w3-load" role="status">Hanging the works…</p>
     ${rooms.length ? `<nav class="w3-rooms" aria-label="Rooms">${rooms.map(([k, n]) => `<button type="button" data-k="${k}"${k === room ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>` : ""}
     <button type="button" class="w3-close">Leave the gallery</button>
+    <details class="w3-about" hidden></details>
     <div class="w3-foot"><div class="w3-tools" role="group" aria-label="This work">
       <button type="button" class="w3-take">Take it off the wall</button>
       <span class="w3-held" hidden><button type="button" class="w3-over">Turn over</button><button type="button" class="w3-lens" aria-pressed="false">Magnifier</button><button type="button" class="w3-out" aria-label="Zoom out">−</button><button type="button" class="w3-in" aria-label="Zoom in">+</button><button type="button" class="w3-hang">Hang back</button></span></div>
@@ -375,7 +422,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     cancelAnimationFrame(raf);
     observer?.disconnect();
     gone.abort();
-    scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose(); } });
+    scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ["map", "normalMap", "roughnessMap", "metalnessMap"]) m[k]?.dispose(); m.dispose(); } });
     scene.environment?.dispose();
     renderer?.dispose();
     dialog.remove();
@@ -389,9 +436,9 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
-  const textures = await Promise.all(records.map((r) => loadTexture(r.image)));
+  const [textures, models] = await Promise.all([Promise.all(records.map((r) => loadTexture(r.image))), Promise.all(records.map((r) => (r.model ? loadModel(r.model) : null))), loadPeople([PLACE[room] && room !== "hall" ? room : "docent"])]);
   if (!dialog.isConnected) return;
-  const { stops, back, floor, ring, host, hosts } = buildHall(scene, records, title, textures, renderer, room);
+  const { stops, back, floor, ring, host, beam, reflect } = buildHall(scene, records, title, textures, models, renderer, room);
   $(".w3-load").remove();
 
   const camera = new T.PerspectiveCamera(50, 1, 0.05, 80);
@@ -405,6 +452,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   const view = (i) => {
     if (i < 0) return { x: 0, y: HALL.eye + 0.1, z: camera.aspect < 0.8 ? 1.9 : 1.4, h: 0, v: 0.03 };
     const s = stops[i], tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+    if (s.stands) { const d = Math.max(s.h * 0.5 / tan * 1.7, s.w * 0.5 / (tan * camera.aspect) * 1.5, 0.6) + s.depth / 2; return { x: s.s * (HALL.half - s.out - d), y: Math.max(s.cy, 0.9) + 0.06, z: s.z, h: s.s * Math.PI / 2, v: -Math.atan(tan * 0.16) - 0.04 }; }
     const d = Math.min(Math.max(s.h * 0.5 / tan * 1.6, s.w * 0.5 / (tan * camera.aspect) * 1.25, 0.9), HALL.half * 2 - 0.5);
     return { x: s.s * (HALL.half - d), y: Math.max(s.cy, 0.9), z: s.z, h: s.s * Math.PI / 2, v: -Math.atan(tan * 0.16) }; // tilt: room for the caption
   };
@@ -414,13 +462,23 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     $(".w3-next").disabled = at === stops.length - 1 && !free;
     if (document.activeElement?.disabled || document.activeElement === document.body) $(at < 0 ? ".w3-next" : ".w3-prev").focus(); // keys keep working at both ends
     const s = stops[at], held = hold.on, touch = matchMedia("(pointer: coarse)").matches;
-    $(".w3-take").hidden = !s || held; $(".w3-held").hidden = !held;
+    $(".w3-take").hidden = !s || held; $(".w3-take").textContent = s?.stands ? "Pick it up" : "Take it off the wall"; $(".w3-hang").textContent = s?.stands ? "Put it back" : "Hang back"; $(".w3-over").textContent = s?.stands ? "Turn around" : "Turn over"; $(".w3-lens").hidden = !!s?.stands; about(s); $(".w3-held").hidden = !held;
     if (held) { $(".w3-lens").setAttribute("aria-pressed", hold.lens); $(".w3-lens").disabled = !s.face; $(".w3-out").disabled = hold.zoom <= 1; }
     $(".w3-cap").innerHTML = held
-      ? `<strong>${esc(s.r.title)}</strong><span>${hold.lens ? "Move the glass over the picture." : hold.zoom > 1.15 ? "Drag to move the picture." : `Drag to turn it all the way round. ${touch ? "Pinch or double-tap" : "Scroll or double-click"} to come closer.`}</span><span><a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">Full-size picture at ${esc(MUSEUM[s.r.node])}</a></span>`
+      ? `<strong>${esc(s.r.title)}</strong>${s.stands ? `<span>${s.real ? `Real size: ${esc(s.real.text)}` : ""}</span>` : ""}<span>${hold.lens ? "Move the glass over the picture." : hold.zoom > 1.15 ? (s.stands ? "Drag to look around it." : "Drag to move the picture.") : `Drag to turn it all the way round. ${touch ? "Pinch or double-tap" : "Scroll or double-click"} to come closer.`}</span><span><a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">Full-size picture at ${esc(MUSEUM[s.r.node])}</a></span>`
       : s
-      ? `<strong>${esc(s.r.title)}</strong><span>${esc([s.r.artist !== "Unknown" ? s.r.artist : "", s.r.date].filter(Boolean).join(", "))}</span><span>${s.real ? `Shown at real size, ${esc(s.real.text)}` : "Photograph, not to scale"} · <a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">${esc(MUSEUM[s.r.node])}</a></span>`
+      ? `<strong>${esc(s.r.title)}</strong><span>${esc([s.r.artist !== "Unknown" ? s.r.artist : "", s.r.date].filter(Boolean).join(", "))}</span><span>${s.real ? `${s.stands ? "The museum's 3D scan at" : "Shown at"} real size, ${esc(s.real.text)}` : s.stands ? "The museum's 3D scan" : "Photograph, not to scale"} · <a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">${esc(MUSEUM[s.r.node])}</a></span>`
       : `<strong>${esc(title)}</strong><span>${stops.length} works. ${matchMedia("(pointer: coarse)").matches ? "Tap a work or the floor to walk there." : "Click a work or the floor to walk there, or use W A S D."} Drag to look around.</span>`;
+  };
+  /** What the museum itself says about the work, beside it while it is in the hands. */
+  const about = (s) => {
+    const box = $(".w3-about"), on = !!s && hold.on;
+    if (on && box.hidden) {
+      const { r } = s, facts = [[r.artist !== "Unknown" && "Made by", r.artist], ["When", r.date], [r.culture && "Where", r.culture], [r.medium && "Made of", r.medium], [r.dimensions && "Size", (r.dimensions || "").split(/\s*\(/)[0]]].filter(([k]) => k);
+      box.innerHTML = `<summary>What is it?</summary><div>${r.description ? `<p>${esc(r.description)}</p>` : ""}<dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><small>${esc(r.description ? `Text: ${MUSEUM[r.node]}. ` : "")}${esc(r.credit || "")}</small></div>`;
+      box.open = dialog.clientWidth > 900;
+    }
+    box.hidden = !on;
   };
   const walk = (to) => { leg = plan(cam, to, still); last = 0; ring.visible = false; };
   const take = () => { if (at < 0 || hold.on) return; if (free) go(at); keys.clear(); leg = null; cam = { ...view(at) }; hold.take(stops[at]); caption(); $(".w3-over").focus(); dirty = true; };
@@ -495,12 +553,12 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
         if (!drag || (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6)) { fingers.set(e.pointerId, was); return true; }
         drag.moved = true;
         const dx = p[0] - was[0], dy = p[1] - was[1], ms = Math.max(1, e.timeStamp - drag.t); drag.t = e.timeStamp;
-        if (hold.zoom > 1.15) hold.slide(dx, dy); else { hold.turn(dx * 2.6, -dy * 1.7); spin = spin * 0.6 + dx * 2.6 / ms * 1000 * 0.4; }
+        if (hold.zoom > 1.15 && !stops[at].stands) hold.slide(dx, dy); else { hold.turn(dx * 2.6, -dy * 1.7); spin = spin * 0.6 + dx * 2.6 / ms * 1000 * 0.4; }
       }
     } else {
       fingers.delete(e.pointerId);
       if (!fingers.size && drag) {
-        if (drag.moved) { if (hold.zoom <= 1.15 && !hold.lens) hold.release(e.timeStamp - drag.t < 60 ? spin : 0); } else if (what === "up" && !hold.lens) {
+        if (drag.moved) { if ((hold.zoom <= 1.15 || stops[at]?.stands) && !hold.lens) hold.release(e.timeStamp - drag.t < 60 ? spin : 0); } else if (what === "up" && !hold.lens) {
           if (!hold.covers(...p)) { drag = null; hang(); return true; }
           if (e.timeStamp - tap < 350) { hold.zoomTo(hold.zoom > 1.15 ? 1 : 2.6, ...p); tap = 0; caption(); } else tap = e.timeStamp;
         }
@@ -543,7 +601,8 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   canvas.addEventListener("pointercancel", (e) => { if (!handle(e, "cancel")) drag = null; });
   $(".w3-next").focus();
 
-  const dir = new T.Vector3(), WHITE = new T.Color(1, 1, 1);
+  const dir = new T.Vector3(), WHITE = new T.Color(1, 1, 1), sharp = []; // the last works seen up close keep their large photographs
+  let clock = 0, gaze = 0;
   const tick = (now) => {
     raf = requestAnimationFrame(tick);
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
@@ -574,16 +633,29 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
       const want = free || at < 0 || i === at ? 1 : 0.5;
       if (Math.abs(want - s.lit) < 0.004) return;
       s.lit += (want - s.lit) * (still ? 1 : 1 - Math.exp(-dt * 2.6));
-      s.light.opacity = s.lit; s.face?.color.copy(WHITE).multiplyScalar(0.4 + 0.6 * s.lit);
+      s.light.opacity = s.lit * (s.stands ? 0.4 : 1); s.face?.color.copy(WHITE).multiplyScalar(0.4 + 0.6 * s.lit);
       dirty = true;
     });
+    const here = stops[at];
+    if (here?.sharpen && !leg && !v && sharp[0] !== here) {
+      if (sharp.includes(here)) sharp.splice(sharp.indexOf(here), 1);
+      sharp.unshift(here); here.sharpen(); if (sharp.length > 3) sharp.pop().blur();
+    }
+    for (const s of sharp) if (s.fade < 1) { s.clear(dt); dirty = true; }
+    const lamp = here?.stands ? 26 : 0;
+    if (Math.abs(lamp - beam.intensity) > 0.05) { beam.intensity += (lamp - beam.intensity) * (still ? 1 : 1 - Math.exp(-dt * 4)); dirty = true; }
+    if (here?.stands) { beam.position.set(cam.x - here.s * 0.5, 3.4, here.z + 1.3); beam.target.position.set(...(hold.on ? [cam.x + here.s, cam.y, here.z] : [here.g.position.x, here.cy, here.z])); }
     if (hold.step(dt)) dirty = true;
+    // The keeper breathes and follows a visitor who is near and can see them.
+    const dx = cam.x - host.position.x, dz = cam.z - host.position.z, close = Math.hypot(dx, dz) < 8 && (-dx * Math.sin(cam.h) + dz * Math.cos(cam.h)) > -0.5 && !hold.on;
+    if (close && (!still || dirty)) {
+      clock += dt; const want = T.MathUtils.clamp(Math.atan2(dx, dz) - host.rotation.y, -0.75, 0.75);
+      gaze += (want - gaze) * (still ? 1 : 1 - Math.exp(-dt * 3)); host.userData.look(gaze, still ? 0 : Math.sin(clock * 1.6)); reflect(); dirty = true;
+    }
     if (!dirty) return; // nothing moved: no GPU work
     dirty = false;
     camera.position.set(cam.x, cam.y + (still ? 0 : Math.sin(steps * Math.PI * 2 / 0.75) * 0.013 * bob), cam.z);
     camera.lookAt(dir.set(Math.sin(cam.h) * Math.cos(cam.v), Math.sin(cam.v), -Math.cos(cam.h) * Math.cos(cam.v)).add(camera.position));
-    const seen = T.MathUtils.clamp(Math.atan2(cam.x - host.position.x, cam.z - host.position.z) - host.rotation.y, -0.9, 0.9);
-    for (const head of hosts) head.rotation.y = seen; // the keeper looks at the visitor
     hold.render();
   };
   if (start) go(stops.findIndex((s) => s.r.id === start));

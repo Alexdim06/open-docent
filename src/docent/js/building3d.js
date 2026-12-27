@@ -2,7 +2,7 @@
 // upstairs; the lesson hall is below. Questions travel in the pneumatic post, chosen works come down and
 // leave an "on loan" card behind. It only draws: flow.js tells it what really happened. All of it is invented.
 import * as T from "three";
-import { LOOKS, kid, person } from "./people.js";
+import { KIDS, loadPeople, person } from "./people.js";
 
 export const ROOMS = ["aic", "cma", "met"];
 const TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
@@ -89,7 +89,8 @@ export function hangRows(aspects, width, height, rows) {
  * :param enter: Called with "aic" | "cma" | "met" | "hall" when the visitor steps into a room.
  * :return: The building's controls, or null when the browser cannot draw it.
  */
-export function openBuilding(host, { enter }) {
+export async function openBuilding(host, { enter }) {
+  await loadPeople([...ROOMS, "docent", "teacher", ...Array.from({ length: KIDS }, (_, i) => `kid${i}`)], true);
   let renderer;
   try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); } catch { return null; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -240,21 +241,21 @@ export function openBuilding(host, { enter }) {
     box(1.9, 0.84, 0.6, wood, x0 + 0.2, 0.42, -1.2, world); box(2.06, 0.06, 0.74, brass, x0 + 0.2, 0.87, -1.2, world);
     mesh(new T.PlaneGeometry(1.7, 0.53), new T.MeshBasicMaterial({ map: deskSign, transparent: true, toneMapped: false }), x0 + 0.2, 0.44, -0.89, world, false);
     box(0.34, 0.05, 0.26, new T.MeshStandardMaterial({ color: 0xfbf4e6 }), x0 + 0.72, 0.925, -1.18, world, false);
-    teller = person(LOOKS.docent, 1.86, blob, 0.3); teller.position.set(x0 + 0.3, 0, -1.85); world.add(teller); teller.userData.pose(0, 0);
+    teller = person("docent-s", 1.86, blob, 0.3); teller.position.set(x0 + 0.3, 0, -1.85); world.add(teller); teller.userData.pose(0, 0);
     desk.set(x0 + 0.3, 2.25, -1.85);
 
     // Benches in the hall, a rope at each gallery's edge.
     for (const k of [-0.16, 0.2]) { box(1.9, 0.12, 0.5, new T.MeshStandardMaterial({ color: 0x7b3a31, roughness: 0.7 }), k * total, 0.46, -1.7, world); for (const s of [-0.75, 0.75]) box(0.08, 0.42, 0.4, wood, k * total + s, 0.21, -1.7, world); }
     people = [];
     for (let i = 0; i < (wide ? 7 : 4); i++) {
-      const p = person(i ? kid(i - 1) : LOOKS.teacher, i ? 1.12 + (i * 37 % 20) / 100 : 1.7, blob, 0.3);
+      const p = person(i ? `kid${(i - 1) % KIDS}-s` : "teacher-s", i ? 1.2 + (i * 37 % 20) / 100 : 1.78, blob, 0.3);
       p.visible = false; world.add(p);
       people.push({ g: p, home: -total / 2 - 1.5 - i * 0.75, x: 0, z: 0.55, deep: -0.75 - (i * 53 % 10) / 14, door: x0 + 1.5, edge: -total / 2 - 0.95, goal: 0, phase: i, speed: 1.9 + (i % 3) * 0.12, walking: 0, face: Math.PI });
     }
     // One keeper per museum: walks to the post when a question arrives, back when it is answered.
     keepers = {};
     ROOMS.forEach((k, i) => {
-      const g = person(LOOKS[k], 1.8, blob, 0.3), rest = xs[i] + W / 2 - (k === "met" ? (wide ? 1.55 : 0.95) : 0.75);
+      const g = person(`${k}-s`, 1.8, blob, 0.3), rest = xs[i] + W / 2 - (k === "met" ? (wide ? 1.55 : 0.95) : 0.75);
       world.add(g);
       const p = { g, y: y1, x: rest, rest, post: xs[i] - W / 2 + (k === "met" && wide ? 1.35 : 1.0), z: -1.15, deep: -1.15, door: Infinity, edge: -Infinity, goal: rest, phase: i * 2, speed: 2.6, walking: 0, face: 0, look: 0 };
       keepers[k] = p; people.push(p); stand(p); g.userData.pose(0, 0);
@@ -334,7 +335,7 @@ export function openBuilding(host, { enter }) {
     const tex = await Promise.all(records.map((x) => texture(x.image)));
     if (token !== hall.token || !alive) return;
     hall.ghost.visible = !records.length;
-    const left = hangLeft(), spots = hangRows(tex.map((t) => t ? t.image.width / t.image.height : 0.8), hall.w - left - 0.8, 3, 1);
+    const left = hangLeft(), spots = hangRows(tex.map((t) => t ? t.image.width / t.image.height : 0.8), hall.w - left - 0.8, 3, records.length > (W > 6 ? 8 : 5) ? 2 : 1);
     const origin = new T.Vector3(hall.x, hall.y + hall.pic.position.y, hall.pic.position.z), old = new Map(hall.works.map((w) => [w.id, w]));
     const place0 = (rec) => { const r = rooms[rec.node], own = r.works.find((w) => w.id === rec.id); return { p: new T.Vector3(r.x + r.pic.position.x + (own?.s.x ?? 0), r.y + 2.34 + (own?.s.y ?? 0), -D + 0.1).sub(origin), h: own?.s.h ?? 0.9 }; };
     for (const w of hall.works) if (!records.some((r) => r.id === w.id)) { // back to its own museum

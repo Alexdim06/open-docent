@@ -356,6 +356,7 @@ body { background: var(--paper); }
 .plan-row textarea:focus-visible { outline: none; }
 .plan-row .big { animation: none; white-space: nowrap; min-height: 48px; padding: 0 1.4em; font-size: 1.05rem; }
 .chips button { min-height: 44px; font-size: .95rem; }
+.how-many { display: flex; align-items: center; gap: 12px; font-size: .95rem; min-height: 44px; } .how-many input { flex: 0 1 190px; min-width: 0; height: 44px; accent-color: #e08a72; } .how-many output { min-width: 1.6em; font: 600 1.15rem var(--serif); font-variant-numeric: tabular-nums; }
 .plan-note { font-size: 1rem; }
 .mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
 .mode-label { font-size: .9rem; padding: .35em .9em; }
@@ -493,3 +494,8 @@ body > dialog.walk3d .w3-tools .w3-take, body > dialog.walk3d .w3-lens[aria-pres
 .say { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; width: max-content; max-width: 178px; padding: .55em .8em; border-radius: 14px; background: #fff6e6; color: #2a1712; font: 600 .95rem/1.3 var(--serif); pointer-events: none; }
 .say::after { content: ""; position: absolute; left: 27px; top: 100%; border: 7px solid transparent; border-top-color: #fff6e6; border-bottom: 0; }
 @media (max-width: 760px) { .say { display: none; } .building { margin-bottom: 26px; } }
+.walk3d .w3-about { position: absolute; left: 20px; top: 88px; width: min(330px, calc(100% - 40px)); max-height: calc(100% - 300px); overflow: auto; padding: 4px 18px 10px; border-radius: 16px; background: rgba(20, 12, 9, .82); font-size: .95rem; line-height: 1.5; }
+.walk3d .w3-about summary { min-height: 44px; display: flex; align-items: center; font: 600 1.1rem var(--serif); cursor: pointer; }
+.walk3d .w3-about summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; } .walk3d .w3-about[open] summary::after { content: "−"; }
+.walk3d .w3-about p { margin: 0 0 12px; } .walk3d .w3-about dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 12px; } .walk3d .w3-about dt { color: #f3b49f; } .walk3d .w3-about dd { margin: 0; } .walk3d .w3-about small { font-size: .8rem; color: #d8c6b4; }
+@media (max-width: 640px) { .walk3d:has(.w3-about:not([hidden])) .w3-rooms { display: none; } .walk3d .w3-about { top: 76px; left: 12px; width: calc(100% - 24px); max-height: 38%; } }

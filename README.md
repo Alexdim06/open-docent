@@ -27,6 +27,8 @@ Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [
 
 **Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions. Take a work off the wall: it comes into your hands, turns all the way round to a label with the museum's record, comes closer, and goes under a magnifying glass. The keepers wear what guards at each museum wear in published photographs; the people themselves are invented.
 
+**Sculptures stand in the room.** 31 sculptures from the Cleveland Museum of Art are the museum's own 3D scans, on plinths, at real size: pick one up and turn it all the way round. Come close to a picture and its larger photograph loads, so the brushwork is there when you zoom in. "What is it?" shows what the museum itself says about the work. A lesson can hold from 3 to 24 works.
+
 | The hall | One work at real size |
 |---|---|
 | ![3D hall with the planned exhibition](docs/screenshots/07-walk-3d.png) | ![Monet's Water Lily Pond at 89.8 x 101 cm](docs/screenshots/08-walk-3d-work.png) |
@@ -70,7 +72,7 @@ A lesson wall is only useful if a teacher can trust every picture on it. So we m
 |---|---|
 | Are the works we hang still open access today, according to the museums' own APIs? | **90 of 90** |
 | Does the title match the museum's record? | **90 of 90** |
-| Does every work in the collection carry an open licence and link to its museum's own site? | **1004 of 1004** |
+| Does every work in the collection carry an open licence and link to its museum's own site? | **1027 of 1027** |
 | Do lesson requests on 16 different themes get works from all three museums? | **16 of 16** |
 | Did a class, teacher or school name leave the browser while planning and printing a handout? | **0 of 153 requests** |
 
@@ -98,7 +100,7 @@ Museums publish large open-access collections (CC0 and public domain), but a tea
 - Publish a read-only share link. The link carries the brief and the work ids in its URL hash. The browser asks before publishing, because it cannot be undone.
 - Works without an AI key: search, filters, a starter wall and the handout are all available by hand.
 - Three Collection Nodes (Chicago, Cleveland, The Met), each a complete open agentic website on its own origin, built with the reusable Collection Node Kit.
-- 1004 works in the bundled snapshot (340 + 324 + 340).
+- 1027 works in the bundled snapshot (340 + 347 + 340).
 
 ## Architecture
 
@@ -108,7 +110,7 @@ There is no backend. Everything is static files. The language model is called fr
 flowchart LR
   V([Visitor browser])
   subgraph Static["Static hosting, no server"]
-    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1004 works)"]
+    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1027 works)"]
     subgraph Nodes["Collection Node origins"]
       A["aic: Chicago node"]
       C["cma: Cleveland node"]
@@ -193,7 +195,7 @@ The three nodes in this project are built with exactly this command.
 Requires Node.js 22 or newer. Run `npm install` once: three.js and esbuild are used to build the 3D hall. The data snapshot is already in `src/data/out/`.
 
 ```shell
-npm run data     # validate the bundled snapshot (1004 records)
+npm run data     # validate the bundled snapshot (1027 records)
 npm run build    # build/aic, build/cma, build/met, then build/docent
 npm run serve    # Docent on http://localhost:8090, nodes on :8091, :8092, :8093
 npm test         # node self-tests for the 3 nodes + Docent unit tests
@@ -235,9 +237,9 @@ QA reports, written by a separate reviewing agent and not by outside people: see
 | Check | Result |
 |---|---|
 | Scripted and build checks | 100% pass |
-| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 324 / 340 records) |
+| Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 347 / 340 records) |
 | Docent unit tests (`node --test`) | 29/29 pass |
-| Data snapshot validation | OK (aic 340, cma 324, met 340, all 1004) |
+| Data snapshot validation | OK (aic 340, cma 347, met 340, all 1027) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
 | Stage 1 conformance, local, `--scripted-only` | 4/4 PASS (Docent 26 PASS, 1 WARN; nodes 25 PASS, 1 WARN each; the WARN is HTTP on localhost) |
@@ -263,7 +265,9 @@ Honest limits:
 | The Metropolitan Museum of Art | CC0 | Per-record license only (no separate image-license field; unverified) |
 
 - AIC descriptions are credited in each record: "Description: Art Institute of Chicago, CC BY 4.0". Wherever an AIC description is shown, the credit is shown.
-- Images are thumbnails (at most 600 px) of CC0 or public-domain works, each linked to the museum's own page.
+- Images are CC0 or public-domain works, each linked to the museum's own page: small pictures (at most 600 px) in the repository, larger ones (at most 1800 px) fetched by `node src/data/fetch_large.mjs` for the 3D rooms. Without the larger ones the site works with the small ones.
+- The 3D sculptures are scans published by the Cleveland Museum of Art under CC0, made lighter for the web by [`src/data/fetch_models.mjs`](src/data/fetch_models.mjs). The small pictures of 23 of them are made from the scans.
+- The people are [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars ([MIT](src/docent/people/LICENSE.txt)) in other clothes. None of them is a real person or a museum's real employee.
 - Unofficial. Not affiliated with or endorsed by any museum. No museum logos are used.
 - Details and API notes: [src/data/README.md](src/data/README.md).
 

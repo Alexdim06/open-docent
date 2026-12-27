@@ -3,6 +3,7 @@
 // --origins: JSON {aic, cma, met} with each Collection Node's origin (default: origins.json,
 // the local-dev origins). The partner URLs in the network and manifest are swapped for them.
 import { cp, mkdir, readFile, readdir, rm, writeFile, access } from "node:fs/promises";
+import { constants } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -25,7 +26,7 @@ for (const k of ["aic", "cma", "met", "docent"]) {
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(join(OUT, "data"), { recursive: true });
-for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "bridge", "links.json"]) {
+for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "bridge", "links.json", "people"]) {
   await cp(join(HERE, f), join(OUT, f), { recursive: true });
 }
 // The two 3D views and the three.js they share, loaded on demand; the page itself stays unbundled.
@@ -46,7 +47,9 @@ for (const r of records) {
   if (!/^(aic|cma|met):\S+$/.test(r.id) || !["CC0", "Public Domain"].includes(r.license) || !r.source_url) throw new Error(`bad record ${r.id}`);
 }
 await writeFile(join(OUT, "data/collection.json"), JSON.stringify(records));
-if (await exists(join(dataDir, "img"))) await cp(join(dataDir, "img"), join(OUT, "img"), { recursive: true });
+// Pictures, the larger photographs (fetch_large.mjs; not in git, the site works without them) and the museum's 3D scans.
+for (const d of ["img", "large", "models"]) if (await exists(join(dataDir, d))) await cp(join(dataDir, d), join(OUT, d), { recursive: true, mode: constants.COPYFILE_FICLONE });
+await cp(join(ROOT, "node_modules/three/examples/jsm/libs/draco/gltf"), join(OUT, "draco"), { recursive: true });
 
 // Web-optimised art (assets-src/, tracked): copied as-is. Missing files change nothing.
 const ART = join(HERE, "assets-src");

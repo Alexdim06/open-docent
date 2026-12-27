@@ -16,7 +16,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms));
 const STATE_TEXT = { idle: "idle", asking: "waiting for your approval", searching: "searching", none: "none chosen", left: "left out" };
 
 let hooks = { aiOn: () => false, sendAI: () => {} };
-let busy = false;
+let busy = false, chosen = false;   // chosen: the visitor set the number of works
+let again = 0;
 let building = null;               // the 3D museum; null until it is drawn, or for good without WebGL
 const gallery = { aic: [], cma: [], met: [] }; // what each museum's own gallery shows: its last answer
 const LIGHT = { idle: 0.34, asking: 0.55, searching: 0.62, done: 0.95, none: 0.3, left: 0.03 };
@@ -84,17 +85,13 @@ async function enter(key) {
 
 /** Every real question and answer, for the visitor who wants to check. */
 function logAnswer(node, a) {
-  const box = $("#asked"), said = a.args.query ? `“${a.args.query}”` : `years ${a.args.year_from} to ${a.args.year_to}`;
+  const box = $("#asked"), said = [a.args.classification, a.args.query && `“${a.args.query}”`, a.args.year_from != null && `years ${a.args.year_from} to ${a.args.year_to}`].filter(Boolean).join(", ");
   $("ol", box).insertAdjacentHTML("beforeend", `<li data-who="${node}"><span class="run-t">${Math.max(1, Math.round(a.ms))} ms</span> <strong>${NAME[node]}</strong> ${esc(said)}: ${a.total} found, ${a.ids.length} sent back${a.bad.length ? `, ${a.bad.length} refused because the open record says something else` : ""}</li>`);
 }
 
-/** Up to 5 works, spread across the museums (one each first), kept in route order. */
-function pick(works) {
-  const out = [], seen = new Set();
-  for (const w of works) { const n = w.id.split(":")[0]; if (!seen.has(n)) { seen.add(n); out.push(w); } }
-  for (const w of works) if (out.length < 5 && !out.includes(w)) out.push(w);
-  return out.slice(0, 5).sort((x, y) => works.indexOf(x) - works.indexOf(y));
-}
+/** The number on the slider, once the visitor has moved it. A number in the request itself comes first. */
+const wanted = (p) => p.count || (chosen ? Number($("#plan-count").value) : null);
+const showCount = (n) => { $("#plan-count").value = n; $("#plan-count-out").textContent = n; };
 
 /** FLIP: each new work flies from its museum node to its slot on the wall (transform and opacity only). */
 function fly(lis) {
@@ -118,7 +115,7 @@ function renderResult() {
   const s = App.page.ex.state, box = $("#flow-result");
   box.hidden = !s.works.length;
   if (!s.works.length) { shown.clear(); return; }
-  const ws = pick(s.works);
+  const ws = s.works;
   $("#flow-wall").innerHTML = ws.map((w) => {
     const r = App.page.record(w.id);
     const alt = `${r.title}, ${r.artist && r.artist !== "Unknown" ? `by ${r.artist}, ` : ""}${r.date}`;
@@ -154,34 +151,36 @@ export async function runFlow(text) {
     resetNodes();
     if (hooks.aiOn()) {
       status("Sent to the docent. Each museum node asks for your approval first; watch the nodes as you answer.");
-      hooks.sendAI(left().length ? `${text} (left out by the teacher, do not ask: ${left().map((n) => NAME[n]).join(", ")})` : text);
+      const n = wanted(parseRequest(text)), ask = chosen && n ? `${text}, ${n} works` : text;
+      hooks.sendAI(left().length ? `${ask} (left out by the teacher, do not ask: ${left().map((n) => NAME[n]).join(", ")})` : ask);
       return;
     }
     if (notEnglish(text)) { status("The museums' records are in English, so this page can only match English words. Try \"water\" or \"ancient Egypt\"."); return; }
     $("#flow-result").hidden = true;
     shown.clear();
-    const p = parseRequest(text), theme = p.theme || "art";
+    const p = parseRequest(text), theme = p.theme || "art", count = wantedWorks(wanted(p), p.duration_min);
+    showCount(count);
     const asked = ORDER.filter((n) => !left().includes(n));
     asked.forEach((n) => setNode(n, "searching"));
     stage(2, `Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museums`} about “${theme}”…`);
-    status(`Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museum sites at once`}. They get only search words such as ${questionsFor(theme).slice(0, 3).map((q) => q.query ? `“${q.query}”` : "the years").join(", ")}.`);
+    status(`Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museum sites at once`}. They get only search words such as ${questionsFor(theme).slice(0, 3).map((q) => (q.query ? `“${q.query}”` : `“${q.classification || "the years"}”`)).filter((q, i, l) => l.indexOf(q) === i).join(", ")}.`);
     if ($("#net").getBoundingClientRect().bottom > innerHeight + 40) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "end" });
     $("#asked ol").innerHTML = "";
     // The answers come in milliseconds; the post in the building shows each one at a pace the eye can follow.
     const queue = { aic: Promise.resolve(), cma: Promise.resolve(), met: Promise.resolve() }, trips = [], t0 = performance.now();
-    const replies = await askMuseums({ theme, nodes: asked, byId: App.page.ex.byId, tell: (n, e) => {
+    const replies = await askMuseums({ theme, count, nodes: asked, byId: App.page.ex.byId, tell: (n, e) => {
       if (e.type !== "answer") return;
       logAnswer(n, e);
       queue[n] = queue[n].then(() => sleep(building ? 150 : 0));
       if (building) trips.push(queue[n].then(() => building.post(n)).then(() => {
-        $(`.room-tag[data-room="${n}"] .rt`).textContent = `${e.args.query ? `“${e.args.query}”` : "years"}: ${e.total} found`;
+        $(`.room-tag[data-room="${n}"] .rt`).textContent = `${e.args.query ? `“${e.args.query}”` : e.args.classification || "years"}: ${e.total} found`;
         return building.post(n, true);
       }));
     } });
     const took = performance.now() - t0, silent = asked.filter((n) => !replies[n].ok);
     // A site that did not answer is replaced by this page's own copy of its records, and the page says so.
     const ids = new Set(asked.flatMap((n) => replies[n].ids)), pool = App.page.records.filter((r) => ids.has(r.id) || silent.includes(r.node));
-    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count: p.count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` }, pool);
+    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` }, pool);
     const questions = asked.reduce((sum, n) => sum + replies[n].asked, 0), refused = asked.reduce((sum, n) => sum + replies[n].bad.length, 0);
     $("#asked summary").textContent = `${questions} live questions to ${asked.length - silent.length} site${asked.length - silent.length === 1 ? "" : "s"} in ${(took / 1000).toFixed(1)} s, no AI model used. See each answer`;
     $("#asked").hidden = !questions;
@@ -193,7 +192,7 @@ export async function runFlow(text) {
     for (const n of asked) setNode(n, c[n] ? "done" : "none", c[n]);
     await syncBuilding();
     const n = App.page.ex.state.works.length, m = ORDER.filter((x) => c[x]).length;
-    const few = res.weak ? `These works match "${theme}" only in part; check them before class. ` : n < wantedWorks(p.count, p.duration_min) ? `Only ${n === 1 ? "one good match" : `${n} good matches`} for "${theme}" in this collection. ` : "";
+    const few = res.weak ? `These works match "${theme}" only in part; check them before class. ` : n < count ? `Only ${n === 1 ? "one good match" : `${n} good matches`} for "${theme}" in this collection. ` : "";
     const absent = silent.length ? ` ${silent.map((x) => NAME[x]).join(" and ")} did not answer, so this page's own copy of those records was used.` : "";
     status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "hangs" : "hang"} in your lesson hall, with a handout. ${refused ? `${refused} answer${refused === 1 ? "" : "s"} refused: the open record says something else.` : "Every answer agreed with the open record."}${absent}`);
     renderResult();
@@ -332,6 +331,12 @@ export function initFlow(h) {
     $("#plan-input").value = b.dataset.prompt;
     runFlow(b.dataset.prompt);
   });
+  // Another number: the same topic is planned again, once the hand rests.
+  $("#plan-count").addEventListener("input", () => {
+    chosen = true; showCount($("#plan-count").value); clearTimeout(again);
+    const replan = () => { if (busy) { again = setTimeout(replan, 300); return; } const text = $("#plan-input").value.trim(); if (text && App.page.ex.state.works.length && !hooks.aiOn()) runFlow(text); };
+    again = setTimeout(replan, 600);
+  });
   $(".net-legend").addEventListener("click", (e) => {
     const node = e.target.closest("button")?.closest("li").dataset.node;
     if (!node || busy) return;
@@ -345,12 +350,15 @@ export function initFlow(h) {
   renderResult();
   if (App.page.ex.state.works.length) status("Your last lesson still hangs here. Choose a topic to plan a new one.");
   // Before the first question every gallery shows the first paintings of its own collection.
-  for (const n of ORDER) gallery[n] = App.page.records.filter((r) => r.node === n && r.classification === "painting" && !teacherOnly(r)).slice(0, 8);
+  for (const n of ORDER) { // eight works each; every other one is a sculpture where the museum has 3D scans
+    const own = App.page.records.filter((r) => r.node === n && !teacherOnly(r)), solid = own.filter((r) => r.model).slice(0, 4), flat = own.filter((r) => r.classification === "painting").slice(0, 8 - solid.length);
+    gallery[n] = flat.flatMap((r, i) => (solid[i] ? [r, solid[i]] : [r]));
+  }
   const draw = async () => {
     try {
       const { openBuilding } = await import("./building3d.js");
       $("#building").hidden = false;
-      building = openBuilding($("#building"), { enter });
+      building = await openBuilding($("#building"), { enter });
     } catch (error) { console.error("The building could not load", error); }
     if (!building) { $("#building").hidden = true; return; }
     $("#net").classList.add("has-building");

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-19T16:01:47.510Z",
- "total": 1004,
- "image_bytes": 44617424,
+ "generated": "2026-12-27T19:12:08.763Z",
+ "total": 1027,
+ "image_bytes": 45040924,
  "per_node": {
   "aic": 340,
-  "cma": 324,
+  "cma": 347,
   "met": 340
  },
  "per_classification": {
@@ -12,7 +12,7 @@
   "metalwork": 57,
   "glass": 23,
   "ceramic": 99,
-  "sculpture": 105,
+  "sculpture": 128,
   "print": 185,
   "other": 44,
   "drawing": 103,
@@ -34,11 +34,12 @@
   },
   "portrait": {
    "aic": 24,
+   "cma": 4,
    "met": 22
   },
   "animals": {
    "aic": 39,
-   "cma": 22,
+   "cma": 32,
    "met": 26
   },
   "city": {
@@ -53,12 +54,12 @@
   },
   "music": {
    "aic": 22,
-   "cma": 22,
+   "cma": 23,
    "met": 23
   },
   "mythology": {
    "aic": 32,
-   "cma": 22,
+   "cma": 25,
    "met": 22
   },
   "everyday life": {
@@ -78,7 +79,7 @@
   },
   "women artists": {
    "aic": 31,
-   "cma": 24,
+   "cma": 25,
    "met": 22
   },
   "japan": {

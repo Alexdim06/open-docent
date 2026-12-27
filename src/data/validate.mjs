@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const REQ = ['id', 'node', 'title', 'artist', 'date', 'image', 'license', 'source_url'];
 const STR = ['id', 'title', 'artist', 'date', 'image', 'source_url'];
 const NSTR = ['culture', 'medium', 'classification', 'classification_raw', 'dimensions', 'description', 'image_full', 'credit'];
-const ALLOWED = new Set([...REQ, ...NSTR, 'year_start', 'year_end', 'tags']);
+const MODEL = (r) => `models/${r.node}-${String(r.id).split(':')[1]}.glb`;
+const ALLOWED = new Set([...REQ, ...NSTR, 'year_start', 'year_end', 'tags', 'model']);
 
 export function validateRecord(r) {
   const e = [];
@@ -24,6 +25,7 @@ export function validateRecord(r) {
   // snapshot rules beyond the schema
   if (typeof r.id === 'string' && !r.id.startsWith(`${r.node}:`)) e.push('id not <node>:<id>');
   if (r.image !== `img/${r.node}-${String(r.id).split(':')[1]}.jpg`) e.push('image path mismatch');
+  if ('model' in r && r.model !== MODEL(r)) e.push('model path mismatch');
   if (typeof r.description === 'string' && (r.description.length > 600 || /<[a-z/][^>]*>/i.test(r.description))) e.push('description too long or has HTML');
   if (typeof r.source_url === 'string' && !/^https:\/\//.test(r.source_url)) e.push('source_url not https');
   return e;
@@ -44,6 +46,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       seen.add(r.id);
       const s = await stat(join(OUT, r.image)).catch(() => null);
       if (!s) errors.push(`${f} ${r.id}: missing ${r.image}`);
+      if (r.model && !(await stat(join(OUT, r.model)).catch(() => null))) errors.push(`${f} ${r.id}: missing ${r.model}`);
     }
     console.log(`${f}: ${recs.length} records checked`);
   }

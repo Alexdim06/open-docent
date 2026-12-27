@@ -3,11 +3,11 @@
 import * as T from "three";
 
 const clamp = T.MathUtils.clamp, smooth = (t) => { const k = clamp(t, 0, 1); return k * k * k * (k * (6 * k - 15) + 10); };
-export const CLOSEST = 3.5; // the pictures on this site are 600 pixels wide: closer than this shows only blur
+export const CLOSEST = 3.5; // the small pictures are 600 pixels wide: closer than this shows only blur. A stop with a sharper picture says so in `most`.
 
 /** Zoom so that the point (px, py) stays under the finger. Lengths are in half screen heights; [a, b] is half the work. */
-export function zoomAt({ zoom, x, y }, want, px, py, [a, b]) {
-  const z = clamp(want, 1, CLOSEST), k = z / zoom;
+export function zoomAt({ zoom, x, y }, want, px, py, [a, b], most = CLOSEST) {
+  const z = clamp(want, 1, most), k = z / zoom;
   return { zoom: z, x: clamp(px - (px - x) * k, -a * (z - 1), a * (z - 1)), y: clamp(py - (py - y) * k, -b * (z - 1), b * (z - 1)) };
 }
 /** The nearest angle that shows the front (or, with `back`, either side) squarely. */
@@ -20,7 +20,7 @@ export function createHold({ scene, camera, renderer, still }) {
   scene.traverse((o) => { if (o.isLight) o.layers.enable(1); });
   let h = null; // the work off the wall: { s: stop, phase: "up" | "held" | "back" | "swing", t, from, now, goal, d, base, u, half }
 
-  const wallPose = (out) => ({ p: new T.Vector3(0, 0.05 * out, 0.1 * out), q: new T.Quaternion().setFromEuler(new T.Euler(0.13 * out, 0, 0)), k: 1 });
+  const wallPose = (out) => h.s.stands ? { p: new T.Vector3(0, 0.1 * out, 0.06 * out), q: new T.Quaternion(), k: 1 } : { p: new T.Vector3(0, 0.05 * out, 0.1 * out), q: new T.Quaternion().setFromEuler(new T.Euler(0.13 * out, 0, 0)), k: 1 };
   const read = (art) => ({ p: art.position.clone(), q: art.quaternion.clone(), k: art.scale.x });
   const mix = (a, b, t) => ({ p: a.p.clone().lerp(b.p, t), q: a.q.clone().slerp(b.q, t), k: a.k + (b.k - a.k) * t });
   const write = (art, { p, q, k }) => { art.position.copy(p); art.quaternion.copy(q); art.scale.setScalar(k); };
@@ -41,7 +41,7 @@ export function createHold({ scene, camera, renderer, still }) {
     return { p: room.worldToLocal(p), q: room.quaternion.clone().invert().multiply(q), k: h.base * zoom };
   }
   const layer = (n) => h.s.art.traverse((o) => o.layers.set(n));
-  function land() { write(h.s.art, wallPose(0)); layer(0); h.s.shadow.visible = h.s.twin.visible = true; h.s.sheen.visible = false; }
+  function land() { write(h.s.art, wallPose(0)); layer(0); h.s.shadow.visible = h.s.twin.visible = true; if (h.s.sheen) h.s.sheen.visible = false; }
 
   return {
     get on() { return !!h && (h.phase === "up" || h.phase === "held"); },
@@ -51,7 +51,7 @@ export function createHold({ scene, camera, renderer, still }) {
     take(stop) {
       if (h) land();
       h = { s: stop, phase: "up", t: still ? 1 : 0, now: { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0 }, goal: { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0 }, lens: false };
-      fit(); layer(1); stop.addBack(); stop.shadow.visible = stop.twin.visible = false; stop.sheen.visible = true;
+      fit(); stop.addBack?.(); layer(1); stop.shadow.visible = stop.twin.visible = false; if (stop.sheen) stop.sheen.visible = true;
     },
     hang() { if (!h || h.phase === "back" || h.phase === "swing") return; this.setLens(false); h.phase = "back"; h.t = still ? 1 : 0; h.from = read(h.s.art); },
     fit() { if (h) fit(); },
@@ -59,10 +59,10 @@ export function createHold({ scene, camera, renderer, still }) {
     /** Let go: it keeps turning a little, and stops squarely when it is almost square. */
     release(speed = 0) { const g = h.goal; g.yaw += clamp(speed, -9, 9) * 0.22; if (Math.abs(g.yaw - square(g.yaw)) < 0.2) { g.yaw = square(g.yaw); if (Math.abs(g.pitch) < 0.25) g.pitch = 0; } },
     over() { this.setLens(false); Object.assign(h.goal, { yaw: square(h.goal.yaw) + Math.PI, pitch: 0, zoom: 1, x: 0, y: 0 }); },
-    zoomTo(want, px = 0, py = h.shift) { Object.assign(h.goal, zoomAt(h.goal, want, px, py - h.shift, h.half)); },
-    slide(dx, dy) { const g = h.goal; Object.assign(g, zoomAt({ zoom: g.zoom, x: g.x + dx, y: g.y + dy }, g.zoom, 0, 0, h.half)); },
+    zoomTo(want, px = 0, py = h.shift) { Object.assign(h.goal, zoomAt(h.goal, want, px, py - h.shift, h.half, h.s.most)); },
+    slide(dx, dy) { const g = h.goal; Object.assign(g, zoomAt({ zoom: g.zoom, x: g.x + dx, y: g.y + dy }, g.zoom, 0, 0, h.half, h.s.most)); },
     setLens(on) {
-      if (!h || on === h.lens) return;
+      if (!h || on === h.lens || !h.s.lens) return;
       h.lens = on; h.s.lens(on, h.u / h.base * 0.3);
       if (on) { Object.assign(h.goal, { yaw: square(h.goal.yaw, false), pitch: 0, zoom: 1, x: 0, y: 0 }); this.look(0, h.shift); }
     },
@@ -92,7 +92,7 @@ export function createHold({ scene, camera, renderer, still }) {
         h.t = Math.min(1, h.t + dt / 1.05);
         write(art, mix(mix(h.from, wallPose(1), smooth(h.t / 0.78)), wallPose(0), smooth((h.t - 0.72) / 0.28)));
         veil.opacity = 0.66 * (1 - smooth(h.t));
-        if (h.t >= 1) { land(); h.phase = "swing"; h.t = still ? 9 : 0; }
+        if (h.t >= 1) { land(); if (h.s.stands) { h = null; return true; } h.phase = "swing"; h.t = still ? 9 : 0; }
       } else { // it settles on its nail
         h.t += dt;
         const a = 0.03 * Math.exp(-h.t * 3.4) * Math.sin(h.t * 9), top = h.s.h / 2;
@@ -100,7 +100,7 @@ export function createHold({ scene, camera, renderer, still }) {
         if (h.t > 1.5) { land(); h = null; }
         return true;
       }
-      h.s.sheen.material.opacity = Math.min(1, Math.abs(Math.sin(h.now.yaw)) * 2 + Math.abs(h.now.pitch)); // facing you, the colours stay exact
+      if (h.s.sheen) h.s.sheen.material.opacity = Math.min(1, Math.abs(Math.sin(h.now.yaw)) * 2 + Math.abs(h.now.pitch)); // facing you, the colours stay exact
       return moving;
     },
     render() {
