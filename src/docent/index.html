@@ -53,8 +53,12 @@
     <section class="hero" id="plan" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="hero-words">
-        <h1 id="hero-title">Three museums. One&nbsp;lesson. Thirty&nbsp;seconds.</h1>
-        <p class="lede">Every museum has its own search and its own reuse rules. Give a topic. Open Docent asks all three at once, checks every answer, and hangs a lesson you can walk through and print.</p>
+        <h1 id="hero-title">Plan an art lesson with three museums in thirty&nbsp;seconds.</h1>
+        <ol class="how" id="how">
+          <li aria-current="step">You choose a topic.</li>
+          <li>The docent asks three museum sites at once and checks every answer.</li>
+          <li>The best works hang in your lesson hall, with a handout to print.</li>
+        </ol>
         </div>
         <div class="hero-ask">
         <form id="plan-form" class="plan-form" aria-label="Plan an exhibition">
@@ -81,6 +85,7 @@
 
       <figure class="net" id="net">
         <div class="building" id="building" hidden>
+          <p class="say" id="say" aria-hidden="true">What is your lesson about?</p>
           <button type="button" class="room-tag" data-room="aic"><b>Chicago</b> <span class="rt"></span></button>
           <button type="button" class="room-tag" data-room="cma"><b>Cleveland</b> <span class="rt"></span></button>
           <button type="button" class="room-tag" data-room="met"><b>The Met</b> <span class="rt"></span></button>

@@ -32,12 +32,18 @@ function setNode(node, state, count = 0) {
   const btn = $("button", li);
   btn.textContent = state === "left" ? "Ask again" : "Leave out";
   btn.setAttribute("aria-label", `${btn.textContent}: ${NAME[node]}`);
-  $(`.room-tag[data-room="${node}"] .rt`).textContent = state === "done" ? `${works} on loan` : state === "idle" ? "step in" : STATE_TEXT[state];
+  $(`.room-tag[data-room="${node}"] .rt`).textContent = state === "done" ? `${works} on loan` : state === "idle" ? "look inside" : STATE_TEXT[state];
   building?.setLight(node, LIGHT[state]);
+  building?.keeper(node, state === "searching" || state === "asking");
 }
 const left = () => App.page.ex.state.left_out;
 const resetNodes = () => ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : "idle"));
 const status = (t) => { $("#flow-status").textContent = t; };
+/** Which of the three steps is happening now, and what the docent says about it. The status line says the same to screen readers. */
+function stage(n, words) {
+  $$("#how li").forEach((li, i) => { if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
+  $("#say").textContent = words;
+}
 
 function counts() {
   const c = { aic: 0, cma: 0, met: 0 };
@@ -59,9 +65,11 @@ async function syncBuilding(now = false) {
   if (!building) return;
   const works = recordsOf(App.page.ex.state.works.map((w) => w.id));
   await Promise.all(ORDER.map((n) => building.hang(n, fillGallery(n), { now })));
-  building.setLight("hall", works.length ? 0.95 : 0.3);
-  $('.room-tag[data-room="hall"] .rt').textContent = works.length ? "step in" : "empty: choose a topic";
+  building.setLight("hall", works.length ? 0.95 : 0.5);
+  $('.room-tag[data-room="hall"] .rt').textContent = works.length ? "walk through it" : "empty until you choose a topic";
+  if (!works.length) stage(1, "What is your lesson about?");
   await building.lend(works, { now });
+  if (works.length) stage(3, works.length === 1 ? "One work, checked." : `${works.length} works, all checked.`);
 }
 
 /** Step into a room: a museum's own gallery, or the hall with the lesson. */
@@ -155,6 +163,7 @@ export async function runFlow(text) {
     const p = parseRequest(text), theme = p.theme || "art";
     const asked = ORDER.filter((n) => !left().includes(n));
     asked.forEach((n) => setNode(n, "searching"));
+    stage(2, `Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museums`} about “${theme}”…`);
     status(`Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museum sites at once`}. They get only search words such as ${questionsFor(theme).slice(0, 3).map((q) => q.query ? `“${q.query}”` : "the years").join(", ")}.`);
     if ($("#net").getBoundingClientRect().bottom > innerHeight + 40) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "end" });
     $("#asked ol").innerHTML = "";
@@ -164,7 +173,10 @@ export async function runFlow(text) {
       if (e.type !== "answer") return;
       logAnswer(n, e);
       queue[n] = queue[n].then(() => sleep(building ? 150 : 0));
-      if (building) trips.push(queue[n].then(() => building.post(n)).then(() => building.post(n, true)));
+      if (building) trips.push(queue[n].then(() => building.post(n)).then(() => {
+        $(`.room-tag[data-room="${n}"] .rt`).textContent = `${e.args.query ? `“${e.args.query}”` : "years"}: ${e.total} found`;
+        return building.post(n, true);
+      }));
     } });
     const took = performance.now() - t0, silent = asked.filter((n) => !replies[n].ok);
     // A site that did not answer is replaced by this page's own copy of its records, and the page says so.
@@ -173,7 +185,7 @@ export async function runFlow(text) {
     const questions = asked.reduce((sum, n) => sum + replies[n].asked, 0), refused = asked.reduce((sum, n) => sum + replies[n].bad.length, 0);
     $("#asked summary").textContent = `${questions} live questions to ${asked.length - silent.length} site${asked.length - silent.length === 1 ? "" : "s"} in ${(took / 1000).toFixed(1)} s, no AI model used. See each answer`;
     $("#asked").hidden = !questions;
-    if (!res.ok) { asked.forEach((n) => setNode(n, "none")); status(res.reason.replace("in the bundled collection ", "at the three museums ")); return; }
+    if (!res.ok) { asked.forEach((n) => setNode(n, "none")); stage(1, "I found nothing for that. Try another topic."); status(res.reason.replace("in the bundled collection ", "at the three museums ")); return; }
     App.page.makeHandout({ level: p.level, quiet: true }); // the status line says it
     for (const n of asked) gallery[n] = replies[n].ok ? recordsOf(replies[n].ids).filter((r) => !teacherOnly(r)) : gallery[n];
     await Promise.all(trips);
@@ -331,6 +343,7 @@ export function initFlow(h) {
   });
   syncNodes();
   renderResult();
+  if (App.page.ex.state.works.length) status("Your last lesson still hangs here. Choose a topic to plan a new one.");
   // Before the first question every gallery shows the first paintings of its own collection.
   for (const n of ORDER) gallery[n] = App.page.records.filter((r) => r.node === n && r.classification === "painting" && !teacherOnly(r)).slice(0, 8);
   const draw = async () => {
