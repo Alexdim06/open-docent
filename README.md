@@ -315,4 +315,4 @@ Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.
 
 ## Author
 
-**Aleksandar Dimitrov** ([@Alexdim06](https://github.com/Alexdim06)). Licensed under [Apache-2.0](LICENSE), copyright 2026 Aleksandar Dimitrov.
+**Aleksandar Dimitrov** ([@Alexdim06](https://github.com/Alexdim06)), a university student who works alone. Licensed under [Apache-2.0](LICENSE), copyright 2026 Aleksandar Dimitrov.
