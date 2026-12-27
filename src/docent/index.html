@@ -52,8 +52,11 @@
   <main id="main">
     <section class="hero" id="plan" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <div class="hero-words">
         <h1 id="hero-title">Three museums. One&nbsp;lesson. Thirty&nbsp;seconds.</h1>
-        <p class="lede">Every museum has its own search and its own reuse rules. Give a topic. Open Docent looks in all three, checks every work, and gives you a wall and a handout to print.</p>
+        <p class="lede">Every museum has its own search and its own reuse rules. Give a topic. Open Docent asks all three at once, checks every answer, and hangs a lesson you can walk through and print.</p>
+        </div>
+        <div class="hero-ask">
         <form id="plan-form" class="plan-form" aria-label="Plan an exhibition">
           <div class="plan-row">
             <label for="plan-input" class="sr-only">Describe your lesson or visit</label>
@@ -74,8 +77,15 @@
           <button type="button" id="ai-open" class="ghost">Connect AI (optional)</button>
         </div>
       </div>
+      </div>
 
       <figure class="net" id="net">
+        <div class="building" id="building" hidden>
+          <button type="button" class="room-tag" data-room="aic"><b>Chicago</b> <span class="rt"></span></button>
+          <button type="button" class="room-tag" data-room="cma"><b>Cleveland</b> <span class="rt"></span></button>
+          <button type="button" class="room-tag" data-room="met"><b>The Met</b> <span class="rt"></span></button>
+          <button type="button" class="room-tag hall" data-room="hall"><b>Your lesson hall</b> <span class="rt"></span></button>
+        </div>
         <svg viewBox="0 0 640 320" role="img" aria-labelledby="net-title net-desc" focusable="false">
           <title id="net-title">Agent network</title>
           <desc id="net-desc">The Docent agent connected to the Chicago, Cleveland and Met collection nodes. Each node lights up when it has contributed works.</desc>
@@ -97,13 +107,9 @@
             <li data-node="cma"><span class="dot"></span>Cleveland <span class="st">idle</span> <button type="button" class="ghost small">Leave out</button></li>
             <li data-node="met"><span class="dot"></span>The Met <span class="st">idle</span> <button type="button" class="ghost small">Leave out</button></li>
           </ul>
+          <details id="asked" class="asked" hidden><summary></summary><ol class="run-log" tabindex="0" aria-label="Every question the museum sites answered"></ol></details>
         </figcaption>
       </figure>
-
-      <button type="button" id="peek" class="peek" hidden>
-        <span class="peek-row" aria-hidden="true"></span>
-        <span class="peek-go"></span>
-      </button>
 
       <section id="run" class="run" aria-labelledby="run-title" hidden>
         <div class="run-head"><h2 id="run-title">A recorded run, not live</h2><button type="button" id="run-skip" class="ghost small">Skip to the end</button></div>
@@ -136,7 +142,7 @@
           </div>
           <details id="ai-dialog" class="ai-dialog">
             <summary id="ai-title">Connect AI (optional)</summary>
-            <p>Your messages and this page's exhibition go to the AI provider you choose. Your class details never do. Without a key everything works locally.</p>
+            <p>Your messages and this page's exhibition go to the AI provider you choose. Your class details never do. Without a key no AI provider is contacted.</p>
             <div data-ns-slot="settings"></div>
             <button type="button" id="ai-close">Done</button>
           </details>
@@ -210,7 +216,7 @@
     <section id="about" class="panel about" aria-labelledby="about-heading">
       <h2 id="about-heading">About the data</h2>
       <p>Open Docent reads three <strong>unofficial</strong> Collection Nodes. Each one is a separate agent website holding a snapshot of a museum's open-access data: the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art. Only open access (CC0 / public domain) objects are included. The nodes are not run, reviewed or endorsed by the museums; every work links to its page on the museum's own website, which is the authority.</p>
-      <p>Without a key, everything here works from a bundled copy of the same data. With your own key (Otari, OpenRouter, Gemini, Groq or a local Ollama), the docent runs in your browser and asks each node only after you approve the card that names it.</p>
+      <p>Without a key, a plan asks the three museum sites live, in parallel, with search words only. The page checks every answer against its own copy of the open records, and uses that copy for a site that does not answer. No AI model takes part. The building on the first screen is invented; it is not a model of the real museums. With your own key (Otari, OpenRouter, Gemini, Groq or a local Ollama), the docent runs in your browser and asks each node only after you approve the card that names it.</p>
       <p>An agent can be wrong, so the page compares every work it proposes with the open record: the id, the museum and the licence. A work that does not match never reaches the wall. <button type="button" id="fool" class="ghost small">Try to fool it</button> sends three false claims through the same check. Undo brings your wall back.</p>
     </section>
   </main>

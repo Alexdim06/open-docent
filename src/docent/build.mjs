@@ -28,8 +28,8 @@ await mkdir(join(OUT, "data"), { recursive: true });
 for (const f of ["index.html", "styles.css", "favicon.svg", "site.js", "site-actions.js", "js", "bridge", "links.json"]) {
   await cp(join(HERE, f), join(OUT, f), { recursive: true });
 }
-// The 3D walk-through and three.js as one lazy file; the page itself stays unbundled.
-await bundle({ entryPoints: [join(HERE, "js/gallery3d.js")], outfile: join(OUT, "js/gallery3d.js"), allowOverwrite: true, bundle: true, minify: true, format: "esm", legalComments: "inline", logLevel: "warning" });
+// The two 3D views and the three.js they share, loaded on demand; the page itself stays unbundled.
+await bundle({ entryPoints: [join(HERE, "js/gallery3d.js"), join(HERE, "js/building3d.js")], outdir: join(OUT, "js"), splitting: true, chunkNames: "three-[hash]", allowOverwrite: true, bundle: true, minify: true, format: "esm", legalComments: "inline", logLevel: "warning" });
 // The skill's runtime, unchanged (Apache-2.0, LICENSE.txt included).
 await cp(join(SKILL, "runtime"), join(OUT, "runtime"), { recursive: true });
 

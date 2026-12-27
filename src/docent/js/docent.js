@@ -60,8 +60,8 @@ class DocentPage {
   removeFromExhibition({ id }) { return this.commit(this.ex.remove(id)); }
   reorderExhibition({ ids }) { return this.commit(this.ex.reorder(ids)); }
   setExhibitionBrief(brief) { return this.commit(this.ex.setBrief(brief)); }
-  planExhibition(args) {
-    const r = planExhibition(this.ex, this.records, args);
+  planExhibition(args, records = this.records) {
+    const r = planExhibition(this.ex, records, args);
     this.refused = r.refused || [];
     this.checks = r.checks || []; // for the page only: the agent gets `refused`
     if (!r.ok) this.renderRefused();
@@ -82,7 +82,7 @@ class DocentPage {
     const r = this.ex.leaveOut(this.records, museum, out);
     if (r.ok && h && !this.ex.state.handout && this.ex.state.works.length) {
       const works = this.ex.state.works.filter((w) => h.questions[w.id]).map((w) => ({ id: w.id, questions: h.questions[w.id] }));
-      this.makeHandout({ level: h.level, works }, this.handoutPrivate || undefined);
+      this.makeHandout({ level: h.level, works, quiet: true }, this.handoutPrivate || undefined);
       this.ex.history.pop();
     }
     return this.commit(r, { left_out: this.ex.state.left_out, added: this.ex.state.works.filter((w) => !before.has(w.id)).map((w) => w.id) });
@@ -93,7 +93,7 @@ class DocentPage {
    * Make the handout from the works on the wall. Questions the agent wrote are used as
    * given (max 3 per work); other works get the page's own looking prompts.
    */
-  makeHandout({ level, intro, works } = {}, priv = this.privateDetails()) {
+  makeHandout({ level, intro, works, quiet } = {}, priv = this.privateDetails()) {
     if (!LEVELS.includes(level)) return { ok: false, reason: `level must be one of ${LEVELS.join(", ")}.` };
     if (!this.ex.state.works.length) return { ok: false, reason: "The wall is empty. Add works before making a handout." };
     const onWall = new Set(this.ex.state.works.map((w) => w.id));
@@ -106,7 +106,7 @@ class DocentPage {
     const handout = { level, intro: String(intro || "").trim().slice(0, 900) || defaultIntro(this.ex.state.brief, level, this.ex.state.works.length, new Set(this.ex.state.works.map((w) => this.record(w.id).node)).size), questions, made_at: new Date().toISOString() };
     this.handoutPrivate = priv;
     const r = this.commit(this.ex.setHandout(handout), { level, works: this.ex.state.works.length });
-    if (r.ok) this.toast("Handout ready.", "#handout");
+    if (r.ok && !quiet) this.toast("Handout ready.", "#handout");
     return r;
   }
 
@@ -314,12 +314,12 @@ class DocentPage {
   }
 
   /** The 3D hall is fetched only when asked for. Returns false when it could not load. */
-  async openHall(btn, { brief, works } = this.ex.state, start) {
+  async openHall(btn, { brief, works } = this.ex.state, start, more = {}) {
     if (!works.length || btn.ariaBusy === "true") return true;
     btn.ariaBusy = "true";
     try {
       const { openGallery } = await import("./gallery3d.js");
-      await openGallery({ records: works.map((w) => this.record(w.id)), title: brief.title || "Untitled exhibition", start });
+      await openGallery({ records: works.map((w) => this.record(w.id)), title: brief.title || "Untitled exhibition", start, ...more });
       return true;
     } catch (error) {
       console.error("3D walk-through failed", error);

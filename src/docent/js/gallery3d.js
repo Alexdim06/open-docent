@@ -6,8 +6,15 @@ import { realSize } from "./size.js";
 import { along, plan } from "./walk.js";
 
 const HALL = { half: 3.6, height: 5.2, eye: 1.55, step: 3.3, lead: 5.5, tail: 5 };
-const WALL = 0x84473f, TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
+const TRIM = 0xe6d8c2, TINT = { aic: 0xf08a97, cma: 0x7fbbe0, met: 0xc3a5e6 };
 const MUSEUM = { aic: "Art Institute of Chicago", cma: "Cleveland Museum of Art", met: "The Metropolitan Museum of Art" };
+/** The lesson hall and the three museums' own galleries are different places. Invented, not copies of the real buildings. */
+const PLACE = {
+  hall: { wall: 0x84473f, air: 0x1c110e, floor: "wood", roof: "coved" },
+  aic: { wall: 0x8c3a48, air: 0x1d0f12, floor: "wood", roof: "iron" },
+  cma: { wall: 0x2f6478, air: 0x0b161c, floor: "stone", tiles: ["#d3dedf", "#5f8391"], roof: "vault" },
+  met: { wall: 0x675290, air: 0x130e1c, floor: "stone", tiles: ["#ddd3e0", "#84749a"], roof: "coved", columns: true },
+};
 const PAPER = new Set(["print", "drawing", "photograph"]);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -38,6 +45,12 @@ const parquet = () => canvasTexture(1024, 1024, (g, S) => {
     const x = (r * w + c * 2 * l) % S, y = r * w;
     plank(x, y, l, w); plank((x + 2 * l - w) % S, y, w, l); k++;
   }
+});
+
+const tiles = ([a, b]) => canvasTexture(512, 512, (g, S) => {
+  g.fillStyle = a; g.fillRect(0, 0, S, S); g.fillStyle = b; g.fillRect(0, 0, S / 2, S / 2); g.fillRect(S / 2, S / 2, S / 2, S / 2);
+  g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 1.5;
+  for (let i = 0; i < 26; i++) { const x = (i * 197) % S, y = (i * 311) % S; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + 25, x + 20, y + 70, x + 85, y + 95); g.stroke(); }
 });
 
 /** A soft pool of light: elliptical, warm, additive. */
@@ -103,17 +116,18 @@ function studio(renderer) {
   return t;
 }
 
-function buildHall(scene, records, title, textures, renderer) {
+function buildHall(scene, records, title, textures, renderer, name) {
+  const place = PLACE[name] || PLACE.hall;
   const n = records.length, len = HALL.lead + Math.max(n - 1, 1) * HALL.step + HALL.tail, { half, height } = HALL;
   const add = (geo, mat, x, y, z, parent = scene) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
   const box = (w, h, d, mat, x, y, z, parent) => add(new T.BoxGeometry(w, h, d), mat, x, y, z, parent);
   scene.environment = studio(renderer);
   scene.environmentIntensity = 0.42;
-  scene.fog = new T.Fog(0x1c110e, 12, len + 22);
-  scene.background = new T.Color(0x1c110e);
+  scene.fog = new T.Fog(place.air, 12, len + 22);
+  scene.background = new T.Color(place.air);
   scene.add(new T.HemisphereLight(0xfff0de, 0x6b4a38, 1.7));
 
-  const wall = new T.MeshStandardMaterial({ color: WALL, roughness: 0.92 });
+  const wall = new T.MeshStandardMaterial({ color: place.wall, roughness: 0.92, side: T.DoubleSide });
   const trim = new T.MeshStandardMaterial({ color: TRIM, roughness: 0.7 });
   const mid = -len / 2 + 2;
   // Everything in `twin` is drawn again upside down below a translucent floor: cheap, sharp reflections.
@@ -138,20 +152,40 @@ function buildHall(scene, records, title, textures, renderer) {
   for (const x of [-0.92, 0.92]) box(0.16, 2.98, 0.08, trim, x, 1.49, 1.96, twin);
   box(2, 0.18, 0.1, trim, 0, 3.02, 1.95, twin);
 
-  // Ceiling with a coved glass skylight.
-  const ceil = new T.MeshBasicMaterial({ color: 0x8c735e });
-  for (const s of [-1, 1]) { const c = add(new T.PlaneGeometry(half - 1.3, len), ceil, s * (half + 1.3) / 2, height, mid); c.rotation.x = Math.PI / 2; }
-  const sky = add(new T.PlaneGeometry(2.6, len), new T.MeshBasicMaterial({ color: 0xfff0dc, fog: false }), 0, height + 0.45, mid, twin);
-  sky.rotation.x = Math.PI / 2;
-  for (const s of [-1, 1]) box(0.08, 0.5, len, trim, s * 1.3, height + 0.2, mid, twin);
-  box(2.6, 0.55, 0.06, trim, 0, height + 0.2, back, twin);
-  for (let z = 1; z > back; z -= 1.1) box(2.6, 0.06, 0.06, trim, 0, height + 0.36, z, twin);
-  for (const x of [-0.43, 0.43]) box(0.04, 0.05, len, trim, x, height + 0.36, mid, twin);
+  const glass = new T.MeshBasicMaterial({ color: 0xfff0dc, fog: false, side: T.DoubleSide });
+  if (place.roof === "coved") {
+    // Ceiling with a coved glass skylight.
+    const ceil = new T.MeshBasicMaterial({ color: 0x8c735e });
+    for (const s of [-1, 1]) { const c = add(new T.PlaneGeometry(half - 1.3, len), ceil, s * (half + 1.3) / 2, height, mid); c.rotation.x = Math.PI / 2; }
+    const sky = add(new T.PlaneGeometry(2.6, len), new T.MeshBasicMaterial({ color: 0xfff0dc, fog: false }), 0, height + 0.45, mid, twin);
+    sky.rotation.x = Math.PI / 2;
+    for (const s of [-1, 1]) box(0.08, 0.5, len, trim, s * 1.3, height + 0.2, mid, twin);
+    box(2.6, 0.55, 0.06, trim, 0, height + 0.2, back, twin);
+    for (let z = 1; z > back; z -= 1.1) box(2.6, 0.06, 0.06, trim, 0, height + 0.36, z, twin);
+    for (const x of [-0.43, 0.43]) box(0.04, 0.05, len, trim, x, height + 0.36, mid, twin);
+  } else if (place.roof === "iron") { // a glass roof on iron arches
+    const iron = new T.MeshStandardMaterial({ color: 0x27303a, metalness: 0.5, roughness: 0.5 }), rise = 2.1, slope = Math.hypot(half, rise), a = Math.atan2(rise, half);
+    for (const s of [-1, 1]) {
+      const p = add(new T.PlaneGeometry(len, slope), glass, s * half / 2, height + rise / 2, mid, twin); p.rotation.set(0, Math.PI / 2, 0); p.rotateX(s > 0 ? -Math.PI / 2 + a : Math.PI / 2 - a);
+      for (let i = 1; i < 5; i++) box(0.05, 0.07, len, iron, s * half * i / 5, height + rise * (1 - i / 5) - 0.05, mid, twin);
+    }
+    box(0.1, 0.14, len, iron, 0, height + rise - 0.06, mid, twin);
+    for (let z = 2 - HALL.lead + HALL.step / 2; z > back; z -= HALL.step) {
+      const arch = add(new T.TorusGeometry(half - 0.05, 0.06, 8, 48, Math.PI), iron, 0, height - 0.15, z, twin); arch.scale.y = 0.56;
+      for (const s of [-1, 1]) { const r = box(slope, 0.08, 0.06, iron, s * half / 2, height + rise / 2 - 0.05, z, twin); r.rotation.z = -s * a; box(0.09, height, 0.16, iron, s * (half - 0.05), height / 2, z, twin); }
+    }
+    for (const z of [back, 2]) { const g = new T.Shape([new T.Vector2(-half, 0), new T.Vector2(half, 0), new T.Vector2(0, rise)]); add(new T.ShapeGeometry(g), wall, 0, height, z, twin); }
+  } else { // a barrel vault with a light slot at the top
+    const plaster = new T.MeshStandardMaterial({ color: 0xcfdcdb, roughness: 0.95, side: T.DoubleSide }), rise = 2.2 / half;
+    for (const [from, size, mat] of [[-Math.PI / 2, 1.32, plaster], [-0.25, 0.5, glass], [0.25, 1.32, plaster]]) { const v = add(new T.CylinderGeometry(half, half, len, 40, 1, true, from, size), mat, 0, height, mid, twin); v.rotation.x = -Math.PI / 2; v.scale.z = rise; }
+    for (let z = 2 - HALL.lead + HALL.step / 2; z > back; z -= HALL.step) { const rib = add(new T.TorusGeometry(half - 0.02, 0.1, 8, 56, Math.PI), trim, 0, height, z, twin); rib.scale.y = rise; }
+    for (const z of [back, 2]) { const c = add(new T.CircleGeometry(half, 48, 0, Math.PI), wall, 0, height, z, twin); c.scale.y = rise; }
+  }
 
-  const wood = parquet();
+  const wood = place.floor === "stone" ? tiles(place.tiles) : parquet();
   wood.wrapS = wood.wrapT = T.RepeatWrapping;
   wood.repeat.set(half * 2 / 2.4, len / 2.4);
-  wood.rotation = Math.PI / 4;
+  if (place.floor === "wood") wood.rotation = Math.PI / 4;
   const floor = add(new T.PlaneGeometry(half * 2, len), new T.MeshStandardMaterial({ map: wood, roughness: 0.55, transparent: true, opacity: 0.86 }), 0, 0, mid);
   floor.rotation.x = -Math.PI / 2;
 
@@ -191,8 +225,13 @@ function buildHall(scene, records, title, textures, renderer) {
     const arm = add(new T.CylinderGeometry(0.008, 0.008, 0.42, 8), dark, 0, 3.95 - cy, 0.21, g);
     arm.rotation.x = Math.PI / 2;
     if (i + 1 < n) { // Pilaster on this wall between this work and the next one on the same side.
-      box(0.1, 3.9, 0.42, trim, s * (half - 0.05), 1.95, z - HALL.step, twin);
-      box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
+      if (place.columns) {
+        add(new T.CylinderGeometry(0.16, 0.2, 3.7, 28), trim, s * (half - 0.24), 1.95, z - HALL.step, twin);
+        for (const y of [0.09, 3.86]) box(0.5, 0.18, 0.5, trim, s * (half - 0.25), y, z - HALL.step, twin);
+      } else if (place.roof !== "iron") {
+        box(0.1, 3.9, 0.42, trim, s * (half - 0.05), 1.95, z - HALL.step, twin);
+        box(0.15, 0.14, 0.52, trim, s * (half - 0.075), 3.85, z - HALL.step, twin);
+      }
     }
     return { r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: w + 2 * (mat + bar), h: h + 2 * (mat + bar) };
   });
@@ -207,7 +246,7 @@ function buildHall(scene, records, title, textures, renderer) {
   ["aic", "cma", "met"].forEach((k, i) => {
     const x = (i - 1) * 1.45, tall = i === 1 ? 0.95 : 0.72;
     box(0.56, tall, 0.56, trim, x, tall / 2, back + 1.3, twin);
-    const v = vase(TINT[k], i === 1 ? 0.95 : 0.78);
+    const v = vase(TINT[TINT[name] ? name : k], i === 1 ? 0.95 : 0.78);
     v.position.set(x, tall, back + 1.3);
     twin.add(v);
   });
@@ -236,13 +275,14 @@ function buildHall(scene, records, title, textures, renderer) {
 
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
 
-/** Open the walk-through. `records` are the works on the wall, in route order. */
-export async function openGallery({ records, title, start }) {
+/** Open the walk-through. `records` are the works on the wall, in route order. `room` names the place, `rooms` the doors to the others. */
+export async function openGallery({ records, title, start, room = "hall", rooms = [], onRoom }) {
   const dialog = document.createElement("dialog");
   dialog.className = "walk3d";
   dialog.setAttribute("aria-label", `${title}, 3D walk-through`);
   dialog.innerHTML = `<canvas aria-hidden="true"></canvas>
     <p class="w3-load" role="status">Hanging the works…</p>
+    ${rooms.length ? `<nav class="w3-rooms" aria-label="Rooms">${rooms.map(([k, n]) => `<button type="button" data-k="${k}"${k === room ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>` : ""}
     <button type="button" class="w3-close">Leave the gallery</button>
     <div class="w3-bar"><button type="button" class="w3-prev" aria-label="Previous work">←</button>
       <div class="w3-cap" aria-live="polite"></div>
@@ -263,6 +303,7 @@ export async function openGallery({ records, title, start }) {
     dialog.remove();
   });
   $(".w3-close").addEventListener("click", () => dialog.close());
+  $(".w3-rooms")?.addEventListener("click", (e) => { const k = e.target.closest("button")?.dataset.k; if (k && k !== room) { dialog.close(); onRoom(k); } });
   try { renderer = new T.WebGLRenderer({ canvas, antialias: true }); } catch {
     $(".w3-load").textContent = "This browser cannot show 3D. The wall and the handout have the same works.";
     return;
@@ -272,15 +313,15 @@ export async function openGallery({ records, title, start }) {
   renderer.toneMappingExposure = 1.12;
   const textures = await Promise.all(records.map((r) => loadTexture(r.image)));
   if (!dialog.isConnected) return;
-  const { stops, back, floor, ring } = buildHall(scene, records, title, textures, renderer);
+  const { stops, back, floor, ring } = buildHall(scene, records, title, textures, renderer, room);
   $(".w3-load").remove();
 
   const camera = new T.PerspectiveCamera(50, 1, 0.05, 80);
-  const still = reduced(), room = { x: HALL.half - 1, near: 1.4, far: back + 2.5 };
+  const still = reduced(), space = { x: HALL.half - 1, near: 1.4, far: back + 2.5 };
   // cam: where the visitor stands and looks. h turns (0 = down the hall, + = right), v tilts.
   let cam, at = -1, free = false, leg = null, drag = null, dirty = true, last = 0, steps = 0;
   const keys = new Set(), speed = { x: 0, z: 0 };
-  const keep = (x, z) => ({ x: T.MathUtils.clamp(x, -room.x, room.x), z: T.MathUtils.clamp(z, room.far, room.near) });
+  const keep = (x, z) => ({ x: T.MathUtils.clamp(x, -space.x, space.x), z: T.MathUtils.clamp(z, space.far, space.near) });
   const view = (i) => {
     if (i < 0) return { x: 0, y: HALL.eye + 0.1, z: camera.aspect < 0.8 ? 1.9 : 1.4, h: 0, v: 0.03 };
     const s = stops[i], tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2));

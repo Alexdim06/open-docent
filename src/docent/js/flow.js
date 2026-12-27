@@ -1,9 +1,10 @@
 // The landing flow: topic -> agent network -> wall -> handout preview, plus the theme toggle and
 // optional art assets. The network shows real state: the nodes light up from the works that are
-// actually on the wall (local plan result, or the docent's plan) and from the runtime's own
+// actually on the wall (the sites' live answers, or the docent's plan) and from the runtime's own
 // consent cards when the AI path is on. Only the pacing between steps is presentational.
 import { App } from "./docent.js";
-import { NODES, parseRequest, notEnglish, wantedWorks, selectWorks } from "./core.js";
+import { NODES, parseRequest, notEnglish, wantedWorks, teacherOnly } from "./core.js";
+import { askMuseums, questionsFor } from "./live.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,11 +13,13 @@ const ORDER = ["aic", "cma", "met"];
 const NAME = { aic: "Chicago", cma: "Cleveland", met: "The Met" };
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, reduced() ? 0 : ms));
-const STATE_TEXT = { idle: "idle", asking: "waiting for your approval", searching: "searching", none: "nothing matched", left: "left out" };
+const STATE_TEXT = { idle: "idle", asking: "waiting for your approval", searching: "searching", none: "none chosen", left: "left out" };
 
 let hooks = { aiOn: () => false, sendAI: () => {} };
 let busy = false;
-let topic = "water";
+let building = null;               // the 3D museum; null until it is drawn, or for good without WebGL
+const gallery = { aic: [], cma: [], met: [] }; // what each museum's own gallery shows: its last answer
+const LIGHT = { idle: 0.34, asking: 0.55, searching: 0.62, done: 0.95, none: 0.3, left: 0.03 };
 
 function setNode(node, state, count = 0) {
   for (const el of $$(`.node[data-node="${node}"], .edge[data-node="${node}"], .glyph[data-node="${node}"]`, $("#net"))) el.dataset.state = state;
@@ -29,6 +32,8 @@ function setNode(node, state, count = 0) {
   const btn = $("button", li);
   btn.textContent = state === "left" ? "Ask again" : "Leave out";
   btn.setAttribute("aria-label", `${btn.textContent}: ${NAME[node]}`);
+  $(`.room-tag[data-room="${node}"] .rt`).textContent = state === "done" ? `${works} on loan` : state === "idle" ? "step in" : STATE_TEXT[state];
+  building?.setLight(node, LIGHT[state]);
 }
 const left = () => App.page.ex.state.left_out;
 const resetNodes = () => ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : "idle"));
@@ -41,6 +46,39 @@ function counts() {
 }
 
 const shown = new Set();
+const recordsOf = (ids) => ids.map((id) => App.page.record(id));
+
+/** A museum's own gallery: what the lesson took first, then the rest of its answer. */
+function fillGallery(node, answer = gallery[node]) {
+  const lent = App.page.ex.state.works.filter((w) => w.id.startsWith(`${node}:`)).map((w) => App.page.record(w.id));
+  gallery[node] = [...new Set([...lent, ...answer])].slice(0, 8);
+  return gallery[node];
+}
+/** Draw the building from the page's real state. */
+async function syncBuilding(now = false) {
+  if (!building) return;
+  const works = recordsOf(App.page.ex.state.works.map((w) => w.id));
+  await Promise.all(ORDER.map((n) => building.hang(n, fillGallery(n), { now })));
+  building.setLight("hall", works.length ? 0.95 : 0.3);
+  $('.room-tag[data-room="hall"] .rt').textContent = works.length ? "step in" : "empty: choose a topic";
+  await building.lend(works, { now });
+}
+
+/** Step into a room: a museum's own gallery, or the hall with the lesson. */
+async function enter(key) {
+  const rooms = [["hall", "Your lesson"], ...ORDER.map((n) => [n, NAME[n]])].filter(([k]) => k !== "hall" || App.page.ex.state.works.length);
+  const nav = { rooms, room: key, onRoom: enter }, tag = $(`.room-tag[data-room="${key}"]`);
+  if (key === "hall" && !App.page.ex.state.works.length) { status("The lesson hall is empty. Choose a topic and the three museums will lend it works."); return; }
+  const ok = key === "hall" ? await App.page.openHall(tag, App.page.ex.state, undefined, nav)
+    : await App.page.openHall(tag, { brief: { title: NAME[key] }, works: gallery[key] }, undefined, nav);
+  if (!ok) status("The 3D hall could not load. The wall below has the same works.");
+}
+
+/** Every real question and answer, for the visitor who wants to check. */
+function logAnswer(node, a) {
+  const box = $("#asked"), said = a.args.query ? `“${a.args.query}”` : `years ${a.args.year_from} to ${a.args.year_to}`;
+  $("ol", box).insertAdjacentHTML("beforeend", `<li data-who="${node}"><span class="run-t">${Math.max(1, Math.round(a.ms))} ms</span> <strong>${NAME[node]}</strong> ${esc(said)}: ${a.total} found, ${a.ids.length} sent back${a.bad.length ? `, ${a.bad.length} refused because the open record says something else` : ""}</li>`);
+}
 
 /** Up to 5 works, spread across the museums (one each first), kept in route order. */
 function pick(works) {
@@ -95,18 +133,6 @@ function syncNodes() {
   ORDER.forEach((n) => setNode(n, left().includes(n) ? "left" : c[n] ? "done" : any ? "none" : "idle", c[n]));
 }
 
-/** Before the first plan: the works a topic will hang, picked by the same rules as the plan itself. */
-function peek(chip = $('#topics [aria-pressed="true"]')) {
-  const box = $("#peek");
-  box.hidden = !chip || hooks.aiOn() || !!App.page.ex.state.works.length || !$("#run").hidden;
-  if (box.hidden || box.dataset.topic === chip.dataset.topic) return;
-  const p = parseRequest(chip.dataset.prompt);
-  const works = selectWorks(App.page.ex.allowed(App.page.records), p.theme, wantedWorks(p.count, p.duration_min)).picked;
-  box.dataset.topic = chip.dataset.topic;
-  $(".peek-row", box).innerHTML = works.map((r) => `<img src="${esc(r.image)}" alt="" height="150" decoding="async">`).join("");
-  $(".peek-go", box).textContent = `Hang these ${works.length}: ${chip.textContent.trim()}`;
-}
-
 /** Only the topic that is really on the page looks pressed. */
 const press = (text) => $$("#topics button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.prompt === text)));
 
@@ -115,7 +141,7 @@ export async function runFlow(text) {
   busy = true;
   press(text);
   $("#plan-go").disabled = true;
-  $("#run").hidden = $("#peek").hidden = true;
+  $("#run").hidden = $("#asked").hidden = true;
   try {
     resetNodes();
     if (hooks.aiOn()) {
@@ -124,28 +150,45 @@ export async function runFlow(text) {
       return;
     }
     if (notEnglish(text)) { status("The museums' records are in English, so this page can only match English words. Try \"water\" or \"ancient Egypt\"."); return; }
-    status("Reading the bundled copy of each museum. No key, no model call.");
     $("#flow-result").hidden = true;
     shown.clear();
+    const p = parseRequest(text), theme = p.theme || "art";
     const asked = ORDER.filter((n) => !left().includes(n));
     asked.forEach((n) => setNode(n, "searching"));
-    await sleep(500);
-    const p = parseRequest(text);
-    const theme = p.theme || "art";
-    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count: p.count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` });
-    if (!res.ok) { asked.forEach((n) => setNode(n, "none")); status(res.reason); return; }
-    App.page.makeHandout({ level: p.level });
+    status(`Asking ${asked.length === 1 ? NAME[asked[0]] : `${asked.length} museum sites at once`}. They get only search words such as ${questionsFor(theme).slice(0, 3).map((q) => q.query ? `“${q.query}”` : "the years").join(", ")}.`);
+    if ($("#net").getBoundingClientRect().bottom > innerHeight + 40) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "end" });
+    $("#asked ol").innerHTML = "";
+    // The answers come in milliseconds; the post in the building shows each one at a pace the eye can follow.
+    const queue = { aic: Promise.resolve(), cma: Promise.resolve(), met: Promise.resolve() }, trips = [], t0 = performance.now();
+    const replies = await askMuseums({ theme, nodes: asked, byId: App.page.ex.byId, tell: (n, e) => {
+      if (e.type !== "answer") return;
+      logAnswer(n, e);
+      queue[n] = queue[n].then(() => sleep(building ? 150 : 0));
+      if (building) trips.push(queue[n].then(() => building.post(n)).then(() => building.post(n, true)));
+    } });
+    const took = performance.now() - t0, silent = asked.filter((n) => !replies[n].ok);
+    // A site that did not answer is replaced by this page's own copy of its records, and the page says so.
+    const ids = new Set(asked.flatMap((n) => replies[n].ids)), pool = App.page.records.filter((r) => ids.has(r.id) || silent.includes(r.node));
+    const res = App.page.planExhibition({ theme, audience: p.audience, duration_min: p.duration_min, count: p.count, title: `${theme.charAt(0).toUpperCase() + theme.slice(1)} in art` }, pool);
+    const questions = asked.reduce((sum, n) => sum + replies[n].asked, 0), refused = asked.reduce((sum, n) => sum + replies[n].bad.length, 0);
+    $("#asked summary").textContent = `${questions} live questions to ${asked.length - silent.length} site${asked.length - silent.length === 1 ? "" : "s"} in ${(took / 1000).toFixed(1)} s, no AI model used. See each answer`;
+    $("#asked").hidden = !questions;
+    if (!res.ok) { asked.forEach((n) => setNode(n, "none")); status(res.reason.replace("in the bundled collection ", "at the three museums ")); return; }
+    App.page.makeHandout({ level: p.level, quiet: true }); // the status line says it
+    for (const n of asked) gallery[n] = replies[n].ok ? recordsOf(replies[n].ids).filter((r) => !teacherOnly(r)) : gallery[n];
+    await Promise.all(trips);
     const c = counts();
-    for (const n of asked) { await sleep(150); setNode(n, c[n] ? "done" : "none", c[n]); }
+    for (const n of asked) setNode(n, c[n] ? "done" : "none", c[n]);
+    await syncBuilding();
     const n = App.page.ex.state.works.length, m = ORDER.filter((x) => c[x]).length;
     const few = res.weak ? `These works match "${theme}" only in part; check them before class. ` : n < wantedWorks(p.count, p.duration_min) ? `Only ${n === 1 ? "one good match" : `${n} good matches`} for "${theme}" in this collection. ` : "";
-    status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "is" : "are"} on the wall, with a handout (starter mode). Undo is on the wall.`);
+    const absent = silent.length ? ` ${silent.map((x) => NAME[x]).join(" and ")} did not answer, so this page's own copy of those records was used.` : "";
+    status(`${few}${n} work${n === 1 ? "" : "s"} from ${m} museum${m === 1 ? "" : "s"} ${n === 1 ? "hangs" : "hang"} in your lesson hall, with a handout. ${refused ? `${refused} answer${refused === 1 ? "" : "s"} refused: the open record says something else.` : "Every answer agreed with the open record."}${absent}`);
     renderResult();
     const box = $("#flow-result");
     box.classList.remove("reveal");
     void box.offsetWidth;
     box.classList.add("reveal");
-    if ($("#flow-wall").getBoundingClientRect().bottom > innerHeight) $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     $("#plan-note").textContent = "";
   } finally { busy = false; $("#plan-go").disabled = false; }
 }
@@ -167,8 +210,8 @@ async function watchRun() {
     log.innerHTML = "";
     $("#run-note").textContent = `Recorded on this site on ${run.date} with ${run.model} on a free key: ${run.requests} model requests in ${run.seconds} seconds. A test script clicked the approvals. Long waits are shortened here.`;
     $("#run").hidden = skipBtn.hidden = false;
-    $("#peek").hidden = true;
     skipBtn.onclick = () => { skip = true; };
+    building?.lend([]);
     status("Replaying a recorded run. No model call is made now.");
     $("#net").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     let before = 0;
@@ -178,8 +221,8 @@ async function watchRun() {
       before = s.t;
       log.insertAdjacentHTML("beforeend", `<li data-who="${esc(s.node || "")}"><span class="run-t">${s.t.toFixed(1)} s</span> <strong>${esc(s.who)}</strong> ${esc(s.text)}</li>`);
       log.scrollTop = log.scrollHeight;
-      if (s.act === "plan") App.page.planExhibition(run.plan);
-      if (s.act === "handout") App.page.makeHandout(run.handout);
+      if (s.act === "plan") { App.page.planExhibition(run.plan); syncBuilding(); }
+      if (s.act === "handout") App.page.makeHandout({ ...run.handout, quiet: true });
       const c = counts();
       if (s.act === "plan") ORDER.forEach((n) => setNode(n, c[n] ? "done" : "none", c[n]));
       else if (s.state && s.state !== "replied") setNode(s.node, s.state);
@@ -233,7 +276,6 @@ export function syncMode() {
   const on = hooks.aiOn();
   $("#mode-label").textContent = on ? "AI mode: your key, you approve each museum" : "No key needed";
   $("#ai-open").textContent = on ? "AI settings" : "Connect AI (optional)";
-  peek();
 }
 
 /** The key settings sit in a collapsed panel; the button opens it and "Done" closes it and returns focus. */
@@ -266,7 +308,7 @@ export function initFlow(h) {
   aiDialog();
   document.addEventListener("docent:render", () => {
     if (busy) return;
-    syncNodes(); renderResult(); peek();
+    syncNodes(); renderResult(); syncBuilding();
     const n = App.page.ex.state.works.length;
     if (hooks.aiOn() && n) status(`${n} work${n === 1 ? "" : "s"} on the wall. Undo is on the wall.`); // replaces "asks for your approval"
   });
@@ -275,12 +317,9 @@ export function initFlow(h) {
   $("#topics").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-topic]");
     if (!b) return;
-    topic = b.dataset.topic;
     $("#plan-input").value = b.dataset.prompt;
     runFlow(b.dataset.prompt);
   });
-  for (const type of ["pointerover", "focusin"]) $("#topics").addEventListener(type, (e) => { const b = e.target.closest("button[data-topic]"); if (b) peek(b); });
-  $("#peek").addEventListener("click", () => $(`#topics [data-topic="${$("#peek").dataset.topic}"]`).click());
   $(".net-legend").addEventListener("click", (e) => {
     const node = e.target.closest("button")?.closest("li").dataset.node;
     if (!node || busy) return;
@@ -292,4 +331,18 @@ export function initFlow(h) {
   });
   syncNodes();
   renderResult();
+  // Before the first question every gallery shows the first paintings of its own collection.
+  for (const n of ORDER) gallery[n] = App.page.records.filter((r) => r.node === n && r.classification === "painting" && !teacherOnly(r)).slice(0, 8);
+  const draw = async () => {
+    try {
+      const { openBuilding } = await import("./building3d.js");
+      $("#building").hidden = false;
+      building = openBuilding($("#building"), { enter });
+    } catch (error) { console.error("The building could not load", error); }
+    if (!building) { $("#building").hidden = true; return; }
+    $("#net").classList.add("has-building");
+    syncNodes();
+    await syncBuilding(true);
+  };
+  (window.requestIdleCallback || setTimeout)(draw);
 }

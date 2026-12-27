@@ -92,7 +92,7 @@ const FLAT = new Set(["painting", "print", "drawing", "photograph"]);
 const OBJECT = new Set(["ceramic", "metalwork", "glass", "furniture", "other", "textile"]);
 const IRREGULAR = { women: "woman", men: "man", children: "child" };
 /** Words that name a time: the work's own years decide, not its text. */
-const ERAS = { ancient: [-1e9, 500], antiquity: [-1e9, 500], medieval: [500, 1500], renaissance: [1400, 1600] };
+export const ERAS = { ancient: [-1e9, 500], antiquity: [-1e9, 500], medieval: [500, 1500], renaissance: [1400, 1600] };
 const stem = (w) => IRREGULAR[w] || (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w);
 
 /** The query's words plus related words from SYNONYMS: {terms, extra}. */

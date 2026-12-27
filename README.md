@@ -23,6 +23,8 @@ Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [
 |---|---|---|
 | ![Consent card](docs/screenshots/02-consent-card.png) | ![Wall](docs/screenshots/03-exhibition-wall.png) | ![Handout](docs/screenshots/04-handout-a4.png) |
 
+**Every museum has its own gallery.** The first screen is a museum cut open. A plan asks the three museum sites live, without a key or an AI model; the answers re-hang each museum's gallery and the chosen works travel down to your lesson hall. Step into any of the four rooms.
+
 **Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions.
 
 | The hall | One work at real size |
@@ -183,7 +185,7 @@ The three nodes in this project are built with exactly this command.
 
 - **No server.** Static hosting only (Cloudflare Workers static assets, Netlify, GitHub Pages or any web server).
 - **Bring your own key (BYOK).** The visitor enters a key for the provider they choose: Otari, Google AI Studio (its free tier completed full plans, see qa/REAL-MODEL-TEST.md), Groq (free tier; its per-minute token limit is too small for a full plan), OpenRouter or a local model. The site's default router and model are the organizers' Otari default (`alibaba/qwen3.8-flash`, set in `src/docent/open_docent.hocon`). Visitors bring their own key and choose the provider in "Connect AI" (Otari, Gemini free, Groq free, OpenRouter); no key is shipped with the site, and the no-key local mode always works. Gemini and Groq are options, not defaults. The host pays nothing for AI.
-- **No key needed to try it (always works).** The gallery, search, starter wall and handout work with no model.
+- **No key needed to try it (always works).** Without a key the page asks the three museum sites itself (`src/docent/js/live.js`), with search words only, and checks each answer. If a site is down, it uses the bundled copy for that site and says so. No model takes part.
 - No accounts, no tracking, no API keys in any tracked file of this repository.
 
 ## Run locally
@@ -221,7 +223,7 @@ node vendor/agentic-web/conformance/check_site.mjs http://localhost:8090/ --loca
 ## Tech stack
 
 - Plain HTML, CSS and JavaScript (ES modules). No framework. The page itself is not bundled.
-- three.js (MIT) for the 3D hall only: esbuild bundles it into one file (about 600 KB before compression) that loads on the first click.
+- three.js (MIT) for the building on the first screen and the 3D rooms: esbuild bundles it into one shared file (about 600 KB before compression) that loads after the page is ready. Without WebGL a plain diagram shows the same states.
 - Node.js 22+ for data, build and test scripts (`node:test`).
 - agentify-website runtime (Apache-2.0) from the Open Agentic Web reference implementation; agent networks in HOCON.
 - Mermaid for the diagrams in this document.

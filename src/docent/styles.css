@@ -276,7 +276,6 @@ body { background: var(--paper); }
 .plan-form { display: flex; gap: 10px; margin: 10px 0 0; background: color-mix(in srgb, var(--card) 80%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
 .plan-form textarea { border: 0; resize: none; font: 1.1rem/1.4 var(--serif); padding: 8px 10px; background: transparent; }
 .plan-form textarea:focus-visible { outline: none; }
-.plan-form:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .plan-form button { align-self: stretch; padding: 0 1.4em; white-space: nowrap; }
 .hero .plan-note { color: var(--ink); }
 
@@ -448,17 +447,33 @@ body > dialog.walk3d button:hover:not(:disabled) { background: #f6ead8; color: #
   .persona button { padding: 0 .65em; font-size: .88rem; } .topbar nav #theme-toggle { white-space: nowrap; padding: 0 .7em; margin: 0; font-size: .8rem; }
 }
 
-/* ---- Before the first plan: the works a topic will hang ---- */
-.peek { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); text-align: left; }
-.peek[hidden] { display: none; }
-.peek:hover:not(:disabled) { background: none; }
-.peek-row { display: flex; align-items: flex-end; gap: clamp(8px, 1.4vw, 20px); min-width: 0; height: 150px; }
-.peek-row img { flex: 0 1 auto; min-width: 0; max-width: 260px; max-height: 100%; width: auto; height: 100%; object-fit: cover; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .55)); transition: transform var(--dur-3) var(--ease); }
-.peek:hover img { transform: translateY(-4px); }
-.peek-go { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .hero { padding-block: clamp(18px, 3.2vw, 44px); row-gap: 22px; }
 .hero h1 { font-size: clamp(2rem, 3.4vw, 3.05rem); }
 .plan-form { margin-top: 20px; } .mode-row #ai-open { padding-inline: 0; }
-@media (max-width: 900px) { .peek ~ *, .net { order: 1; } }
-@media (max-width: 640px) { .peek { grid-template-columns: 1fr; } .peek-row { height: 84px; gap: 6px; } .peek-row img { flex: 1 1 0; } }
-@media (prefers-reduced-motion: reduce) { .peek:hover img { transform: none; } }
+
+/* ---- The museum cut open: the first screen (js/building3d.js) ---- */
+.hero { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: clamp(18px, 2.4vw, 34px) clamp(16px, 2.6vw, 40px) 22px; }
+.hero::before { background: radial-gradient(70% 60% at 50% 88%, rgba(255, 158, 96, .34), transparent 70%), linear-gradient(180deg, #12162c 0%, #2a2547 42%, #5d3a55 74%, #8a4f4c 100%); }
+.hero::after { background: radial-gradient(1.5px 1.5px at 12% 22%, #fff9, transparent), radial-gradient(1.5px 1.5px at 31% 9%, #fff7, transparent), radial-gradient(1px 1px at 47% 27%, #fff8, transparent), radial-gradient(1.5px 1.5px at 66% 12%, #fff8, transparent), radial-gradient(1px 1px at 79% 31%, #fff9, transparent), radial-gradient(1.5px 1.5px at 91% 17%, #fff7, transparent), radial-gradient(1px 1px at 5% 47%, #fff6, transparent); }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 64px); align-items: start; }
+.hero h1 { font-size: clamp(1.9rem, 3vw, 2.75rem); margin-bottom: .2em; } .hero .lede { font-size: clamp(1rem, .5vw + .85rem, 1.12rem); color: #d9cfd9; }
+.plan-form { margin-top: 4px; } .mode-row { margin-top: 6px; }
+.hero { --muted: #cfc4cf; --line: #6d5a72; }
+.building { position: relative; width: 100%; height: clamp(300px, 56vh, 620px); }
+.building[hidden] { display: none; } .building canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.building { --bleed: clamp(16px, 2.6vw, 40px); width: calc(100% + 2 * var(--bleed)); margin-inline: calc(-1 * var(--bleed)); }
+.building canvas { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 90%, transparent); mask-composite: intersect; }
+.has-building > svg { display: none; }
+.room-tag { position: absolute; left: 0; top: 0; min-height: 36px; padding: .3em .9em; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c, #f1ebe0) 70%, transparent); background: rgba(18, 16, 30, .88); color: #f6ead8; font: 500 .85rem var(--sans); white-space: nowrap; }
+.room-tag b { font: 600 1rem var(--serif); } .room-tag .rt { color: #d9cfd9; } .room-tag:hover:not(:disabled) { background: #f6ead8; color: #1c1420; } .room-tag:hover .rt { color: inherit; }
+.room-tag[data-room="aic"] { --c: var(--aic-t); } .room-tag[data-room="cma"] { --c: var(--cma-t); } .room-tag[data-room="met"] { --c: var(--met-t); }
+.net figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; align-items: start; } .net .flow-status { margin: 4px 0; min-height: 1.6em; } .net .asked { grid-column: 1 / -1; } .net-legend { justify-content: end; margin-top: 4px; }
+.asked summary { cursor: pointer; min-height: 32px; font-weight: 600; } .asked .run-log { margin-top: 6px; }
+.walk3d .w3-rooms { position: absolute; top: 20px; left: 20px; right: 220px; display: flex; flex-wrap: wrap; gap: 8px; }
+.walk3d .w3-rooms [aria-current] { background: #f6ead8; color: #1c110e; }
+@media (max-width: 900px) { .hero-copy { grid-template-columns: 1fr; } .net { order: 0; } }
+@media (max-width: 760px) {
+  .building { height: 300px; } .room-tag { padding: .2em .6em; min-height: 44px; border-radius: 12px; font-size: .75rem; } .room-tag b { font-size: .88rem; } .room-tag:not(.hall) .rt { display: none; }
+  .net figcaption { grid-template-columns: 1fr; } .net-legend { justify-content: start; }
+  .walk3d .w3-rooms { top: 76px; left: 12px; right: 12px; } .walk3d .w3-rooms button { padding: 0 .8em; font-size: .85rem; }
+}
