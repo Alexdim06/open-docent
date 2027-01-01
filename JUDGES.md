@@ -1,6 +1,6 @@
 # Open Docent in two minutes
 
-No key needed. Open the [live site](https://open-docent.open-docent.workers.dev). Or watch the [film, 1:30](https://youtu.be/lHg_vRxyzIw) first.
+No key needed. Open the [live site](https://open-docent.open-docent.workers.dev). Or watch the [film, 1:56](https://youtu.be/NXydgJ1gbKI) first.
 
 1. Press **Water**. The page asks the three museum sites live, without a key or an AI model: watch the questions leave in the brass pipes and the answers re-hang each gallery. Six works from three museums come down to the lesson hall, with a handout. Open **See each answer** under the building for every question, count and time.
 2. Press **Leave out** next to Chicago. Its works go back upstairs, others arrive from Cleveland and The Met, and the works that were not from Chicago stay. Press **Undo** on the wall to get them back.
