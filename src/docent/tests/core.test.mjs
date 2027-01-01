@@ -196,6 +196,9 @@ test("the automatic choice never puts a work marked as a nude on a class wall, u
   const r = plan("water");
   assert.deepEqual(r.wall.map((x) => x.id), ["aic:1", "cma:1"]); assert.equal(r.refused[0].what, "nude");
   assert.deepEqual(plan("female nudes in water").wall.map((x) => x.id), ["aic:1", "met:1"]);
+  // The same museum gives the other work when it has one, so no museum drops out because the agent chose badly.
+  const more = [...recs, w("met:2", "Water at Night", ["water"])], ex2 = new Exhibition(more);
+  assert.deepEqual(planExhibition(ex2, more, { theme: "water", picks: [{ id: "aic:1" }, { id: "met:1" }] }).wall.map((x) => x.id), ["aic:1", "met:2"]);
 });
 
 test("selectWorks on real data: obviously wrong titles stay out", async () => {

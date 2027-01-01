@@ -400,9 +400,15 @@ export function planExhibition(ex, records, { theme, audience, duration_min, cou
     const no = new Set(refused.map((x) => x.id));
     checks = picks.map((p) => ({ said: p, record: ex.byId.get(p.id) || null, ok: !no.has(p.id) }));
     if (no.size === picks.length) return { ok: false, reason: refused.map(refusalText).join(" "), refused, checks };
-    // The other works keep their places; the best open match for the theme takes the place of a refused one.
-    const spare = selectWorks(records.filter((r) => !picks.some((p) => p.id === r.id)), theme, no.size).picked;
-    chosen = picks.map((p) => no.has(p.id) ? { id: spare.shift()?.id, note: "" } : { id: p.id, note: String(p.note || "").slice(0, 400) }).filter((w) => w.id);
+    // The other works keep their places; the best open match for the theme takes the place of a refused one, from the same museum when it has one.
+    const used = new Set(picks.map((p) => p.id));
+    const spare = (id) => {
+      const free = records.filter((r) => !used.has(r.id)), own = selectWorks(free.filter((r) => r.node === ex.byId.get(id)?.node), theme, 1);
+      const w = (own.picked.length && !own.weak ? own : selectWorks(free, theme, 1)).picked[0];
+      if (w) used.add(w.id);
+      return w?.id;
+    };
+    chosen = picks.map((p) => no.has(p.id) ? { id: spare(p.id), note: "" } : { id: p.id, note: String(p.note || "").slice(0, 400) }).filter((w) => w.id);
   } else {
     const want = wantedWorks(count, dur);
     const found = selectWorks(records, theme, want);
