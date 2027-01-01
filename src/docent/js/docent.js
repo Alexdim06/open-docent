@@ -368,7 +368,7 @@ class DocentPage {
     root.innerHTML = `<p class="eyebrow">${preview ? "What your class will see · nothing is published yet" : "A published Open Docent exhibition · read-only"}</p>
       <h1>${esc(b.title || "Untitled exhibition")}</h1>
       <p class="lede">${[b.audience, b.duration_min ? `${b.duration_min} minutes` : "", b.theme ? `Theme: ${b.theme}` : ""].filter(Boolean).map(esc).join(" · ")}</p>
-      ${shared.works.length ? '<p><button type="button" id="shared-walk" class="primary big">Walk it in 3D</button></p>' : ""}
+      ${shared.works.length ? '<p><button type="button" id="shared-walk" class="primary big">Walk it in 3D</button> <button type="button" id="shared-hunt" class="big">Play: find the detail</button></p>' : ""}
       <section id="size-game" class="size-game" hidden></section>
       <ol class="shared-grid">${shared.works.map((w, i) => {
         const r = this.record(w.id);
@@ -378,8 +378,8 @@ class DocentPage {
       }).join("")}</ol>
       ${shared.works.length ? "" : "<p>None of the works in this link are in this copy of the collections.</p>"}
       ${preview ? "" : '<p class="shared-foot"><a class="button" href="./">Plan your own exhibition</a></p>'}`;
-    $("#shared-walk")?.addEventListener("click", async (e) => {
-      if (!await this.openHall(e.currentTarget, shared)) this.toast("The 3D hall could not load. The works are all on this page.");
+    for (const [id, play] of [["#shared-walk", false], ["#shared-hunt", true]]) $(id)?.addEventListener("click", async (e) => {
+      if (!await this.openHall(e.currentTarget, shared, undefined, { play })) this.toast("The 3D hall could not load. The works are all on this page.");
     });
     this.renderSizeGame(shared);
     document.title = `${b.title || "Exhibition"} · Open Docent`;

@@ -27,6 +27,10 @@ Collection Nodes: [Chicago](https://open-docent-aic.open-docent.workers.dev) | [
 
 **Walk the finished exhibition in 3D.** Flat works hang at their real size, taken from the museum's own dimensions. Take a work off the wall: it comes into your hands, turns all the way round to a label with the museum's record, comes closer, and goes under a magnifying glass. The keepers wear what guards at each museum wear in published photographs; the people themselves are invented.
 
+**Find the detail.** The class sees a small piece of one picture and walks the hall to find which work it comes from. Each wrong guess gives a better hint, and a bright frame shows the place once it is found. The page cuts the pieces out of the museums' own open photographs, so it needs no key and no model, and it works for the lesson you have just planned.
+
+![A found detail in the 3D hall](docs/screenshots/11-find-the-detail.png)
+
 **Sculptures stand in the room.** 31 sculptures from the Cleveland Museum of Art are the museum's own 3D scans, on plinths, at real size: pick one up and turn it all the way round. Come close to a picture and its larger photograph loads, so the brushwork is there when you zoom in. "What is it?" shows what the museum itself says about the work. A lesson can hold from 3 to 24 works.
 
 | The hall | One work at real size |
@@ -42,7 +46,7 @@ Open Docent is an independent, unofficial project. It is not affiliated with or 
 | Criterion | Short answer | Proof |
 | --- | --- | --- |
 | **Technical execution, use of the spec** | Four independent agentic sites, and a fifth by another team. Four docent agents plan, ask three museum sites through their action bridges, each after its own consent card, write the handout, and have [Lingo Bridge](https://lingo-bridge-271272218381.us-central1.run.app/) add a second language. All three effect types are used: read, write with Undo, irreversible with a question first. Other agent sites can call Open Docent too | [Architecture](#architecture), [agent network](src/docent/open_docent.hocon), [shared actions](src/docent/js/lesson.js) |
-| **Design** | One wall that the teacher and the agents edit through the same functions, a class view, a printed handout and a 3D walk at real size | [Two-minute path](JUDGES.md), [film](https://youtu.be/lHg_vRxyzIw) |
+| **Design** | One wall that the teacher and the agents edit through the same functions, a class view, a printed handout, a 3D walk at real size and a game that makes pupils look closely | [Two-minute path](JUDGES.md), [film](https://youtu.be/lHg_vRxyzIw) |
 | **Impact** | A sourced lesson for a teacher, and a kit that turns any open collection into an agentic site. No teacher has tested it yet | [Measured checks](#checked-not-promised), [Collection Node Kit](#collection-node-kit) |
 | **Idea** | An agent's claim is checked against the open record before it hangs, and a museum you leave out stays out, whoever asks | [Refused claims](#an-agent-can-be-wrong) |
 
@@ -248,7 +252,7 @@ QA reports, written by a separate reviewing agent and not by outside people: see
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 347 / 340 records) |
-| Docent unit tests (`node --test`) | 43/43 pass |
+| Docent unit tests (`node --test`) | 45/45 pass |
 | Data snapshot validation | OK (aic 340, cma 347, met 340, all 1027) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |

@@ -5,6 +5,7 @@ import * as T from "three";
 import { realSize } from "./size.js";
 import { along, plan } from "./walk.js";
 import { CLOSEST, createHold } from "./hold.js";
+import { createHunt } from "./hunt.js";
 import { loadPeople, person } from "./people.js";
 import { loadModel } from "./models.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
@@ -286,7 +287,7 @@ function buildHall(scene, records, title, textures, models, renderer, name) {
     const art = new T.Group(), ow = w + 2 * (mat + bar), oh = h + 2 * (mat + bar);
     art.name = `art${i}`; g.add(art);
     add(new T.PlaneGeometry(ow - 0.03, oh - 0.03), pale, 0, 0, 0.003, g);
-    add(new T.SphereGeometry(0.013, 12, 10), gold, 0, oh * 0.3, 0.012, g);
+    add(new T.SphereGeometry(0.012, 12, 10), gold, 0, oh * 0.3, 0.005, g); // stays behind the paper at 0.02
     if (mat) add(new T.PlaneGeometry(w + 2 * mat, h + 2 * mat), paper, 0, 0, 0.02, art);
     add(new T.PlaneGeometry(w, h), face, 0, 0, 0.026, art);
     art.add(frame(w + 2 * mat, h + 2 * mat, bar, depth, isPaper ? dark : gold));
@@ -304,10 +305,17 @@ function buildHall(scene, records, title, textures, models, renderer, name) {
     const arm = add(new T.CylinderGeometry(0.008, 0.008, 0.42, 8), dark, 0, 3.95 - cy, 0.21, g);
     arm.rotation.x = Math.PI / 2;
     pilaster(i, s, z);
-    let behind = null, glass = null, zoomed = null, R = 0, sharp = null, over = null;
+    let marked = null, behind = null, glass = null, zoomed = null, R = 0, sharp = null, over = null;
     return {
       r, real, s, z, cy, target, light, face: tex && face, lit: 1, w: ow, h: oh, g, art, sheen, shadow: under,
-      most: CLOSEST, fade: 1,
+      most: CLOSEST, fade: 1, picture: tex?.image,
+      /** A bright frame around one detail of the picture ({x, y, w, h} as shares of it), or none. */
+      mark(d) {
+        marked?.removeFromParent(); marked?.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); marked = null;
+        if (!d) return;
+        marked = frame(d.w * w, d.h * h, Math.max(0.008, Math.min(w, h) * 0.014), 0.008, new T.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false, fog: false }));
+        marked.position.set((d.x + d.w / 2 - 0.5) * w, (0.5 - d.y - d.h / 2) * h, 0.036); art.add(marked);
+      },
       /** Stop at a work and its larger photograph comes up over the small one. */
       async sharpen() {
         if (!tex || sharp) return;
@@ -397,7 +405,7 @@ function buildHall(scene, records, title, textures, models, renderer, name) {
 const loadTexture = (url) => new Promise((ok) => new T.TextureLoader().load(url, (t) => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, () => ok(null)));
 
 /** Open the walk-through. `records` are the works on the wall, in route order. `room` names the place, `rooms` the doors to the others. */
-export async function openGallery({ records, title, start, room = "hall", rooms = [], onRoom }) {
+export async function openGallery({ records, title, start, room = "hall", rooms = [], onRoom, play = false }) {
   const dialog = document.createElement("dialog");
   dialog.className = "walk3d";
   dialog.setAttribute("aria-label", `${title}, 3D walk-through`);
@@ -406,8 +414,11 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     ${rooms.length ? `<nav class="w3-rooms" aria-label="Rooms">${rooms.map(([k, n]) => `<button type="button" data-k="${k}"${k === room ? ' aria-current="true"' : ""}>${n}</button>`).join("")}</nav>` : ""}
     <button type="button" class="w3-close">Leave the gallery</button>
     <details class="w3-about" hidden></details>
+    <section class="w3-hunt" aria-label="Find the detail" hidden></section>
     <div class="w3-foot"><div class="w3-tools" role="group" aria-label="This work">
+      <button type="button" class="w3-guess" hidden>It is this one</button>
       <button type="button" class="w3-take">Take it off the wall</button>
+      <button type="button" class="w3-play" hidden>Play: find the detail</button>
       <span class="w3-held" hidden><button type="button" class="w3-over">Turn over</button><button type="button" class="w3-lens" aria-pressed="false">Magnifier</button><button type="button" class="w3-out" aria-label="Zoom out">−</button><button type="button" class="w3-in" aria-label="Zoom in">+</button><button type="button" class="w3-hang">Hang back</button></span></div>
       <div class="w3-bar"><button type="button" class="w3-prev" aria-label="Previous work">←</button>
       <div class="w3-cap" aria-live="polite"></div>
@@ -465,6 +476,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     if (document.activeElement?.disabled || document.activeElement === document.body) $(at < 0 ? ".w3-next" : ".w3-prev").focus(); // keys keep working at both ends
     const s = stops[at], held = hold.on, touch = matchMedia("(pointer: coarse)").matches;
     $(".w3-take").hidden = !s || held; $(".w3-take").textContent = s?.stands ? "Pick it up" : "Take it off the wall"; $(".w3-hang").textContent = s?.stands ? "Put it back" : "Hang back"; $(".w3-over").textContent = s?.stands ? "Turn around" : "Turn over"; $(".w3-lens").hidden = !!s?.stands; about(s); $(".w3-held").hidden = !held;
+    $(".w3-guess").hidden = !s || held || !hunt?.asking; $(".w3-play").hidden = held || !hunt?.possible || !$(".w3-hunt").hidden;
     if (held) { $(".w3-lens").setAttribute("aria-pressed", hold.lens); $(".w3-lens").disabled = !s.face; $(".w3-out").disabled = hold.zoom <= 1; }
     $(".w3-cap").innerHTML = held
       ? `<strong>${esc(s.r.title)}</strong>${s.stands ? `<span>${s.real ? `Real size: ${esc(s.real.text)}` : ""}</span>` : ""}<span>${hold.lens ? "Move the glass over the picture." : hold.zoom > 1.15 ? (s.stands ? "Drag to look around it." : "Drag to move the picture.") : `Drag to turn it all the way round. ${touch ? "Pinch or double-tap" : "Scroll or double-click"} to come closer.`}</span><span><a href="${esc(s.r.source_url)}" target="_blank" rel="noopener">Full-size picture at ${esc(MUSEUM[s.r.node])}</a></span>`
@@ -480,7 +492,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
       box.innerHTML = `<summary>What is it?</summary><div>${r.description ? `<p>${esc(r.description)}</p>` : ""}<dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><small>${esc(r.description ? `Text: ${MUSEUM[r.node]}. ` : "")}${esc(r.credit || "")}</small></div>`;
       box.open = dialog.clientWidth > 900;
     }
-    box.hidden = !on;
+    box.hidden = !on || !$(".w3-hunt").hidden; // the game keeps its place on the screen
   };
   const walk = (to) => { leg = plan(cam, to, still); last = 0; ring.visible = false; };
   const take = () => { if (at < 0 || hold.on) return; if (free) go(at); keys.clear(); leg = null; cam = { ...view(at) }; hold.take(stops[at]); caption(); $(".w3-over").focus(); dirty = true; };
@@ -502,6 +514,8 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     hold.fit();
     dirty = true;
   };
+  const photo = async (id) => { const t = await loadTexture(`large/${id.replace(":", "-")}.jpg`), img = t?.image; t?.dispose(); return img; };
+  const hunt = createHunt({ box: $(".w3-hunt"), stops, large: photo, restart: () => { go(-1); $(".w3-next").focus(); }, end: () => { caption(); dirty = true; } });
   observer = new ResizeObserver(size);
   observer.observe(dialog);
   size();
@@ -512,6 +526,8 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
   const HELD = { over: () => hold.over(), lens: () => hold.setLens(!hold.lens), in: () => hold.zoomTo(hold.zoom * 1.5), out: () => hold.zoomTo(hold.zoom / 1.5) };
   for (const k in HELD) $(`.w3-${k}`).addEventListener("click", act(HELD[k]));
   $(".w3-take").addEventListener("click", take);
+  $(".w3-play").addEventListener("click", () => hunt.start());
+  $(".w3-guess").addEventListener("click", () => { if (hunt.guess(at) && free) go(at); caption(); dirty = true; });
   $(".w3-hang").addEventListener("click", hang);
   dialog.addEventListener("cancel", (e) => { if (hold.on) { e.preventDefault(); hang(); } }); // Escape hangs the work back first
 
@@ -660,6 +676,7 @@ export async function openGallery({ records, title, start, room = "hall", rooms 
     camera.lookAt(dir.set(Math.sin(cam.h) * Math.cos(cam.v), Math.sin(cam.v), -Math.cos(cam.h) * Math.cos(cam.v)).add(camera.position));
     hold.render();
   };
+  if (play && hunt.possible) hunt.start();
   if (start) go(stops.findIndex((s) => s.r.id === start));
   raf = requestAnimationFrame(tick);
 }

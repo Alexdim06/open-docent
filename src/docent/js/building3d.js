@@ -419,7 +419,7 @@ export async function openBuilding(host, { enter }) {
   let dist = 40;
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
-    if (!w || !h) return;
+    if (!w || !h) { if (!world) build(true); return; } // loaded behind the Class view: the rooms must exist to be lit
     const wide = w > 760;
     if (!world || wide !== W > 6) {
       const old = Object.fromEntries(Object.entries(rooms).map(([k, r]) => [k, r.records]));
