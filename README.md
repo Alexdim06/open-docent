@@ -41,7 +41,7 @@ Open Docent is an independent, unofficial project. It is not affiliated with or 
 
 | Criterion | Short answer | Proof |
 | --- | --- | --- |
-| **Technical execution, use of the spec** | Four independent agentic sites. Three docent agents plan, ask three museum sites through their action bridges, each after its own consent card, and write the handout. All three effect types are used: read, write with Undo, irreversible with a question first. Other agent sites can call Open Docent too | [Architecture](#architecture), [agent network](src/docent/open_docent.hocon), [shared actions](src/docent/js/lesson.js) |
+| **Technical execution, use of the spec** | Four independent agentic sites, and a fifth by another team. Four docent agents plan, ask three museum sites through their action bridges, each after its own consent card, write the handout, and have [Lingo Bridge](https://lingo-bridge-271272218381.us-central1.run.app/) add a second language. All three effect types are used: read, write with Undo, irreversible with a question first. Other agent sites can call Open Docent too | [Architecture](#architecture), [agent network](src/docent/open_docent.hocon), [shared actions](src/docent/js/lesson.js) |
 | **Design** | One wall that the teacher and the agents edit through the same functions, a class view, a printed handout and a 3D walk at real size | [Two-minute path](JUDGES.md), [film](https://youtu.be/lHg_vRxyzIw) |
 | **Impact** | A sourced lesson for a teacher, and a kit that turns any open collection into an agentic site. No teacher has tested it yet | [Measured checks](#checked-not-promised), [Collection Node Kit](#collection-node-kit) |
 | **Idea** | An agent's claim is checked against the open record before it hangs, and a museum you leave out stays out, whoever asks | [Refused claims](#an-agent-can-be-wrong) |
@@ -55,6 +55,14 @@ Press **Leave out** next to a museum. Its works leave the wall, the best matches
 The rule lives in the page, not in the prompt: a plan that contains a work from a museum you left out is refused, whether you or an agent made it ([test](src/docent/tests/core.test.mjs)). This is why the museums are separate sites and not one database: each can be asked, declined or replaced on its own.
 
 Judging? [JUDGES.md](JUDGES.md) is a two-minute path with the proof for each claim.
+
+## Another team's agent does what mine cannot
+
+Some pupils in a class are new to English. Open Docent does not translate; [Lingo Bridge](https://lingo-bridge-271272218381.us-central1.run.app/), an agent site by another team, does. So the docent asks it: you approve its card, it gets the handout's lines and nothing about your class, and its Spanish, French, German, Portuguese, Chinese, Japanese or Korean is printed under the English.
+
+![The handout with French under every English line](docs/screenshots/10-second-language.png)
+
+The page checks what comes back before it prints it: every line once, no web address that was not there, not simply the English again ([test](src/docent/tests/translate.test.mjs)). The sheet says that no person has checked the translation. Without a key you can still press **Ask Lingo Bridge**: that site answers live from its own bridge which languages it speaks. If it is down or you decline, the English handout stays as it was.
 
 ## An agent can be wrong
 
@@ -110,14 +118,15 @@ There is no backend. Everything is static files. The language model is called fr
 flowchart LR
   V([Visitor browser])
   subgraph Static["Static hosting, no server"]
-    D["Open Docent site<br/>agents: docent, exhibition_planner, handout_writer<br/>+ bundled snapshot (1027 works)"]
+    D["Open Docent site<br/>agents: docent, exhibition_planner,<br/>handout_writer, handout_translator<br/>+ bundled snapshot (1027 works)"]
     subgraph Nodes["Collection Node origins"]
       A["aic: Chicago node"]
       C["cma: Cleveland node"]
       M["met: The Met node"]
     end
   end
-  CC{{"Consent cards<br/>one per node"}}
+  LB["Lingo Bridge<br/>another team's agent site"]
+  CC{{"Consent cards<br/>one per site"}}
   B["Read-only action bridge<br/>search_collection, get_artwork, collection_facts"]
   P[("BYOK model provider<br/>Otari, Gemini free, Groq free, others")]
   S[("Static data snapshot<br/>src/data/out, CC0 / public domain")]
@@ -126,6 +135,7 @@ flowchart LR
   D --> CC
   CC -- "visitor approves" --> B
   B --> A & C & M
+  CC -- "handout lines only" --> LB
   A & C & M --- S
   D --- S
   V -. "key stays in the browser" .-> P
@@ -238,7 +248,7 @@ QA reports, written by a separate reviewing agent and not by outside people: see
 |---|---|
 | Scripted and build checks | 100% pass |
 | Node self-tests (`src/kit/selftest.mjs`, aic / cma / met) | 3/3 OK (340 / 347 / 340 records) |
-| Docent unit tests (`node --test`) | 29/29 pass |
+| Docent unit tests (`node --test`) | 43/43 pass |
 | Data snapshot validation | OK (aic 340, cma 347, met 340, all 1027) |
 | `build_network.mjs <site>/<network>.hocon --manifest <site>/agent-manifest.json --check` (4 networks) | 4/4 exit 0 |
 | Starter wall uses all 3 museums (16 themes) | 16/16 |
@@ -275,7 +285,8 @@ Honest limits:
 
 - The model key stays in the visitor's browser and goes only to the provider the visitor chose. There is no server of ours that could see it.
 - Text from a museum node is treated as data: the page checks every proposed work (id, museum, licence) against the open record in code, so a node or a model that is tricked still cannot hang a work under a wrong id, museum or licence. "Try to fool it" shows this without a key.
-- The docent contacts only the three nodes named in its manifest (`peer_policy: closed`), and an unclear answer to a consent card counts as a no.
+- The docent contacts only the sites named in its manifest (`peer_policy: closed`): the three nodes, and Lingo Bridge for a second language. An unclear answer to a consent card counts as a no.
+- Lingo Bridge's agents run in the visitor's browser with the visitor's model. They receive the handout's intro and questions, never the class details, and what they return is printed as plain text after a check.
 - Class details (class, teacher, school) stay in `localStorage` and reach only `make_handout` as `sly_data`, outside every model request. The planner's `to_downstream.sly_data` is empty, so none of it goes to a node.
 - Consent card before every node call. A request to a node carries only theme, age and number of works. The agents are told not to include names, but the runtime does not filter requests, so check the card.
 - The bridges share read actions only. Writes are never shared with other origins.

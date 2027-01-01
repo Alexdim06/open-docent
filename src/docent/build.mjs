@@ -79,7 +79,7 @@ const host = new URL(origins.docent).hostname;
 const entry = (name, origin, displayName, description) => ({ identifier: `urn:air:${host}:${name}`, displayName, type: "application/json", url: `${origin}/agent-manifest.json`, description });
 const nodes = await Promise.all(["aic", "cma", "met"].map(async (k) => {
   const c = JSON.parse(await readFile(join(ROOT, `src/nodes/${k}/config.json`), "utf8"));
-  return entry(k, origins[k], c.name, `Finds and explains open-access artworks (${c.museum}). Unofficial open-data node; shares three read-only actions with other sites.`);
+  return entry(k, origins[k], c.name, `${c.description} Shares three read-only actions with other sites.`);
 }));
 const own = JSON.parse(await readFile(join(OUT, "agent-manifest.json"), "utf8"));
 await mkdir(join(OUT, ".well-known"), { recursive: true });

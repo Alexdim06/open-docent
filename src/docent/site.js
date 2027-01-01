@@ -25,7 +25,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Tell me who you teach, for how long and on what theme. I will ask the three open museum nodes (you approve each one; if one is unavailable or declined I use the bundled copy), build the exhibition wall and write a printable class handout.";
+  static GREETING = "Tell me who you teach, for how long and on what theme. I will ask the three open museum nodes (you approve each one; if one is unavailable or declined I use the bundled copy), build the exhibition wall and write a printable class handout. I can also have Lingo Bridge, another team's agent, add a second language to it.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -359,6 +359,7 @@ if (typeof document !== "undefined") {
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
   await AssistantMount.start();
+  App.page.sendAI = (text) => AssistantMount.aiOn() && (AssistantMount.sendAI(text), true);
   initFlow({ aiOn: AssistantMount.aiOn, sendAI: AssistantMount.sendAI });
   document.dispatchEvent(new Event("docent:ready")); // index.html repeats a press made before this point
 }

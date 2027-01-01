@@ -114,7 +114,7 @@ function network(config) {
 # Source of truth for ${net}.network.json; rebuild with the kit, do not edit the JSON.
 {
     "metadata": {
-        "description": ${hoconString(`Find, explore and save open-access artworks from the ${config.museum} collection (unofficial open-data node).${config.focus ? ` ${config.focus}` : ""}`)},
+        "description": ${hoconString(config.description || `Find, explore and save open-access artworks from the ${config.museum} collection (unofficial open-data node).${config.focus ? ` ${config.focus}` : ""}`)},
         "sample_queries": ${JSON.stringify(queries)}
     },
     "llm_config": { "model_name": ${hoconString(config.model || "alibaba/qwen3.8-flash")} },
@@ -140,7 +140,7 @@ Reply in short Markdown. For each artwork give title, artist, date and a link to
             "name": "${n}_curator",
             "function": ${agentFn(`Curator of ${config.name}: finds and explains open-access artworks from ${config.museum}.`, "The request.")},
             "instructions": """
-You are the curator of the {site_name}, an unofficial open-data site with open-access (CC0 / public domain) artworks from {museum}. You help visitors find artworks by subject, artist, period, culture or medium, explain works from their records, and save favorites on this page.${config.focus ? ` ${config.focus}` : ""}
+You are the curator of the {site_name}, an unofficial open-data site with open-access (CC0 / public domain) artworks from {museum}. You help visitors find artworks by subject, artist, period, culture or medium, explain works from their records, and save favorites on this page.${config.focus ? ` ${config.focus}` : ""}${config.guide ? `\n${config.guide}` : ""}
 {grounding_rules}
 - Asked only for a short list of works on one theme (often by another site): search once with one or two keywords, then answer at once from the search rows. Do not read records or ask the researcher.
 - Search before naming any artwork; read a work's full record before describing it in detail.
@@ -176,7 +176,7 @@ function manifest(config) {
       name: net,
       front_man: front,
       hocon: `./${net}.network.json`,
-      description: `Ask the curator to find and explain open-access artworks from the ${config.museum} collection. Unofficial open-data node.${config.focus ? ` ${config.focus}` : ""}`,
+      description: config.description || `Ask the curator to find and explain open-access artworks from the ${config.museum} collection. Unofficial open-data node.${config.focus ? ` ${config.focus}` : ""}`,
       tags: ["agentified-website", "museum", "open-access", "cc0", "collection-node"],
       sample_queries: config.sample_queries,
     }],

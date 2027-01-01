@@ -5,7 +5,7 @@
       "name": "open_docent",
       "front_man": "docent",
       "hocon": "./open_docent.network.json",
-      "description": "Plan a lesson or museum visit: the docent asks three open museum collection nodes, builds a cross-museum exhibition wall and writes a printable class handout.",
+      "description": "Plan a lesson or museum visit: the docent asks three open museum collection nodes, builds a cross-museum exhibition wall and writes a printable class handout, with a second language from Lingo Bridge, another team's agent site, if you want one.",
       "tags": [
         "agentified-website",
         "museum",
@@ -17,6 +17,7 @@
         "Plan a 45-minute lesson on water in art for 12-year-olds",
         "Find three portraits from different centuries and put them on the wall in date order",
         "Make a primary-level handout for the works on the wall",
+        "Add Spanish to the handout for two pupils who are new to English",
         "Publish the exhibition so I can share the link with my class",
         "Can you book a guided tour at the museum for my class next Tuesday?"
       ]
@@ -30,12 +31,13 @@
   "allowed_peers": [
     "http://localhost:8091",
     "http://127.0.0.1:8092",
-    "http://[::1]:8093"
+    "http://[::1]:8093",
+    "https://lingo-bridge-271272218381.us-central1.run.app"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the three Collection Nodes in allowed_peers, each after the visitor agrees."
+    "note": "Calls only the three Collection Nodes and Lingo Bridge, a translation site by another team, each after the visitor agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -84,6 +86,8 @@
       "set_exhibition_brief",
       "leave_out_museum",
       "make_handout",
+      "get_handout_text",
+      "translate_handout",
       "publish_exhibition"
     ]
   }

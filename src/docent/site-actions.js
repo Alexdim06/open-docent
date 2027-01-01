@@ -1,6 +1,7 @@
 // Registers Open Docent's operations with the agent runtime (agent-manifest.json
 // "actions.module"). Each action wraps an App.page method the page's own buttons use.
 import { App } from "./js/docent.js";
+import { LANGUAGES } from "./js/core.js";
 
 const page = App.page;
 const ID = { type: "string", maxLength: 40, description: "Work id, e.g. cma:136510." };
@@ -104,6 +105,23 @@ const ACTIONS = [
       const priv = Object.keys(s).length ? { class_label: s.class_label || "", teacher_name: s.teacher_name || "", school_name: s.school_name || "" } : undefined;
       return page.makeHandout(a, priv);
     },
+  },
+  {
+    name: "get_handout_text",
+    description: "The handout's own lines, numbered: the intro, then every question. For the partner that translates.",
+    effect: "read",
+    inputSchema: obj({}),
+    execute: () => page.getHandoutText(),
+  },
+  {
+    name: "translate_handout",
+    description: "Print Lingo Bridge's translation under the handout's English lines. lines: every line of get_handout_text once, translated, same order. Undoable.",
+    effect: "write",
+    inputSchema: obj({
+      language: { type: "string", enum: Object.keys(LANGUAGES) },
+      lines: { type: "array", minItems: 1, maxItems: 73, items: { type: "string", maxLength: 1400 } },
+    }, ["language", "lines"]),
+    execute: (a) => page.translateHandout(a),
   },
   {
     name: "publish_exhibition",

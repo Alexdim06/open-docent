@@ -1,7 +1,7 @@
 // The Open Docent page: loads the bundled collection, keeps the exhibition, and draws the
 // wall, the finder, the handout and the shared (read-only) view. The visitor's buttons and
 // the agent's actions (site-actions.js) call the same App.page methods.
-import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, teacherOnly, wallRows, defaultIntro, wantedWorks, refusalText } from "./core.js";
+import { NODES, LEVELS, Exhibition, search, summary, encodeShare, decodeShare, defaultQuestions, parseRequest, words, planExhibition, selectWorks, teacherOnly, wallRows, defaultIntro, wantedWorks, refusalText, LANGUAGES, handoutLines } from "./core.js";
 import { realSize, sizePair } from "./size.js";
 
 const STORE = "open-docent:exhibition:v1";
@@ -107,6 +107,17 @@ class DocentPage {
     this.handoutPrivate = priv;
     const r = this.commit(this.ex.setHandout(handout), { level, works: this.ex.state.works.length });
     if (r.ok && !quiet) this.toast("Handout ready.", "#handout");
+    return r;
+  }
+
+  /** The handout's lines, numbered, for the partner that translates. No class, teacher or school name is in them. */
+  getHandoutText() {
+    return this.ex.state.handout ? { ok: true, count: handoutLines(this.ex).length, lines: handoutLines(this.ex).map((l, i) => `${i + 1}. ${l.text}`) } : { ok: false, reason: "There is no handout yet. Make the handout first." };
+  }
+
+  translateHandout(args) {
+    const r = this.commit(this.ex.translateHandout(args), { language: LANGUAGES[args?.language] });
+    if (r.ok) this.toast(`${LANGUAGES[args.language]} added to the handout.`, "#handout");
     return r;
   }
 
@@ -272,7 +283,8 @@ class DocentPage {
     const b = s.brief;
     const museums = [...new Set(s.works.map((w) => NODES[w.id.split(":")[0]]?.museum))].filter(Boolean);
     const intro = h.intro || `This ${b.duration_min ? `${b.duration_min}-minute ` : ""}session${b.audience ? ` for ${b.audience}` : ""} looks at ${b.theme || "art"} through ${s.works.length} work${s.works.length > 1 ? "s" : ""} from ${museums.join(", ").replace(/, ([^,]*)$/, " and $1")}. Look slowly. There are no wrong answers.`;
-    const used = new Set();
+    const tr = h.translation, lines = handoutLines(this.ex).map((l, n) => ({ ...l, second: tr?.lines[n] }));
+    const second = (t, tag = "span") => t ? `<${tag} class="ho-second" lang="${esc(tr.language)}">${esc(t)}</${tag}>` : "";
     const classLine = [priv.class_label, priv.teacher_name, priv.school_name].filter(Boolean).join(" · ");
     sheet.innerHTML = `
       <header class="ho-head">
@@ -280,17 +292,18 @@ class DocentPage {
         <h2>${esc(b.title || "Untitled exhibition")}</h2>
         <p class="ho-brief">${[b.audience, b.duration_min ? `${b.duration_min} minutes` : "", b.theme ? `Theme: ${b.theme}` : ""].filter(Boolean).map(esc).join(" · ")}</p>
         <p class="ho-intro">${esc(intro)}</p>
+        ${second(lines[0].second, "p")}
         <p class="ho-name">Name: <span class="line"></span></p>
       </header>
       <ol class="ho-works">${s.works.map((w, i) => {
         const r = this.record(w.id);
-        const qs = h.questions[w.id] || defaultQuestions(r, h.level, i, used);
+        const qs = lines.filter((l) => l.id === w.id);
         return `<li class="ho-work">${this.picture(r, "ho-pic")}<div>
           <h3>${i + 1}. ${esc(r.title)}</h3>
           <p class="ho-meta">${esc(r.artist)}${r.date ? `, ${esc(r.date)}` : ""}${r.medium ? `. ${esc(r.medium)}` : ""}. ${esc(NODES[r.node].museum)}.</p>
           ${w.note ? `<p class="ho-note">${esc(w.note)}</p>` : ""}
           <p class="ho-q-title">Look closely</p>
-          <ul class="ho-qs">${qs.map((q) => `<li>${esc(q)}<span class="line"></span></li>`).join("")}</ul>
+          <ul class="ho-qs">${qs.map((q) => `<li>${esc(q.text)}${second(q.second)}<span class="line"></span></li>`).join("")}</ul>
         </div></li>`;
       }).join("")}</ol>
       <footer class="ho-credits">
@@ -299,7 +312,7 @@ class DocentPage {
           const r = this.record(w.id);
           return `<li>${esc(r.title)}, ${esc(r.artist)}. ${esc(r.credit && r.credit.toLowerCase().includes(NODES[r.node].museum.replace(/^the /i, "").toLowerCase()) ? r.credit : [NODES[r.node].museum, r.credit].filter(Boolean).join(", "))}. ${esc(r.license)}. <a href="${esc(safeUrl(r.source_url))}">${esc(r.source_url)}</a></li>`;
         }).join("")}</ol>
-        <p>Images and data come from each museum's open-access programme (CC0 / public domain), served by unofficial Open Docent Collection Nodes. No museum made or endorses this handout. Questions are prompts for looking, not facts about the works.</p>
+        <p>Images and data come from each museum's open-access programme (CC0 / public domain), served by unofficial Open Docent Collection Nodes. No museum made or endorses this handout. Questions are prompts for looking, not facts about the works.${tr ? ` ${esc(LANGUAGES[tr.language])} by Lingo Bridge, another team's AI agent, through the open agentic web. No person has checked it: let someone who reads the language look at it before class.` : ""}</p>
       </footer>`;
   }
 
@@ -483,6 +496,7 @@ class DocentPage {
       $("#handout-error").textContent = r.ok ? "" : r.reason;
     });
     $("#print").addEventListener("click", () => window.print());
+    $("#second-form").addEventListener("submit", (e) => { e.preventDefault(); this.askSecondLanguage(); });
     const cls = $("#class-form");
     const priv = this.privateDetails();
     for (const k of Object.keys(priv)) cls[k].value = priv[k];
@@ -496,6 +510,32 @@ class DocentPage {
 
     $("#publish").addEventListener("click", () => this.confirmPublishByHand());
     this.render();
+  }
+
+  /** First press: Lingo Bridge says which languages it speaks (no key, no text sent). Next: the docent asks it to translate. */
+  async askSecondLanguage() {
+    const list = $("#second-language"), out = $("#second-status"), button = $("#second-form button");
+    if (list.value) {
+      if (!this.ex.state.handout) { out.textContent = "Make the handout first."; return; }
+      if (!this.sendAI?.(`Add ${LANGUAGES[list.value]} to the handout with Lingo Bridge`)) out.textContent = "A translation needs an AI key: press Connect AI at the top of the page.";
+      return;
+    }
+    button.disabled = true;
+    out.textContent = "Asking Lingo Bridge…";
+    try {
+      const { askLanguages } = await import("./live.js");
+      const { codes, ms, host } = await askLanguages();
+      const known = codes.filter((c) => LANGUAGES[c]);
+      if (!known.length) throw new Error("no language this page can print");
+      list.innerHTML = known.map((c) => `<option value="${esc(c)}">${esc(LANGUAGES[c])}</option>`).join("");
+      list.parentNode.hidden = false;
+      button.textContent = "Add it to the handout";
+      out.textContent = `Lingo Bridge answered from ${host} in ${(ms / 1000).toFixed(1)} s. To translate, it gets the handout's lines, never your class details, and only after you approve its card.`;
+    } catch (error) {
+      console.warn("Lingo Bridge did not answer", error);
+      out.textContent = "Lingo Bridge did not answer. The English handout works without it.";
+    }
+    button.disabled = false;
   }
 
   /** The page's own Publish button: same check and the same question as the agent's. */

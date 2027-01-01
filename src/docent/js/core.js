@@ -336,7 +336,21 @@ export class Exhibition {
     return this.change("handout", () => { this.state.handout = handout; });
   }
 
-  /** The exhibition with every work's museum facts, for the agents and the handout. */
+  /** Print a second language under the handout's own lines. The lines come from another team's agent, so they are only checked text. */
+  translateHandout({ language, lines } = {}) {
+    return this.change("translation", () => {
+      const h = this.state.handout;
+      if (!h) return "There is no handout yet. Make the handout first.";
+      if (!LANGUAGES[language]) return `language must be one of ${Object.keys(LANGUAGES).join(", ")}.`;
+      const own = handoutLines(this), got = (Array.isArray(lines) ? lines : []).map((t) => String(t).replace(/^\s*\d+[.)]\s*/, "").trim());
+      if (got.length !== own.length) return `The handout has ${own.length} lines, the translation has ${got.length}. Give every line once, in the same order.`;
+      if (got.some((t) => !t || t.length > 1400)) return "Every line needs a translation of at most 1400 characters.";
+      if (got.some((t) => /https?:|www\./i.test(t))) return "The translation has a web address that the handout does not have, so it was not printed.";
+      if (got.every((t, i) => t === own[i].text)) return "The lines came back in English.";
+      this.state.handout = { ...h, translation: { language, lines: got } };
+    });
+  }
+
   /** The agent's read of the wall: compact, with descriptions cut to 160 characters. */
   view() {
     const s = this.state;
@@ -534,6 +548,16 @@ export function defaultQuestions(record, level, index = 0, used = new Set()) {
   const from = (index * 2) % list.length, turn = [...list.slice(from), ...list.slice(0, from)];
   return [...turn.filter((t) => !used.has(t)), ...turn.filter((t) => used.has(t))].slice(0, 2)
     .map((t) => { used.add(t); return t.replace("{date}", () => record.date).replace("{medium}", () => record.medium); });
+}
+
+/** The languages Lingo Bridge, the partner that translates, says it speaks (its get_supported_languages), without English. */
+export const LANGUAGES = { "zh-CN": "Chinese (Simplified)", ja: "Japanese", ko: "Korean", es: "Spanish", fr: "French", de: "German", pt: "Portuguese" };
+
+/** The handout's own text in print order: the intro (no id), then each work's questions. */
+export function handoutLines(ex) {
+  const h = ex.state.handout, used = new Set();
+  return [{ text: h.intro }, ...ex.state.works.flatMap((w, i) =>
+    (h.questions[w.id] || defaultQuestions(ex.byId.get(w.id), h.level, i, used)).map((text) => ({ id: w.id, text })))];
 }
 
 /** How many works to hang: the number asked for (1 to MAX_WORKS), else about one per 7 minutes, 3 to 8. */

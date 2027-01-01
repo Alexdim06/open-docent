@@ -46,6 +46,22 @@ async function peers() {
 }
 export const siteOf = async (node) => new URL((await peers()).get(node)).host;
 
+const LINGO = "https://lingo-bridge-271272218381.us-central1.run.app/";
+/** Another team's site answers from its own bridge which languages it speaks. It gets nothing from the lesson. */
+export async function askLanguages(limit = 12000) {
+  const t0 = performance.now();
+  let client;
+  try {
+    const value = await within((async () => {
+      const { ActionBridgeClient } = await import("../runtime/action-transport.js");
+      client = new ActionBridgeClient(new URL("bridge/action-bridge.html", LINGO).href, "Lingo Bridge");
+      await client.connect();
+      return client.request("execute", { name: "get_supported_languages", args: {}, requestId: crypto.randomUUID(), slyData: {} });
+    })(), limit);
+    return { codes: (value?.supportedLanguages ?? []).map((l) => String(l?.code)), ms: performance.now() - t0, host: new URL(LINGO).host };
+  } finally { client?.dispose(); }
+}
+
 const within = (promise, ms) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(new Error("no answer in time")), ms))]);
 
 /**

@@ -4,7 +4,8 @@ A teacher or visitor describes a lesson or visit ("Plan a 45-minute lesson on wa
 for 12-year-olds"). The docent agent asks three separate agentic museum sites, the
 unofficial **Collection Nodes** for Chicago, Cleveland and The Met. Each one is on its own
 origin and is asked only after the visitor approves its consent card. The docent then hangs
-a cross-museum virtual exhibition on a wall and writes a printable A4 class handout. Every
+a cross-museum virtual exhibition on a wall and writes a printable A4 class handout. If a second
+language is wanted, it asks Lingo Bridge, an agent site by another team, to translate the handout. Every
 work shows its museum, its licence (CC0 / public domain) and a link to its page on the
 museum's own website.
 

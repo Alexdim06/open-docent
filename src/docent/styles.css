@@ -123,6 +123,8 @@ main { padding: 0 clamp(16px, 4vw, 48px) 48px; max-width: 1480px; margin: 0 auto
 .finder-form label:not(.grow) { flex: 0 1 180px; }
 .handout-controls { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; align-items: start; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.second-form { grid-column: 1 / -1; }
+.second-form p { flex: 1 1 100%; margin: 0; }
 .class-form fieldset { border: 1px solid var(--line); border-radius: var(--radius); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 10px 12px 12px; }
 .class-form legend { font-size: .82rem; color: var(--muted); padding: 0 4px; }
 
@@ -132,6 +134,7 @@ main { padding: 0 clamp(16px, 4vw, 48px) 48px; max-width: 1480px; margin: 0 auto
 .ho-head h2 { font-size: 22pt; margin: 4px 0; }
 .ho-brief { margin: 0 0 8px; color: #444; }
 .ho-intro { font-size: 11.5pt; }
+.ho-second { display: block; color: #333; font-style: italic; }
 .ho-name { display: flex; gap: 8px; }
 .line { display: inline-block; flex: 1; min-width: 40%; border-bottom: 1px solid #999; height: 1.1em; }
 .ho-works { list-style: none; padding: 0; margin: 10px 0; }

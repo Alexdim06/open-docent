@@ -215,6 +215,12 @@
             <label>School<input name="school_name" maxlength="80" autocomplete="off" placeholder="Riverside School"></label>
           </fieldset>
         </form>
+        <form id="second-form" class="inline-form second-form">
+          <p><strong>A second language on the sheet</strong>, for pupils who are new to English. It comes from <a href="https://lingo-bridge-271272218381.us-central1.run.app/" target="_blank" rel="noopener">Lingo Bridge<span class="sr-only"> (opens in a new tab)</span></a>, an agent site built by another team. The button asks that site which languages it speaks; nothing from your lesson is sent.</p>
+          <label hidden>Language<select id="second-language" name="language"></select></label>
+          <button type="submit">Ask Lingo Bridge</button>
+          <p id="second-status" role="status"></p>
+        </form>
       </div>
       <p id="handout-empty" class="empty">Make a handout from the works on the wall, or ask the docent to write one.</p>
       <article id="handout-sheet" class="sheet" hidden aria-label="Printable handout"></article>
